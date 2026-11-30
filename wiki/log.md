@@ -202,3 +202,6 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-11-27] fix | Wang Lien-cheng projects (artist)
 - The Scenery of Little Light: Liu worked on the Taipei Digital Art Center part (March 2020), not the NTT-TIFA run; English title is the official one. SLEEP 79: assistant to Wang Lien-cheng (brainwave programming); "First Set" removed
+
+## [2026-11-30] edit | bio (artist)
+- overview.md: bio now says he investigates the media specificity of AI; the feedback-driven interventions phrase is dropped
