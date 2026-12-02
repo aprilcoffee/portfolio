@@ -235,17 +235,22 @@ async function comfy(key, path, { method = "GET", json: body, body: raw } = {}) 
   const headers = auth(key);
   let payload = raw;
   if (body !== undefined) { headers["content-type"] = "application/json"; payload = JSON.stringify(body); }
-  let r = await fetch(API + path, { method, headers, body: payload });
-  if (r.status === 429 && method === "POST" && body !== undefined) {   // busy: one retry for JSON submits
-    await new Promise((ok) => setTimeout(ok, 2000));
-    r = await fetch(API + path, { method, headers, body: payload });
+  // Comfy Cloud sometimes answers 5xx or 429 for a moment ("Billing status is temporarily unavailable",
+  // "upstream_error"); the next try usually works, so wait a little and try up to 4 times.
+  let r, text = "", data = {};
+  for (const wait of [0, 1500, 3000, 5000]) {
+    if (wait) await new Promise((ok) => setTimeout(ok, wait));
+    try { r = await fetch(API + path, { method, headers, body: payload }); }
+    catch { r = null; continue; }
+    text = await r.text();
+    try { data = text ? JSON.parse(text) : {}; } catch { data = {}; }
+    if (r.status !== 429 && r.status < 500) break;
   }
-  const text = await r.text();
-  let data = {};
-  try { data = text ? JSON.parse(text) : {}; } catch { /* not JSON */ }
+  if (!r) throw new HttpError(502, "Comfy Cloud can't be reached right now. Please try again in a minute.");
+  const why = String((data.error && data.error.message) || data.message || (typeof data.error === "string" && data.error) || text || "").slice(0, 200);
   if (r.status === 401 || r.status === 403) throw new HttpError(502, "The school's Comfy key was refused. Tell your teacher.");
-  if (r.status === 429) throw new HttpError(429, "Too many requests right now. Please wait a minute.");
-  if (!r.ok) throw new HttpError(502, `Comfy Cloud error ${r.status}: ${(data.message || data.error || text).toString().slice(0, 200)}`);
+  if (r.status === 429 || r.status >= 500) throw new HttpError(503, `Comfy Cloud is busy or having trouble right now (${why || r.status}). Please try again in a minute.`);
+  if (!r.ok) throw new HttpError(502, `Comfy Cloud error ${r.status}: ${why}`);
   return data;
 }
 
