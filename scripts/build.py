@@ -467,6 +467,9 @@ LANGS = ["en", "de", "zh"]
 # the language switch, hreflang and the sitemap (empty now; German was hidden until October 2026)
 HIDDEN_LANGS = set()
 SHOWN_LANGS = [l for l in LANGS if l not in HIDDEN_LANGS]
+# languages left out of the language switch only: their pages, hreflang and sitemap entries stay
+# (unlike HIDDEN_LANGS, nothing redirects); a page in such a language still shows its own name as current
+SWITCH_HIDDEN_LANGS = {"de"}
 LP = {"en": "", "de": "de/", "zh": "zh/"}
 HREFLANG = {"en": "en", "de": "de", "zh": "zh-Hant"}
 LOCALE = {"en": "en_US", "de": "de_DE", "zh": "zh_TW"}
@@ -649,7 +652,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
         url(LP[lang] + s + "/"), ' class="on" aria-current="page"' if s == section else "", esc(u["nav"][s])) for s in FOOT)
     switch = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
         url(alts[l] if alts else LP[l] + (section + "/" if section else "")), HREFLANG[l], HREFLANG[l],
-        ' class="on" aria-current="true"' if l == lang else "", LANG_NAME[l]) for l in SHOWN_LANGS)
+        ' class="on" aria-current="true"' if l == lang else "", LANG_NAME[l]) for l in SHOWN_LANGS if l not in SWITCH_HIDDEN_LANGS or l == lang)
     hreflang = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (HREFLANG[l], esc(abs_url(p)))
                        for l, p in (alts or {}).items())
     if alts:
