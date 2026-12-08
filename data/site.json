@@ -1822,6 +1822,24 @@
         "items": [
           {
             "year": "2027",
+            "date": "2027-06-05",
+            "kind": "workshop",
+            "url": "",
+            "text": "Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM”, Qianxun Chen, Digital Media, Leuphana University Lüneburg, at Hamburg Media School",
+            "text_de": "Conditions for Emotions, Gastworkshop im Seminar „As We May Speak: From NLP to LLM“, Qianxun Chen, Digitale Medien, Leuphana Universität Lüneburg, an der Hamburg Media School",
+            "text_zh": "Conditions for Emotions，Qianxun Chen 課程「As We May Speak: From NLP to LLM」客座工作坊，呂訥堡大學（Leuphana Universität Lüneburg）數位媒體學程，於漢堡媒體學院（Hamburg Media School）"
+          },
+          {
+            "year": "2027",
+            "date": "2027-02-20",
+            "kind": "workshop",
+            "url": "https://k3.nrw/akademie/ki-winterakademie-27/readable-images-and-visible-archive",
+            "text": "Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff",
+            "text_de": "Readable Images and Visible Archive (Workshop), KI-Winterakademie 2027 „Diffused Responsibility“, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, mit Kjell Wistoff",
+            "text_zh": "Readable Images and Visible Archive（工作坊），KI-Winterakademie 2027「Diffused Responsibility」，K3 KI.Kunst.Kultur，多特蒙德 Dortmunder U，與 Kjell Wistoff"
+          },
+          {
+            "year": "2027",
             "date": "2027-01-13",
             "kind": "talk",
             "url": "",
