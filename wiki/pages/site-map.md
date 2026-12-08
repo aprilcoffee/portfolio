@@ -128,6 +128,7 @@ Organisers', institutions' and publishers' pages for entries in the CV (About pa
 
 **Lectures, Talks & Workshops**
 
+- 2027 Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff: https://k3.nrw/akademie/ki-winterakademie-27/readable-images-and-visible-archive
 - 2026 Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images, Expanded 2026 (Art Track), Linz, w/ Leon-Etienne Kühr: https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/
 - 2026 Paranoia De-Prompting: Artistic Experiments on Generative Image, University of Bonn, invited by Junge GI Hochschulgruppe Bonn, w/ Leon-Etienne Kühr: https://junge.gi.de/veranstaltung/paranoia-de-prompting-artistic-experiments-on-generative-image-vortrag-hsg-bonn
 - 2026 Conditions for Emotions, DFG network “Das Wissen der digitalen Literatur”: https://digitale-burg.de/studio/das-wissen-der-digitalen-literatur
