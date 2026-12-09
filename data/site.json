@@ -534,7 +534,8 @@
       ],
       "kw": "Artistic Research, Multimodal Poetry",
       "kw_de": "Künstlerische Forschung, multimodale Poesie",
-      "kw_zh": "藝術研究、多模態詩"
+      "kw_zh": "藝術研究、多模態詩",
+      "size": "wide"
     },
     {
       "slug": "just-jailbreak",
@@ -723,7 +724,8 @@
       ],
       "kw": "On-site Performance",
       "kw_de": "Performance vor Ort",
-      "kw_zh": "現地表演"
+      "kw_zh": "現地表演",
+      "size": "wide"
     },
     {
       "slug": "imaginary-landscape",
@@ -898,7 +900,8 @@
       ],
       "kw": "Internet Art",
       "kw_de": "Netzkunst",
-      "kw_zh": "網路藝術"
+      "kw_zh": "網路藝術",
+      "size": "large"
     },
     {
       "slug": "bring-us-somewhere",
@@ -1032,7 +1035,8 @@
       "kw": "Light Installation, Public Art",
       "kw_de": "Lichtinstallation, Kunst im öffentlichen Raum",
       "kw_zh": "燈光裝置、公共藝術",
-      "dimensions": "200 × 100 × 250 cm"
+      "dimensions": "200 × 100 × 250 cm",
+      "size": "wide"
     },
     {
       "slug": "message-in-a-bottle",
@@ -1089,7 +1093,8 @@
       ],
       "kw": "Internet Art, Social Media",
       "kw_de": "Netzkunst, soziale Medien",
-      "kw_zh": "網路藝術、社群媒體"
+      "kw_zh": "網路藝術、社群媒體",
+      "size": "wide"
     },
     {
       "slug": "i-kept-repeating-the-unfamiliar-self",
@@ -1192,7 +1197,8 @@
       "kw": "Light Installation",
       "kw_de": "Lichtinstallation",
       "kw_zh": "燈光裝置",
-      "dimensions": "175 × 35 × 30 cm"
+      "dimensions": "175 × 35 × 30 cm",
+      "size": "wide"
     },
     {
       "slug": "inevitable-cross-of-the-parallel",
@@ -1244,7 +1250,8 @@
       ],
       "kw": "Performance",
       "kw_de": "Performance",
-      "kw_zh": "表演"
+      "kw_zh": "表演",
+      "size": "large"
     },
     {
       "slug": "take-off-the-clothes",
