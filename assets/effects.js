@@ -4,7 +4,7 @@
             "Processing 蒙地卡羅演算法做文字動畫". The mouse raises the density locally,
             and uncovers titles hidden in the field (site.hidden_links), in water blue;
             a revealed title can be clicked and opens its page.
-   signal — sidebar: a thin noise line, like an oscilloscope left running. */
+   signal — footer: a thin noise line, like an oscilloscope left running. */
 (function () {
   'use strict';
   if (!window.p5) return;
@@ -65,7 +65,7 @@
           });
           el.setAttribute('data-placed', placed.length);  // how many titles fit on this screen
         }
-        // the page is sized in rem (80% on desktop), so the field scales with it
+        // the page is sized in rem (87.5% on desktop), so the field scales with it
         var k = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
         function size() {
           cell = (el.clientWidth / k < 700 ? 13 : 16) * k;
