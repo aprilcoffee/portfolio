@@ -60,8 +60,9 @@ OLD = {"": "", "/": "", "/cv": "about/", "/video-records": "works/#performances"
        "/blog": "blog/", "/works": "works/", "/blog/categories/works": "blog/",
        "/blog/categories/technique": "blog/"}
 for w in D["works"]:
-    for a in w.get("aliases", []):  # hidden works have no page: send their old URLs to the list
-        OLD[a.rstrip("/")] = "works/" if w.get("hidden") else "works/%s/" % w["slug"]
+    for a in w.get("aliases", []):  # hidden works have no page: send their old URLs to "moved_to", else the list
+        lp = re.match(r"^/(de|zh)/", a)  # an alias of a translated page goes to the same language
+        OLD[a.rstrip("/")] = ((lp.group(1) + "/" if lp else "") + (w.get("moved_to") or "works/")) if w.get("hidden") else "works/%s/" % w["slug"]
 
 
 def fix_link(href):
@@ -488,7 +489,7 @@ UI = {
                  "workshops": "local AI, embedding practice, AI bias, workshops, talks, talk recordings, writing"},
         "sitemap": "Site map", "sitemap_lead": "Every page of this website.",
         "sitemap_desc": "Site map of the website of %s: works and performances, talks and workshops, about, blog.",
-        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Link": "Link",
+        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s by %s.", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
         "perf_title": "Performance archive",
         "watch": "Watch on %s ↗",
@@ -525,7 +526,7 @@ UI = {
                  "workshops": "lokale KI, Embedding-Praxis, KI-Bias, Workshops, Vorträge, Vortragsaufzeichnungen, Texte"},
         "sitemap": "Seitenübersicht", "sitemap_lead": "Alle Seiten dieser Website.",
         "sitemap_desc": "Seitenübersicht der Website von %s: Arbeiten und Performances, Vorträge und Workshops, Über mich, Blog.",
-        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Link": "Link",
+        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s von %s.", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
         "perf_title": "Performance-Archiv",
         "watch": "Auf %s ansehen ↗",
@@ -562,7 +563,7 @@ UI = {
                  "workshops": "本地端人工智慧、嵌入向量實作、人工智慧偏見、工作坊、講座、講座錄影、書寫"},
         "sitemap": "網站地圖", "sitemap_lead": "這個網站的所有頁面。",
         "sitemap_desc": "%s網站的網站地圖：創作計畫與表演、講座、工作坊與書寫、關於、部落格。",
-        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Link": "連結",
+        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Link": "連結", "Links": "連結", "Credits": "工作人員與致謝",
         "work_desc": "%s（%s），%s，%s。", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
         "perf_title": "表演紀錄",
         "watch": "在 %s 觀看 ↗",
@@ -974,8 +975,9 @@ for L in LANGS:
         wtags = tr(w, "tags", L) or []
         rows = [(u["Year"], esc(w.get("year"))), (u["Status"], esc(tr(w, "status", L))), (u["Type"], esc(tr(w, "type", L))),
                 (u["Materials"], esc(tr(w, "materials", L))), (u["Dimensions"], esc(tr(w, "dimensions", L))),
-                (u["Duration"], esc(tr(w, "duration", L))), (u["Setup"], esc(tr(w, "setup", L))), (u["Topics"], esc(", ".join(wtags))), (u["With"], esc(w.get("collaborators")))]
-        rows += [(u["Link"], a(l["url"], esc(l.get("label") or l["url"]))) for l in w.get("links", []) if l.get("url")]
+                (u["Duration"], esc(tr(w, "duration", L))), (u["Setup"], esc(tr(w, "setup", L))), (u["With"], esc(w.get("collaborators")))]
+        wl = [a(l["url"], esc(l.get("label") or l["url"])) for l in w.get("links", []) if l.get("url")]
+        rows.append((u["Links"] if len(wl) > 1 else u["Link"], " · ".join(wl)))
         # an image line may end in " | wide": shown at full width (diagrams, slides), the others in two columns
         parts = [work_img(x) for x in w.get("images", [])]
         ims = [p[0] for p in parts]
@@ -1007,13 +1009,14 @@ for L in LANGS:
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s%s<div class="prose"%s>%s</div>%s</aside>'
-                '<div class="plates">%s</div>%s</article>') % (
+        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
+                '<div class="plates">%s</div>%s%s</article>') % (
             idx(i + 1), esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), ' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text),
-            '<p class="credits">%s</p>' % esc(w["credits"]) if w.get("credits") else "",
-            plates, pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
+            plates,
+            '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(w["credits"])) if w.get("credits") else "",
+            pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
         # the description names the artist in full, then the work's own text
         by = u["work_by"] % (tr(w, "type", L) or u["work"], lname(L), w.get("year"))
@@ -1109,11 +1112,11 @@ for L in LANGS:
          '<div class="about-top"><h1 class="page-title">%s</h1><div class="about-cols"><p class="bio">%s</p>%s'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
          '<p class="contact-note">%s</p>'
-         '<p class="topics"><span class="mono">%s</span> %s</p></div></div></div>%s%s' % (
+         '</div></div></div>%s%s' % (
              esc(u["about"]), esc(bio), '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
                  esc(u["about_more"]), "" if L == "en" or D["about"].get("text_" + L) else ' lang="en"', prose(more)) if more else "",
              esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]),
-             esc(u["Topics"]), esc(u["tags"]["about"]), cv_nav, cv),
+             cv_nav, cv),
          ld=dict(person(L), description=bio, keywords=u["tags"]["about"]), og_type="profile", section="about", lang=L, alts=each("about/"), og_title=tr(S, "share_title", L) or None)
 
     # workshops: what a workshop can be, one page each (site.json "workshops", images in images/workshops/),

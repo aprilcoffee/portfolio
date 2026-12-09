@@ -225,7 +225,11 @@ a.card:hover .cap .t { text-decoration: underline; text-underline-offset: 0.25re
 .work-info .prose { margin-top: 2rem; font-size: 1.125rem; line-height: 1.75; }
 .work-info .prose p + p { margin-top: .9em; }
 .work-info .prose h3 { font-size: 1.125rem; margin: 1.6em 0 .5em; }
-.credits { margin-top: 1.5rem; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.7; color: var(--mut); white-space: pre-line; }
+.credits { grid-column: 1 / -1; margin-top: 5rem; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.7; color: var(--mut); }
+.credits summary { cursor: pointer; width: max-content; }
+.credits summary:hover { color: var(--ink); }
+.credits p { margin-top: 0.75rem; white-space: pre-line; max-width: 52rem; }
+.credits + .pager { margin-top: 2rem; }
 
 .plates { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .plates .cols { columns: 2; column-gap: var(--gap); }
@@ -554,6 +558,7 @@ html.zoomed { overflow: hidden; }
 /* Talks & Workshops: upcoming and recent dates (rows from the CV) */
 .ev-list .cv-row { grid-template-columns: 7rem 1fr; gap: 0.75rem; padding: 0.2rem 0; font-size: 1.0625rem; line-height: 1.5; max-width: 62rem; }
 .ev-list .cv-row .mono { font-size: 0.875rem; }
+@media (max-width: 800px) { .ev-list .cv-row { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.45rem 0; font-size: 1rem; } }
 .ev-more { margin-top: 0.9rem; font-size: 0.8125rem; color: var(--mut); }
 .ev-more a:hover { color: var(--ink); }
 #upcoming { margin-top: 0; margin-bottom: 3rem; }
@@ -580,10 +585,14 @@ html.zoomed { overflow: hidden; }
 @media (max-width: 800px) { .text-row { grid-template-columns: 5rem 1fr; } }
 /* Talks, Workshops & Writing (3): workshops, talk recordings and writing as small-picture rows,
    two columns where there is room, one on narrow screens; the type sizes stay those of the cards */
-#workshop-list .grid, #talks .perf.talks, .text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 2rem 3rem; max-width: none; }
-#workshop-list .card, #talks .perf-card { display: grid; grid-template-columns: 13rem 1fr; column-gap: 1.25rem; align-items: start; }
-#workshop-list .card .thumb { aspect-ratio: 4 / 3; }
-#workshop-list .card .cap { margin-top: 0; align-content: start; }
+#talks .perf.talks, .text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 2rem 3rem; max-width: none; }
+#talks .perf-card { display: grid; grid-template-columns: 13rem 1fr; column-gap: 1.25rem; align-items: start; }
+/* workshops (what can be booked) as cards with the picture on top, four in a row */
+#workshop-list .grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem var(--gap); }
+#workshop-list .card .thumb { aspect-ratio: 3 / 2; }
+#workshop-list .card .cap .kw { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+/* talk recordings: the description cut to three lines (the whole text is on the recording's page) */
+#talks .perf-card .cap p:not(.by) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 #talks .perf-card .cap { margin-top: 0; }
 #talks .perf-card .cap h3 { margin-top: 0; }
 #talks .perf-card .watch { left: 0.5rem; bottom: 0.5rem; padding: 0.25rem 0.5rem; white-space: nowrap; max-width: calc(100% - 1rem); overflow: hidden; text-overflow: ellipsis; }
@@ -592,13 +601,15 @@ html.zoomed { overflow: hidden; }
 #talks .perf-more { align-self: flex-start; margin-left: 14.25rem; }
 @media (max-width: 800px) {
   /* phones: a tiny picture, and the description cut to three lines (the full text is one tap away) */
-  #workshop-list .grid, #talks .perf.talks, .text-list { gap: 1.5rem; }
-  #workshop-list .card, #talks .perf-card, .text-row { grid-template-columns: 4.5rem 1fr; column-gap: 0.875rem; }
-  #workshop-list .card .thumb, #talks .perf-card .thumb, .text-row .pic { aspect-ratio: 1 / 1; }
-  #workshop-list .card .thumb img { object-fit: cover; }
+  #talks .perf.talks, .text-list { gap: 1.5rem; }
+  #workshop-list .grid { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
+  #workshop-list .card .cap { grid-template-columns: 1fr; }
+  #workshop-list .card .cap .t { font-size: 0.9688rem; }
+  #workshop-list .card .cap .kw { -webkit-line-clamp: 3; }
+  #talks .perf-card, .text-row { grid-template-columns: 4.5rem 1fr; column-gap: 0.875rem; }
+  #talks .perf-card .thumb, .text-row .pic { aspect-ratio: 1 / 1; }
   #talks .perf-more { margin-left: 5.375rem; }
   #talks .perf-card .watch, #talks .perf-card .thumb::after { display: none; }
-  #workshop-list .card .cap .kw, #talks .perf-card .cap p:not(.by) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }
 /* workshop tool button (workshops[].tool_url) */
 .shop-tool { margin-top: 1.5rem; }
