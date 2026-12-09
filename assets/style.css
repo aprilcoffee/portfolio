@@ -561,7 +561,6 @@ html.zoomed { overflow: hidden; }
 @media (max-width: 800px) { .ev-list .cv-row { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.45rem 0; font-size: 1rem; } }
 .ev-more { margin-top: 0.9rem; font-size: 0.8125rem; color: var(--mut); }
 .ev-more a:hover { color: var(--ink); }
-#upcoming { margin-top: 0; margin-bottom: 3rem; }
 .ev-list .kind { display: inline-block; margin-right: 0.6rem; padding: 0 0.4rem; border: 1px solid var(--line); font-size: 0.75rem; line-height: 1.5; color: var(--mut); vertical-align: 0.1em; }
 /* Talks, Workshops & Writing: own texts as a compact list with a small preview image */
 .text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1.25rem 3rem; max-width: 80rem; }
@@ -577,7 +576,7 @@ html.zoomed { overflow: hidden; }
 .jump-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: -1rem 0 2.5rem; font-size: 0.8125rem; color: var(--mut); }
 .jump-bar a { white-space: nowrap; }
 .jump-bar a:hover { color: var(--ink); }
-#upcoming { margin-top: 0; }
+#writing { margin-top: 0; }  /* the first section, right under the jump bar */
 .text-list { display: flex; flex-direction: column; gap: 1.1rem; max-width: 52rem; }
 .text-row { display: grid; grid-template-columns: 7rem 1fr; grid-template-rows: none; column-gap: 1.25rem; align-items: start; }
 .text-row .pic { grid-row: auto; }
