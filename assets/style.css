@@ -318,23 +318,28 @@ button.embed.lite:hover img { opacity: 1; }
 .grid.friends .cap { grid-template-columns: 1fr auto; }
 .grid.friends .cap .t { font-size: 1.0312rem; }
 
-/* works: featured works large, the rest smaller under "More works" */
-.grid.featured { grid-template-columns: repeat(2, 1fr); gap: 4.5rem var(--gap); }
-.grid.featured .cap .t { font-size: 1.5rem; }
-.grid.featured .cap .zh { font-size: 1.125rem; }
-.grid.more { grid-template-columns: repeat(4, 1fr); gap: 2.5rem var(--gap); }
-.grid.more .cap { margin-top: 0.625rem; }
-.grid.more .cap .t { font-size: 1.0312rem; }
-.grid.more .cap .zh { font-size: 0.9375rem; }
-.grid.more .kw { font-size: 0.875rem; }
-#more-works { margin-top: 5.5rem; }
-@media (max-width: 1024px) { .grid.more { grid-template-columns: repeat(3, 1fr); } }
+/* works: one grid of mixed sizes (works[].size): large = 2 x 2, wide = 2 x 1, the rest 1 x 1;
+   in large and wide cards the image fills whatever height the row leaves, so the grid has no holes */
+.grid.mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: 3rem var(--gap); }
+.grid.mosaic .card .cap .t { font-size: 1.0625rem; }
+.grid.mosaic .card .cap .zh { font-size: 0.9375rem; }
+.grid.mosaic .card.large, .grid.mosaic .card.wide { grid-column: span 2; display: flex; flex-direction: column; }
+.grid.mosaic .card.large { grid-row: span 2; }
+.grid.mosaic .card.large .thumb, .grid.mosaic .card.wide .thumb { flex: 1 0 auto; position: relative; }
+.grid.mosaic .card.large .thumb { aspect-ratio: 3 / 2; }
+.grid.mosaic .card.wide .thumb { aspect-ratio: 3 / 1; }
+.grid.mosaic .card.large .thumb img, .grid.mosaic .card.wide .thumb img { position: absolute; inset: 0; }
+.grid.mosaic .card.large .cap .t { font-size: 1.5rem; }
+.grid.mosaic .card.large .cap .zh { font-size: 1.125rem; }
+.grid.mosaic .card.wide .cap .t { font-size: 1.25rem; }
+@media (max-width: 1024px) { .grid.mosaic { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 800px) {
-  .grid.featured { grid-template-columns: 1fr; gap: 2.75rem; }
-  .grid.featured .cap .t { font-size: 1.3125rem; }
-  .grid.more { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
-  .grid.more .cap { grid-template-columns: 1fr; }
-  .grid.more .cap .t { font-size: 0.9688rem; }
+  .grid.mosaic { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
+  .grid.mosaic .card.large { grid-row: auto; }
+  .grid.mosaic .card.large .thumb, .grid.mosaic .card.wide .thumb { aspect-ratio: 3 / 2; flex: none; }
+  .grid.mosaic .card:not(.large):not(.wide) .cap { grid-template-columns: 1fr; }
+  .grid.mosaic .card:not(.large):not(.wide) .cap .t { font-size: 0.9688rem; }
+  .grid.mosaic .card.large .cap .t { font-size: 1.3125rem; }
 }
 
 /* ---------- responsive ---------- */

@@ -214,8 +214,10 @@
 
     var hidden = h('input', { type: 'checkbox', checked: !!w.hidden });
     hidden.addEventListener('change', function () { w.hidden = hidden.checked; save(); render(); });
-    var featured = h('input', { type: 'checkbox', checked: !!w.featured });
-    featured.addEventListener('change', function () { if (featured.checked) w.featured = true; else delete w.featured; save(); });
+    var size = h('select', {}, [['', '小 Small'], ['wide', '寬 Wide'], ['large', '大 Large']].map(function (o) {
+      return h('option', { value: o[0], text: o[1], selected: (w.size || '') === o[0] });
+    }));
+    size.addEventListener('change', function () { if (size.value) w.size = size.value; else delete w.size; save(); });
 
     return h('div', { className: 'form' }, [
       h('div', { className: 'actions' }, [
@@ -225,7 +227,7 @@
         btn('刪除', function () {
           if (confirm('刪除「' + w.title + '」？')) { D.works.splice(i, 1); save(); render(); }
         }, 'sm danger'),
-        h('label', { className: 'check', style: 'margin-left:auto' }, [featured, '精選（作品列表上方的大卡片）']),
+        h('label', { className: 'check', style: 'margin-left:auto' }, ['作品列表卡片大小 ', size]),
         h('label', { className: 'check' }, [hidden, '隱藏（不顯示在網站）'])
       ]),
       h('div', { className: 'row' }, [
