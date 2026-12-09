@@ -1491,7 +1491,7 @@
       "held_zh": "2026 年 6 月 13 日 · 明斯特，由 Center for Literature 為 DFG 研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）主辦，在明斯特大學舉行；由 Jenni Bohn 邀請，Mattis Kuhn 主持\n2026 年 11 月 13 日 · 科隆媒體藝術學院（KHM），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與科隆媒體藝術學院 Computational Thinking & Aesthetic Doing 的學生",
       "images": [
         {
-          "src": "images/workshops/conditions-for-emotions/01.jpg",
+          "src": "images/workshops/conditions-for-emotions/01-axis.jpg",
           "alt": "Words placed on a line between the poles “condition” and “emotion” by their distance in embedding space",
           "alt_zh": "依照嵌入向量（Embedding）空間中的距離，把詞放在「condition」與「emotion」兩端之間的一條線上"
         },
@@ -1518,7 +1518,8 @@
       ],
       "hidden": false,
       "tool_url": "/tools/conditions-for-emotions/conditions_for_emotions.html",
-      "card": "images/workshops/conditions-for-emotions/card.jpg"
+      "card": "images/workshops/conditions-for-emotions/card.jpg",
+      "share_image": "images/workshops/conditions-for-emotions/card.jpg"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
