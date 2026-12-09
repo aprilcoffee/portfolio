@@ -3,9 +3,9 @@
 
 /* Everything is sized in rem: the whole layout follows the root font size, so the
    desktop scale below started from the design as it looked at 80% browser zoom (raised to 87.5% in 2026-12: text was too small).
-   Phones keep 100%. */
+   Phones: 91.5%, so running text is the standard 16px (2026-12; at 100% it was 17.5px and everything felt too large). */
 html { font-size: 87.5%; }
-@media (max-width: 800px) { html { font-size: 100%; } }
+@media (max-width: 800px) { html { font-size: 91.5%; } }
 
 :root {
   --bg: #fff;
@@ -276,6 +276,7 @@ button.embed.lite:hover img { opacity: 1; }
 .cv-sec h2 { font-size: 1.0625rem; }
 .cv-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 1rem; padding: 0.3125rem 0; font-size: 0.9375rem; line-height: 1.55; }
 .cv-row .mono { color: var(--mut); padding-top: 2px; }
+.cv-row > :last-child { min-width: 0; overflow-wrap: anywhere; }
 .press-row { padding: 0.625rem 0; }
 .press-row > span:last-child { display: flex; flex-direction: column; gap: 0.1875rem; }
 .press-by { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); }
@@ -312,6 +313,7 @@ button.embed.lite:hover img { opacity: 1; }
 .post-body img { width: auto; max-width: 100%; height: auto; }
 .post-body figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; }
 .post-body .embed { margin: 2em 0; }
+.post-body a, .prose a { overflow-wrap: anywhere; }  /* long URLs break instead of pushing the page sideways on phones */
 
 /* ---------- friends ---------- */
 .grid.friends { grid-template-columns: repeat(5, 1fr); gap: 2.5rem var(--gap); }
@@ -377,7 +379,7 @@ button.embed.lite:hover img { opacity: 1; }
   .home-statement { margin: auto var(--pad) 2rem; font-size: 1.0625rem; }
   .home-selected { padding: 4rem var(--pad) 5rem; }
   .ask { margin-top: 1.5rem; padding: 1rem 0.875rem 0.75rem; font-size: 1rem; }
-  .ask-form input { font-size: 1rem; }
+  .ask-form input { font-size: 16px; }  /* 16px or more, or iOS zooms in when the field is focused */
   .grid { grid-template-columns: 1fr; gap: 2.75rem; }
   .grid.friends { grid-template-columns: repeat(2, 1fr); }
   .plates .cols { columns: 1; }
