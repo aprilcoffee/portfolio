@@ -1151,8 +1151,10 @@ for L in LANGS:
             iso = re.match(r"^\d{4}-\d\d-\d\d$", d)
             when = ((("%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if L == "de" else d) if iso else u["tba"]) if dated and d else it.get("year", ""))
             kind = u["kinds"].get(it.get("kind") or "")
-            out += '<div class="cv-row"%s><span class="mono">%s</span><span>%s%s</span></div>' % (
-                ' lang="en"' if same else "", esc(when), '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
+            # upcoming dates set large as day.month, the year small underneath (a poster's date line)
+            big = '<b>%s.%s</b><small>%s</small>' % (d[8:10], d[5:7], d[:4]) if dated and d and iso else esc(when)
+            out += '<div class="cv-row"%s><span class="mono when">%s</span><span>%s%s</span></div>' % (
+                ' lang="en"' if same else "", big, '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
                 a(it["url"], esc(text)) if it.get("url") else esc(text))
         return out
 
@@ -1170,7 +1172,7 @@ for L in LANGS:
     # (title / title_zh, subtitle, venue + _de/_zh); otherwise the CV line as it is
     def text_row(it):
         href = it.get("url") or abs_url(P + "about/") + "#cv-publications-writing"
-        pic = img(it["thumb"], 240, "") if it.get("thumb") else '<span class="ph"></span>'
+        pic = img(it["thumb"], 640, "", sizes="(max-width: 800px) 50vw, 25vw") if it.get("thumb") else '<span class="ph"></span>'
         en = lambda k: ' lang="en"' if L != "en" and not it.get(k + "_" + L) else ""
         if it.get("title"):
             head = '<span class="t"%s>%s</span>%s%s' % (

@@ -652,3 +652,50 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 html:lang(zh) .plates figcaption { font-family: var(--note); }
 /* workshop pages: the cover large, the other screenshots in two columns, also on phones (click to enlarge) */
 @media (max-width: 800px) { .plates .shop-cols { columns: 2; } }
+/* Talks, Workshops & Writing (4): each part in its own mode, so the page reads as different rooms
+   writing = a wall of printed matter (pictures uncropped, in columns of varied height);
+   workshops = cards; talk recordings = a dark screening band (like the performances under the works);
+   upcoming = large dates like a poster; past = a quiet small index */
+#writing .text-list { display: block; columns: 3 17rem; column-gap: 2.5rem; }
+#writing .text-row { display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 2.75rem; }
+#writing .text-row .pic { aspect-ratio: auto; background: none; margin-bottom: 0.9rem; }
+#writing .text-row .pic img { height: auto; object-fit: contain; filter: grayscale(1); transition: filter .4s; }
+#writing .text-row:hover .pic img { filter: none; }
+#writing .text-row .pic .ph { display: none; }
+#writing .text-row:nth-child(3n+2) .pic { width: 72%; }
+#writing .text-row:nth-child(4n) .pic { width: 86%; margin-left: auto; }
+#writing .text-row .t { font-size: 1.25rem; line-height: 1.3; }
+
+#talks { background: var(--ink); color: #f2f2f2; padding: 2.5rem 2.5rem 3rem; }
+#talks .sub-head { border-top: 0; padding-top: 0; }
+#talks .perf.talks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem var(--gap); }
+#talks .perf-card { display: block; }
+#talks .perf-card .thumb { background: #262626; }
+#talks .perf-card .thumb img { opacity: .88; }
+#talks .perf-card .cap { margin-top: 0.875rem; }
+#talks .perf p, #talks .perf .by, #talks .perf-more { color: #a9a9a9; }
+#talks .perf-more { margin-left: 0; border-color: #444; }
+#talks .perf-more:hover { color: #fff; }
+html:lang(zh) #talks .perf p { color: #c4c4c4; }
+
+#upcoming .ev-list .cv-row { grid-template-columns: 9rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); font-size: 1.1875rem; align-items: baseline; }
+#upcoming .ev-list .cv-row:last-child { border-bottom: 1px solid var(--line); }
+#upcoming .when b { display: block; font-family: var(--display); font-weight: 700; font-synthesis: none; font-size: 2.75rem; line-height: 1; color: var(--red); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+#upcoming .when small { display: block; margin-top: 0.3rem; font-size: 0.8125rem; color: var(--mut); }
+
+#past .ev-list .cv-row { font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
+#past .ev-list .cv-row .mono { color: var(--dim); }
+@media (max-width: 800px) {
+  #writing .text-list { columns: 2; column-gap: 1.25rem; }
+  #writing .text-row { margin-bottom: 2rem; }
+  #writing .text-row .pic, #writing .text-row:nth-child(n) .pic { width: 100%; margin-left: 0; aspect-ratio: auto; }
+  #writing .text-row .t { font-size: 1.0625rem; }
+  #talks { padding: 1.75rem 1.25rem 2.25rem; margin-left: -1.25rem; margin-right: -1.25rem; }
+  #talks .perf.talks { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
+  #talks .perf-card, #talks .perf-card .thumb { aspect-ratio: auto; }
+  #talks .perf-card .thumb { aspect-ratio: 16 / 9; }
+  #talks .perf-card .cap p:not(.by) { display: none; }
+  #upcoming .ev-list .cv-row { grid-template-columns: 1fr; gap: 0.4rem; font-size: 1.0625rem; }
+  #upcoming .when b { font-size: 2.25rem; }
+  #upcoming .when small { display: inline; margin-left: 0.5rem; }
+}
