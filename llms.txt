@@ -23,11 +23,11 @@ The site is also available in Traditional Chinese (https://liutingchun.com/zh/).
 - [Interpolation of the Invisible Color](https://liutingchun.com/works/interpolation-of-the-invisible-color/) (2025): Curatorial Project, Interactive Installation
 - [Latent Heat Generation](https://liutingchun.com/works/latent-heat-generation/) (2025): Artistic Research, Video Installation
 - [51 Ways to Spell the Image Giraffe](https://liutingchun.com/works/51-ways-to-spell-the-image-giraffe/) (2025): Artistic Research, Talk
-- [Sixteen Tokens for a Cave](https://liutingchun.com/works/sixteen-tokens-for-a-cave/) (2025): Artistic Research, Multimodal Poetry
 - [Just Jailbreak](https://liutingchun.com/works/just-jailbreak/) (2024): Interactive Game, LLM
+- [Imaginary Landscape](https://liutingchun.com/works/imaginary-landscape/) (2022–2024): AI Audio-Visual Performance
+- [Sixteen Tokens for a Cave](https://liutingchun.com/works/sixteen-tokens-for-a-cave/) (2025): Artistic Research, Multimodal Poetry
 - [Self-cannibalizing AI](https://liutingchun.com/works/self-cannibalizing-ai/) (2023): Talk, Artistic Research
 - [Achtung! Verwischung](https://liutingchun.com/works/achtung-verwischung/) (2023): On-site Performance
-- [Imaginary Landscape](https://liutingchun.com/works/imaginary-landscape/) (2022–2024): AI Audio-Visual Performance
 - [Beneath](https://liutingchun.com/works/beneath/) (2022): Sound Installation
 - [Sun](https://liutingchun.com/works/sun/) (2020): Internet Art
 - [Bring Us Somewhere](https://liutingchun.com/works/bring-us-somewhere/) (2020): Video, Commission

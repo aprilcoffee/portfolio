@@ -318,6 +318,25 @@ button.embed.lite:hover img { opacity: 1; }
 .grid.friends .cap { grid-template-columns: 1fr auto; }
 .grid.friends .cap .t { font-size: 1.0312rem; }
 
+/* works: featured works large, the rest smaller under "More works" */
+.grid.featured { grid-template-columns: repeat(2, 1fr); gap: 4.5rem var(--gap); }
+.grid.featured .cap .t { font-size: 1.5rem; }
+.grid.featured .cap .zh { font-size: 1.125rem; }
+.grid.more { grid-template-columns: repeat(4, 1fr); gap: 2.5rem var(--gap); }
+.grid.more .cap { margin-top: 0.625rem; }
+.grid.more .cap .t { font-size: 1.0312rem; }
+.grid.more .cap .zh { font-size: 0.9375rem; }
+.grid.more .kw { font-size: 0.875rem; }
+#more-works { margin-top: 5.5rem; }
+@media (max-width: 1024px) { .grid.more { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px) {
+  .grid.featured { grid-template-columns: 1fr; gap: 2.75rem; }
+  .grid.featured .cap .t { font-size: 1.3125rem; }
+  .grid.more { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
+  .grid.more .cap { grid-template-columns: 1fr; }
+  .grid.more .cap .t { font-size: 0.9688rem; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   :root { --col: 31.25rem; --label: 17.5rem; --pad: 2.5rem; --plates-max: 40rem; }

@@ -231,7 +231,8 @@
       "materials_zh": "LED 面板、影像控制器、開放權重擴散模型",
       "lead": "LED panels show images that an open-weight diffusion model makes from its own previous output, with no text prompt at all. Loop after loop, colours oversaturate, forms break into patterns, and different starting images arrive at the same motifs: a visual fingerprint of the model that nobody designed.",
       "lead_de": "LED-Panels zeigen Bilder, die ein Open-Weight-Diffusionsmodell aus seinem eigenen vorherigen Output erzeugt, ganz ohne Text-Prompt. Schleife um Schleife übersättigen die Farben, Formen zerfallen in Muster, und verschiedene Ausgangsbilder landen bei denselben Motiven: ein visueller Fingerabdruck des Modells, den niemand entworfen hat.",
-      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。"
+      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。",
+      "featured": true
     },
     {
       "slug": "interpolation-of-the-invisible-color",
@@ -312,7 +313,8 @@
       "summary_zh": "在杜塞道夫 Storage Museum 的展覽，並置兩種「繪製地圖」的方式：美術館庫房的實體秩序，以及生成式人工智慧模型把同一批典藏壓縮進去的潛在空間。",
       "lead": "The 479 works on the ten shelves of the Storage Museum Düsseldorf, mapped a second time by embeddings computed entirely on local machines. Visitors move through the collection by machine-measured similarity, beside the order the museum staff built by hand, and are reminded that correlation is not meaning.",
       "lead_de": "Die 479 Werke auf den zehn Regalen des Storage Museum Düsseldorf, ein zweites Mal kartiert durch Embeddings, die vollständig auf lokalen Rechnern berechnet wurden. Besucher*innen bewegen sich nach maschinell gemessener Ähnlichkeit durch die Sammlung, neben der Ordnung, die das Museumsteam von Hand angelegt hat, und werden daran erinnert, dass Korrelation keine Bedeutung ist.",
-      "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。"
+      "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。",
+      "featured": true
     },
     {
       "slug": "latent-heat-generation",
@@ -397,7 +399,8 @@
       "lead_zh": "熱像儀拍攝運轉中的顯示卡，熱影像成為擴散模型的起始圖像，即時顯示在 LED 面板上。運算的廢熱變成圖像的材料，作品也把人工智慧連回通往台灣的半導體供應鏈。",
       "setup": "Computer with an NVIDIA RTX 4090, thermal camera, LED panel (HDMI), speaker",
       "setup_de": "Rechner mit NVIDIA RTX 4090, Wärmebildkamera, LED-Panel (HDMI), Lautsprecher",
-      "setup_zh": "電腦（NVIDIA RTX 4090）、熱像儀、LED 面板（HDMI）、喇叭"
+      "setup_zh": "電腦（NVIDIA RTX 4090）、熱像儀、LED 面板（HDMI）、喇叭",
+      "featured": true
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
@@ -464,7 +467,8 @@
       "materials_zh": "CLIP 分詞器、Stable Diffusion",
       "lead": "Image models do not read words but tokens from a fixed dictionary, and in CLIP's dictionary “giraffe” can be spelled in 51 ways. Given to the model one by one, most spellings still draw a giraffe, while some drift towards an elephant or a horse. A talk and research project on the politics of language hidden in that dictionary.",
       "lead_de": "Bildmodelle lesen keine Wörter, sondern Tokens aus einem festen Wörterbuch, und in CLIPs Wörterbuch lässt sich „giraffe“ auf 51 Arten buchstabieren. Einzeln an das Modell gegeben, zeichnen die meisten Schreibweisen noch eine Giraffe, manche driften zu einem Elefanten oder einem Pferd. Ein Vortrag und Forschungsprojekt über die Sprachpolitik, die in diesem Wörterbuch steckt.",
-      "lead_zh": "圖像模型讀的不是字，而是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，giraffe 有 51 種拼法。一種一種送進模型，大多數拼法仍畫出長頸鹿，有些卻漂向大象或馬。這是一場講座，也是一項研究，談這本字典裡藏著的語言政治。"
+      "lead_zh": "圖像模型讀的不是字，而是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，giraffe 有 51 種拼法。一種一種送進模型，大多數拼法仍畫出長頸鹿，有些卻漂向大象或馬。這是一場講座，也是一項研究，談這本字典裡藏著的語言政治。",
+      "featured": true
     },
     {
       "slug": "sixteen-tokens-for-a-cave",
@@ -605,7 +609,8 @@
       "kw_zh": "互動遊戲、大型語言模型",
       "lead": "A game around a large language model: players have to talk JJ, a character that imitates technology but refuses to work, into cooperating. It borrows the Taiwanese custom of placing a pack of Kuai Kuai snacks on machines to keep them obedient, and turns it into an introduction to jailbreaking.",
       "lead_de": "Ein Spiel um ein großes Sprachmodell: Die Spieler*innen müssen JJ, eine Figur, die Technik imitiert, aber nicht arbeiten will, zur Mitarbeit überreden. Es greift den taiwanischen Brauch auf, eine Packung Kuai-Kuai-Snacks auf Maschinen zu legen, damit sie gehorchen, und macht daraus eine Einführung ins Jailbreaking.",
-      "lead_zh": "一個圍繞大型語言模型的遊戲：玩家要說服 JJ 合作，JJ 模仿科技，卻不肯工作。作品借用台灣在機器上放乖乖、讓它「乖乖」運作的習俗，變成認識「越獄」（Jailbreak）的入口。"
+      "lead_zh": "一個圍繞大型語言模型的遊戲：玩家要說服 JJ 合作，JJ 模仿科技，卻不肯工作。作品借用台灣在機器上放乖乖、讓它「乖乖」運作的習俗，變成認識「越獄」（Jailbreak）的入口。",
+      "featured": true
     },
     {
       "slug": "self-cannibalizing-ai",
@@ -783,7 +788,8 @@
       ],
       "kw": "AI Audio-Visual Performance",
       "kw_de": "KI-audiovisuelle Performance",
-      "kw_zh": "人工智慧音像演出"
+      "kw_zh": "人工智慧音像演出",
+      "featured": true
     },
     {
       "slug": "beneath",

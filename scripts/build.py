@@ -34,6 +34,7 @@ SECTIONS = NAV + FOOT + ["performance", "press"]  # performance/ and press/ are 
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
 works = [w for w in D["works"] if not w.get("hidden")]
+works.sort(key=lambda w: not w.get("featured"))  # featured works first (stable): grid order = pager order
 posts = [p for p in D.get("writing", []) if not p.get("hidden")]
 post_slugs = {p["slug"] for p in posts}
 
@@ -490,7 +491,7 @@ UI = {
         "sitemap_desc": "Site map of the website of %s: works and performances, talks and workshops, about, blog.",
         "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Link": "Link",
         "work_desc": "%s (%s), %s by %s.", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
-        "perf_title": "Performance archive",
+        "perf_title": "Performance archive", "more_works": "More works",
         "watch": "Watch on %s ↗",
         "about": "About",
         "blog_title": "Blog Archive",
@@ -527,7 +528,7 @@ UI = {
         "sitemap_desc": "Seitenübersicht der Website von %s: Arbeiten und Performances, Vorträge und Workshops, Über mich, Blog.",
         "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Link": "Link",
         "work_desc": "%s (%s), %s von %s.", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
-        "perf_title": "Performance-Archiv",
+        "perf_title": "Performance-Archiv", "more_works": "Weitere Arbeiten",
         "watch": "Auf %s ansehen ↗",
         "about": "Über mich",
         "blog_title": "Blog-Archiv",
@@ -564,7 +565,7 @@ UI = {
         "sitemap_desc": "%s網站的網站地圖：創作計畫與表演、講座、工作坊與書寫、關於、部落格。",
         "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Link": "連結",
         "work_desc": "%s（%s），%s，%s。", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
-        "perf_title": "表演紀錄",
+        "perf_title": "表演紀錄", "more_works": "其他作品",
         "watch": "在 %s 觀看 ↗",
         "about": "關於",
         "blog_title": "部落格封存",
@@ -955,10 +956,21 @@ for L in LANGS:
     perfs = [p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")]
     perf_html = "".join(watch_card(p["video"], p.get("thumb") or cover_of({"video": p.get("video")}), tr(p, "title", L),
                                    p.get("year", ""), tr(p, "note", L), more=p.get("link", "")) for p in perfs)
+    def works_grid(L):
+        # works marked "featured" come first in large cards; the rest follow smaller, under "More works"
+        top = [w for w in works if w.get("featured")]
+        rest = [w for w in works if not w.get("featured")]
+        if not top or not rest:
+            return '<div class="grid">%s</div>' % "".join(work_card(i + 1, w, L, kw=True) for i, w in enumerate(works))
+        return ('<div class="grid featured">%s</div><section class="sub-sec" id="more-works"><header class="sub-head"><h2>%s</h2></header>'
+                '<div class="grid more">%s</div></section>') % (
+            "".join(work_card(i + 1, w, L, kw=True) for i, w in enumerate(top)), esc(UI[L]["more_works"]),
+            "".join(work_card(len(top) + i + 1, w, L, kw=True) for i, w in enumerate(rest)))
+
     page(P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)),
          '<header class="page-head"><h1 class="page-title">%s</h1>%s</header>' % (
              esc(u["nav"]["works"]), '<p class="lead jump"><a href="#performances">%s ↓</a></p>' % esc(u["perf_title"]) if perfs else "") +
-         '<div class="grid">%s</div>' % "".join(work_card(i + 1, w, L, kw=True) for i, w in enumerate(works)) +
+         works_grid(L) +
          ('<section class="sub-sec" id="performances"><header class="sub-head"><h2>%s</h2></header>'
           '<div class="perf">%s</div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
          ld=webpage_ld("CollectionPage", P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)), L, u["tags"]["works"]),

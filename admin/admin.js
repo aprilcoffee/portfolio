@@ -214,6 +214,8 @@
 
     var hidden = h('input', { type: 'checkbox', checked: !!w.hidden });
     hidden.addEventListener('change', function () { w.hidden = hidden.checked; save(); render(); });
+    var featured = h('input', { type: 'checkbox', checked: !!w.featured });
+    featured.addEventListener('change', function () { if (featured.checked) w.featured = true; else delete w.featured; save(); });
 
     return h('div', { className: 'form' }, [
       h('div', { className: 'actions' }, [
@@ -223,7 +225,8 @@
         btn('刪除', function () {
           if (confirm('刪除「' + w.title + '」？')) { D.works.splice(i, 1); save(); render(); }
         }, 'sm danger'),
-        h('label', { className: 'check', style: 'margin-left:auto' }, [hidden, '隱藏（不顯示在網站）'])
+        h('label', { className: 'check', style: 'margin-left:auto' }, [featured, '精選（作品列表上方的大卡片）']),
+        h('label', { className: 'check' }, [hidden, '隱藏（不顯示在網站）'])
       ]),
       h('div', { className: 'row' }, [
         field('標題 Title', w, 'title', { after: function () { document.querySelector('.item.on span').textContent = w.title; } }),
