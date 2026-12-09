@@ -29,7 +29,7 @@ S = D["site"]
 BASE = S["base_url"].rstrip("/")
 PREFIX = urlparse(BASE).path.rstrip("/") + "/"  # "/" at liutingchun.com
 NAV = ["works", "workshops", "about"]  # main menu
-FOOT = ["blog", "friends"]  # small links at the bottom of the sidebar
+FOOT = ["blog", "friends"]  # small links in the footer
 SECTIONS = NAV + FOOT + ["performance", "press"]  # performance/ and press/ are now redirects
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
@@ -504,9 +504,8 @@ UI = {
         "nav": {"works": "Works", "workshops": "Talks, Workshops & Writing", "about": "About", "blog": "Blog (archived)", "friends": "Friends"},
         "menu": "Menu", "more": "More", "language": "Language", "privacy": "Privacy",
         "selected": "Selected works", "all_works": "All works (%d) →",
-        "works_lead": "Installations, performances, internet art and artistic research, %s–%s.",
         "works_desc": "Selected works by %s, %s–%s: installations, performances, internet art and artistic research on AI.",
-        "Topics": "Topics", "Email": "Email", "contact_note": "Workshops, talks and collaborations: please get in touch by email.", "work_by": "%s by %s, %s.",
+        "Email": "Email", "contact_note": "Workshops, talks and collaborations: please get in touch by email.", "work_by": "%s by %s, %s.",
         "tags": {"works": "Critical AI, generative art, artistic research, cybernetics, internet art, audio-visual performance",
                  "about": "Critical AI, generative art, artistic research, cybernetics, internet art, audio-visual performance",
                  "workshops": "local AI, embedding practice, AI bias, workshops, talks, talk recordings, writing"},
@@ -530,7 +529,7 @@ UI = {
         "ask_ex": ["What is Latent Heat Generation about?", "Why can “giraffe” be spelled in 51 ways?", "Which of your works deal with AI?", "What are you working on now?"],
         "ask_note": "caution: AI may create random correlations",
         "ask_more": "Privacy",
-        "read_at": "Read on %s", "tba": "Date TBA", "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
+        "tba": "Date TBA", "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
         "mt_note": "This website is written in English. Parts of the translation were made with AI and may contain errors.",
         "mt_ok": "OK",
         "ask_err": "Sorry, that didn’t work. Please try again in a moment, or write to %s.",
@@ -541,9 +540,8 @@ UI = {
         "nav": {"works": "Arbeiten", "workshops": "Vorträge, Workshops & Texte", "about": "Über mich", "blog": "Blog (archiviert)", "friends": "Freunde"},
         "menu": "Menü", "more": "Mehr", "language": "Sprache", "privacy": "Datenschutz",
         "selected": "Ausgewählte Arbeiten", "all_works": "Alle Arbeiten (%d) →",
-        "works_lead": "Installationen, Performances, Netzkunst und künstlerische Forschung, %s–%s.",
         "works_desc": "Ausgewählte Arbeiten von %s, %s–%s: Installationen, Performances, Netzkunst und künstlerische Forschung zu KI.",
-        "Topics": "Themen", "Email": "E-Mail", "contact_note": "Workshops, Vorträge und Kooperationen: Anfragen bitte per E-Mail.", "work_by": "%s von %s, %s.",
+        "Email": "E-Mail", "contact_note": "Workshops, Vorträge und Kooperationen: Anfragen bitte per E-Mail.", "work_by": "%s von %s, %s.",
         "tags": {"works": "Kritische KI, generative Kunst, künstlerische Forschung, Kybernetik, Netzkunst, audiovisuelle Performance",
                  "about": "Kritische KI, generative Kunst, künstlerische Forschung, Kybernetik, Netzkunst, audiovisuelle Performance",
                  "workshops": "lokale KI, Embedding-Praxis, KI-Bias, Workshops, Vorträge, Vortragsaufzeichnungen, Texte"},
@@ -567,7 +565,7 @@ UI = {
         "ask_ex": ["Worum geht es in Latent Heat Generation?", "Warum lässt sich „giraffe“ auf 51 Arten schreiben?", "Welche Ihrer Arbeiten beschäftigen sich mit KI?", "Woran arbeiten Sie gerade?"],
         "ask_note": "Achtung: KI kann zufällige Zusammenhänge erzeugen · %s",
         "ask_more": "Datenschutz",
-        "read_at": "Lesen auf %s", "tba": "Termin folgt", "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
+        "tba": "Termin folgt", "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
         "mt_note": "Bitte beachten Sie: Diese Website wird auf Englisch verfasst. Teile der deutschen Übersetzung wurden mit KI erstellt und können Fehler enthalten.",
         "mt_ok": "Verstanden",
         "ask_err": "Das hat leider nicht geklappt. Bitte gleich noch einmal versuchen oder an %s schreiben.",
@@ -578,9 +576,8 @@ UI = {
         "nav": {"works": "創作計畫", "workshops": "講座、工作坊與書寫", "about": "關於", "blog": "部落格（封存）", "friends": "朋友"},
         "menu": "選單", "more": "更多", "language": "語言", "privacy": "隱私權",
         "selected": "精選作品", "all_works": "全部作品（%d）→",
-        "works_lead": "裝置、表演、網路藝術與藝術研究，%s–%s。",
         "works_desc": "%s的精選作品，%s–%s：裝置、表演、網路藝術，以及關於人工智慧的藝術研究。",
-        "Topics": "主題", "Email": "信箱", "contact_note": "工作坊、講座與合作邀約，歡迎來信。", "work_by": "%s，%s，%s。",
+        "Email": "信箱", "contact_note": "工作坊、講座與合作邀約，歡迎來信。", "work_by": "%s，%s，%s。",
         "tags": {"works": "批判性人工智慧、生成藝術、藝術研究、模控論、網路藝術、音像演出",
                  "about": "批判性人工智慧、生成藝術、藝術研究、模控論、網路藝術、音像演出",
                  "workshops": "本地端人工智慧、嵌入向量實作、人工智慧偏見、工作坊、講座、講座錄影、書寫"},
@@ -604,7 +601,7 @@ UI = {
         "ask_ex": ["《Latent Heat Generation》在談什麼？", "為什麼「giraffe」可以有 51 種拼法？", "你有哪些作品跟人工智慧有關？", "你現在在做什麼？"],
         "ask_note": "注意：人工智慧可能產生隨機的關聯性",
         "ask_more": "隱私權",
-        "read_at": "在 %s 閱讀", "tba": "日期待定", "kinds": {"talk": "演講", "workshop": "工作坊"}, "read": "閱讀", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
+        "tba": "日期待定", "kinds": {"talk": "演講", "workshop": "工作坊"}, "read": "閱讀", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
         "mt_note": "請注意：本網站以英文為主，部分中文由人工智慧翻譯，可能會有錯誤。",
         "mt_ok": "知道了",
         "ask_err": "抱歉，暫時無法回答。請稍後再試，或寫信至 %s。",
@@ -638,10 +635,6 @@ def versioned(path):
         except OSError:  # e.g. the admin's in-browser preview, which has no assets/ folder
             _versions[path] = ""
     return "%s?v=%s" % (url(path), _versions[path]) if _versions[path] else url(path)
-
-
-def idx(n):
-    return ""  # numbering removed from the design; kept as a hook
 
 
 def breadcrumbs(path, title, lang):
@@ -783,10 +776,9 @@ def pager(items, i, base, label, noun):
         noun, one(prev, i, "←") if prev else "<span></span>", one(nxt, i + 2, "→") if nxt else "<span></span>")
 
 
-def page_head(title, lead="", tags=""):
-    return '<header class="page-head"><h1 class="page-title">%s</h1>%s%s</header>' % (
-        esc(title), '<p class="lead">%s</p>' % esc(lead) if lead else "",
-        '<p class="topics"><span class="mono">%s</span> %s</p>' % (esc(UI[CUR[0]]["Topics"]), esc(tags)) if tags else "")
+def page_head(title, lead=""):
+    return '<header class="page-head"><h1 class="page-title">%s</h1>%s</header>' % (
+        esc(title), '<p class="lead">%s</p>' % esc(lead) if lead else "")
 
 
 def webpage_ld(kind, path, name, desc, lang, tags):
@@ -804,13 +796,15 @@ def work_alt(w, lang, k=0, n=0):
     return "%s (%d/%d)" % (t, k, n) if n > 1 else t
 
 
-def work_card(n, w, lang, kw=False):
+def work_card(w, lang, kw=False):
+    """A work in a list; on the works page with its keywords and its size (works[].size: large, wide)."""
     c = cover_of(w)
     line = tr(w, "kw", lang) if kw else ""
-    return ('<a class="card" href="%s"><div class="thumb">%s</div><div class="cap">%s<span class="t">%s%s</span>'
+    size = " " + w["size"] if kw and w.get("size") in ("large", "wide") else ""
+    return ('<a class="card%s" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s%s</span>'
             '<span class="mono">%s</span>%s%s</div></a>') % (
-        url(LP[lang] + "works/%s/" % w["slug"]), img(c, 900, work_alt(w, lang)) if c else '<span class="ph">%s</span>' % esc(w["title"]),
-        idx(n), esc(w["title"]), '<span class="zh" lang="zh-Hant">%s</span>' % esc(w["title_zh"]) if w.get("title_zh") else "",
+        size, url(LP[lang] + "works/%s/" % w["slug"]), img(c, 900, work_alt(w, lang)) if c else '<span class="ph">%s</span>' % esc(w["title"]),
+        esc(w["title"]), '<span class="zh" lang="zh-Hant">%s</span>' % esc(w["title_zh"]) if w.get("title_zh") else "",
         esc(w.get("year")) + (" · " + esc(tr(w, "status", lang)) if w.get("status") else ""),
         # collaborations are named on every card, not only on the work page (part before ";" = the people)
         '<span class="with mono">%s</span>' % esc(UI[lang]["work_with"] % w["collaborators"].split(";")[0].strip()) if w.get("collaborators") else "",
@@ -920,8 +914,6 @@ def ask_box(lang):
 
 years = sorted(w["year"][:4] for w in works if w.get("year"))
 y0, y1 = (years[0], years[-1]) if years else ("", "")
-platforms = sorted({"Vimeo" if "vimeo" in (p.get("video") or "") else "YouTube"
-                    for p in D.get("performances", []) if not p.get("hidden")})
 
 def redirect(old, new):
     """A tiny page that forwards an old URL (e.g. writing/ -> blog/)."""
@@ -959,7 +951,7 @@ for L in LANGS:
              esc(json.dumps(hidden_links(P), ensure_ascii=False)),
              esc(S["name"]), esc(S.get("name_zh", "")), ask_box(L), home_text(L),
              esc(u["selected"]),
-             "".join(work_card(i + 1, w, L) for i, w in enumerate(works[:3])), url(P + "works/"), esc(u["all_works"] % len(works))),
+             "".join(work_card(w, L) for w in works[:3]), url(P + "works/"), esc(u["all_works"] % len(works))),
          ld=person(L), full=True, lang=L, alts=each(""), og_title=tr(S, "share_title", L) or None)
 
     SHORT_HOST = {"thephotographersgallery.org.uk": "The Photographers’ Gallery"}
@@ -981,9 +973,7 @@ for L in LANGS:
                                    p.get("year", ""), tr(p, "note", L), more=p.get("link", "")) for p in perfs)
     def works_grid(L):
         # one grid of mixed sizes: works[].size "large" (two columns, two rows), "wide" (two columns), else one column
-        cards = "".join(work_card(i + 1, w, L, kw=True).replace('<a class="card"', '<a class="card %s"' % w["size"], 1)
-                        if w.get("size") in ("large", "wide") else work_card(i + 1, w, L, kw=True) for i, w in enumerate(works))
-        return '<div class="grid mosaic">%s</div>' % cards
+        return '<div class="grid mosaic">%s</div>' % "".join(work_card(w, L, kw=True) for w in works)
 
     page(P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)),
          '<header class="page-head"><h1 class="page-title">%s</h1>%s</header>' % (
@@ -1038,9 +1028,9 @@ for L in LANGS:
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
+        body = ('<article class="work"><aside class="work-info"><h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
                 '<div class="plates">%s</div>%s%s</article>') % (
-            idx(i + 1), esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
+            esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), ' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text),
             plates,
@@ -1134,7 +1124,7 @@ for L in LANGS:
 
     bio = tr(D["about"], "bio", L)
     more = tr(D["about"], "text", L)  # the longer text under the bio (the bio alone stays the page description)
-    about_mail = S.get("email_alt") or S["email"]  # the address shown on the About page (the sidebar has site.email)
+    about_mail = S.get("email_alt") or S["email"]  # the address shown on the About page (the footer has site.email)
     page(P + "about/", u["about"], share_text("about", L, bio),
          # the bio first; the longer text sits in a column on the right on wide screens and is folded
          # on phones and tablets ("Read more"; assets/site.js opens it on wide screens)
