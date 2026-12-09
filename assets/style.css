@@ -697,20 +697,3 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
   .prow.l2 { flex-direction: column; }
   .prow.l2 figure, .prow.l2.part figure { flex: none; width: 100%; }
 }
-
-/* work pages, text and pictures alternating (build.py, "flow"): title and lead beside the facts, then the first picture
-   across the page, a part of the text in a reading column, the next row of pictures, and so on */
-.work.flow { display: block; }
-.work-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem 4rem; align-items: end; margin-bottom: 2.5rem; }
-.work-head .idx { display: block; margin-bottom: 0.875rem; }
-.work-head h1 { font-size: clamp(2rem, 3vw, 2.875rem); line-height: 1.1; }
-.work-head .zh { font-size: 1.25rem; color: var(--mut); margin-top: 0.375rem; }
-.work-head .work-lead { margin-top: 1.5rem; max-width: 44rem; font-size: clamp(1.1875rem, 1.45vw, 1.3125rem); line-height: 1.55; letter-spacing: -0.005em; }
-.work.flow .plates { gap: 2rem; }
-.work.flow .prow { gap: var(--gap); }
-.flow-text { max-width: 42rem; margin: 1.5rem 0 2.5rem calc(var(--col) * .5); font-size: 1.125rem; line-height: 1.75; }
-.flow-text p + p, .flow-text p + ul, .flow-text ul + p { margin-top: .9em; }
-.flow-text h3 { font-size: 1.125rem; margin: 0 0 .5em; }
-.flow-text p + h3, .flow-text ul + h3 { margin-top: 1.6em; }
-@media (max-width: 1024px) { .flow-text { margin-left: 0; } .work-head { grid-template-columns: 1fr; align-items: start; } }
-@media (max-width: 800px) { .work.flow .plates { gap: var(--gap); } .flow-text { margin: 1rem 0 1.75rem; font-size: 1.0625rem; } }

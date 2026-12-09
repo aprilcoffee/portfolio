@@ -405,10 +405,6 @@ def linkify(text):
 
 def prose(text):
     """Work descriptions: blank line = paragraph, '# ' = heading, lines starting with '· ' = list."""
-    return "".join(prose_parts(text))
-
-
-def prose_parts(text):
     parts = []
     for p in re.split(r"\n\s*\n", text or ""):
         p = p.strip()
@@ -425,30 +421,7 @@ def prose_parts(text):
             parts.append(("<p>%s</p>" % linkify(intro).replace("\n", "<br>") if intro else "") + '<ul class="dots">%s</ul>' % lis)
         else:
             parts.append("<p>%s</p>" % linkify(p).replace("\n", "<br>"))
-    return parts
-
-
-def text_chunks(parts, n):
-    """Split paragraphs into n groups of about the same length (a heading stays with what follows it)."""
-    paras = []
-    for p in parts:
-        if paras and paras[-1].startswith("<h3>") and paras[-1].endswith("</h3>"):
-            paras[-1] += p
-        else:
-            paras.append(p)
-    n = max(1, min(n, len(paras)))
-    total = sum(len(p) for p in paras) or 1
-    out, cur, acc = [], [], 0
-    for k, p in enumerate(paras):
-        cur.append(p)
-        acc += len(p)
-        left = len(paras) - k - 1
-        if len(out) < n - 1 and (acc >= total * (len(out) + 1) / n or left == n - 1 - len(out)):
-            out.append("".join(cur))
-            cur = []
-    if cur:
-        out.append("".join(cur))
-    return out
+    return "".join(parts)
 
 
 # a URL in running text that isn't already inside Markdown link syntax
@@ -1052,36 +1025,25 @@ for L in LANGS:
                 runs[-1][1].append(f)
             else:
                 runs.append((lv, [f]))
-        blocks = [plates] if plates else []  # video and clips come first, as one block
         for lv, fs in runs:
             if lv == 1:
-                blocks += [f.replace("<figure>", '<figure class="l1">', 1) for f in fs]
+                plates += "".join(f.replace("<figure>", '<figure class="l1">', 1) for f in fs)
                 continue
             n = 2 if lv == 2 else 3
             for r in range(0, len(fs), n):
                 row = fs[r:r + n]
-                blocks.append('<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row)))
+                plates += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
         text = tr(w, "text", L)
         # a translation may be missing: then the English text is shown, marked as English
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        # text and pictures alternate (2026-12, after philippschmitt.com): the first picture, then a part of the text,
-        # the next row of pictures, the next part... about two paragraphs at a time; pictures left over close the page
-        tparts = prose_parts(text)
-        chunks = text_chunks(tparts, max(1, min(len(blocks), (len(tparts) + 1) // 2)))
-        tattr = ' lang="%s"' % tl if tl != HREFLANG[L] else ""
-        flow = ""
-        for k, b in enumerate(blocks):
-            flow += b
-            if k < len(chunks):
-                flow += '<div class="prose flow-text"%s>%s</div>' % (tattr, chunks[k])
-        flow += "".join('<div class="prose flow-text"%s>%s</div>' % (tattr, c) for c in chunks[len(blocks):])
-        body = ('<article class="work flow"><header class="work-head"><div class="work-title">%s<h1>%s</h1>%s%s</div>%s</header>'
+        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
                 '<div class="plates">%s</div>%s%s</article>') % (
             idx(i + 1), esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
-            meta(rows), flow,
+            meta(rows), ' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text),
+            plates,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
