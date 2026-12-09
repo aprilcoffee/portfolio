@@ -678,7 +678,7 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 #past .ev-list .cv-row { font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
 #past .ev-list .cv-row .mono { color: var(--dim); }
 @media (max-width: 800px) {
-  #talks { padding: 1.75rem 1.25rem 2.25rem; margin-left: -1.25rem; margin-right: -1.25rem; }
+  #talks { padding: 1.75rem var(--pad) 2.25rem; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
   #talks .perf.talks { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
   #talks .perf-card, #talks .perf-card .thumb { aspect-ratio: auto; }
   #talks .perf-card .thumb { aspect-ratio: 16 / 9; }
