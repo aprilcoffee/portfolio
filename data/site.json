@@ -190,13 +190,13 @@
         }
       ],
       "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
-      "text": "Paper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).\n\nWhat happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.",
+      "text": "What happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.\n\nPaper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).",
       "hidden": false,
       "aliases": [
         "/works/steer-through-the-inner-residue"
       ],
-      "text_zh": "論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。\n\n當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。",
-      "text_de": "Aufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).\n\nWas passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.",
+      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
+      "text_de": "Was passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.\n\nAufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).",
       "type_de": "KI-Videoinstallation",
       "type_zh": "人工智慧影像裝置",
       "video_thumb": "https://i.vimeocdn.com/video/2131561516-dd24130e009a36218d32fd00a1f89b423817edd70b9cb70f2e4f8b1fb1601804-d_1280",
@@ -228,7 +228,10 @@
       "kw_de": "KI-Videoinstallation",
       "kw_zh": "人工智慧影像裝置",
       "materials_de": "LED-Panels, Video-Controller, Open-Weight-Diffusionsmodelle",
-      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型"
+      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型",
+      "lead": "LED panels show images that an open-weight diffusion model makes from its own previous output, with no text prompt at all. Loop after loop, colours oversaturate, forms break into patterns, and different starting images arrive at the same motifs: a visual fingerprint of the model that nobody designed.",
+      "lead_de": "LED-Panels zeigen Bilder, die ein Open-Weight-Diffusionsmodell aus seinem eigenen vorherigen Output erzeugt, ganz ohne Text-Prompt. Schleife um Schleife übersättigen die Farben, Formen zerfallen in Muster, und verschiedene Ausgangsbilder landen bei denselben Motiven: ein visueller Fingerabdruck des Modells, den niemand entworfen hat.",
+      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。"
     },
     {
       "slug": "interpolation-of-the-invisible-color",
@@ -306,7 +309,10 @@
       "kw_zh": "策展計畫、互動裝置",
       "summary": "An exhibition at the Storage Museum Düsseldorf that sets two kinds of mapping side by side: the physical order of the museum’s storage, and the latent space in which generative AI models compress the same holdings.",
       "summary_de": "Eine Ausstellung im Storage Museum Düsseldorf, die zwei Formen der Kartierung gegenüberstellt: die physische Ordnung des Lagers und den latenten Raum, in dem generative KI-Modelle denselben Bestand komprimieren.",
-      "summary_zh": "在杜塞道夫 Storage Museum 的展覽，並置兩種「繪製地圖」的方式：美術館庫房的實體秩序，以及生成式人工智慧模型把同一批典藏壓縮進去的潛在空間。"
+      "summary_zh": "在杜塞道夫 Storage Museum 的展覽，並置兩種「繪製地圖」的方式：美術館庫房的實體秩序，以及生成式人工智慧模型把同一批典藏壓縮進去的潛在空間。",
+      "lead": "The 479 works on the ten shelves of the Storage Museum Düsseldorf, mapped a second time by embeddings computed entirely on local machines. Visitors move through the collection by machine-measured similarity, beside the order the museum staff built by hand, and are reminded that correlation is not meaning.",
+      "lead_de": "Die 479 Werke auf den zehn Regalen des Storage Museum Düsseldorf, ein zweites Mal kartiert durch Embeddings, die vollständig auf lokalen Rechnern berechnet wurden. Besucher*innen bewegen sich nach maschinell gemessener Ähnlichkeit durch die Sammlung, neben der Ordnung, die das Museumsteam von Hand angelegt hat, und werden daran erinnert, dass Korrelation keine Bedeutung ist.",
+      "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。"
     },
     {
       "slug": "latent-heat-generation",
@@ -385,7 +391,13 @@
       ],
       "kw": "Artistic Research, Video Installation",
       "kw_de": "Künstlerische Forschung, Videoinstallation",
-      "kw_zh": "藝術研究、影像裝置"
+      "kw_zh": "藝術研究、影像裝置",
+      "lead": "A thermal camera films a working graphics card, and its heat image becomes the starting image for a diffusion model, shown live on an LED panel. The waste heat of computation turns into the material of the image, and the work ties AI to the semiconductor supply chains that lead back to Taiwan.",
+      "lead_de": "Eine Wärmebildkamera filmt eine arbeitende Grafikkarte; ihr Wärmebild wird zum Ausgangsbild eines Diffusionsmodells und erscheint live auf einem LED-Panel. Die Abwärme der Berechnung wird zum Material des Bildes, und die Arbeit verbindet KI mit den Halbleiter-Lieferketten, die nach Taiwan zurückführen.",
+      "lead_zh": "熱像儀拍攝運轉中的顯示卡，熱影像成為擴散模型的起始圖像，即時顯示在 LED 面板上。運算的廢熱變成圖像的材料，作品也把人工智慧連回通往台灣的半導體供應鏈。",
+      "setup": "Computer with an NVIDIA RTX 4090, thermal camera, LED panel (HDMI), speaker",
+      "setup_de": "Rechner mit NVIDIA RTX 4090, Wärmebildkamera, LED-Panel (HDMI), Lautsprecher",
+      "setup_zh": "電腦（NVIDIA RTX 4090）、熱像儀、LED 面板（HDMI）、喇叭"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
@@ -449,7 +461,10 @@
       "kw": "Artistic Research, Talk",
       "kw_de": "Künstlerische Forschung, Vortrag",
       "kw_zh": "藝術研究、講座",
-      "materials_zh": "CLIP 分詞器、Stable Diffusion"
+      "materials_zh": "CLIP 分詞器、Stable Diffusion",
+      "lead": "Image models do not read words but tokens from a fixed dictionary, and in CLIP's dictionary “giraffe” can be spelled in 51 ways. Given to the model one by one, most spellings still draw a giraffe, while some drift towards an elephant or a horse. A talk and research project on the politics of language hidden in that dictionary.",
+      "lead_de": "Bildmodelle lesen keine Wörter, sondern Tokens aus einem festen Wörterbuch, und in CLIPs Wörterbuch lässt sich „giraffe“ auf 51 Arten buchstabieren. Einzeln an das Modell gegeben, zeichnen die meisten Schreibweisen noch eine Giraffe, manche driften zu einem Elefanten oder einem Pferd. Ein Vortrag und Forschungsprojekt über die Sprachpolitik, die in diesem Wörterbuch steckt.",
+      "lead_zh": "圖像模型讀的不是字，而是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，giraffe 有 51 種拼法。一種一種送進模型，大多數拼法仍畫出長頸鹿，有些卻漂向大象或馬。這是一場講座，也是一項研究，談這本字典裡藏著的語言政治。"
     },
     {
       "slug": "sixteen-tokens-for-a-cave",
@@ -587,7 +602,10 @@
       ],
       "kw": "Interactive Game, LLM",
       "kw_de": "Interaktives Spiel, LLM",
-      "kw_zh": "互動遊戲、大型語言模型"
+      "kw_zh": "互動遊戲、大型語言模型",
+      "lead": "A game around a large language model: players have to talk JJ, a character that imitates technology but refuses to work, into cooperating. It borrows the Taiwanese custom of placing a pack of Kuai Kuai snacks on machines to keep them obedient, and turns it into an introduction to jailbreaking.",
+      "lead_de": "Ein Spiel um ein großes Sprachmodell: Die Spieler*innen müssen JJ, eine Figur, die Technik imitiert, aber nicht arbeiten will, zur Mitarbeit überreden. Es greift den taiwanischen Brauch auf, eine Packung Kuai-Kuai-Snacks auf Maschinen zu legen, damit sie gehorchen, und macht daraus eine Einführung ins Jailbreaking.",
+      "lead_zh": "一個圍繞大型語言模型的遊戲：玩家要說服 JJ 合作，JJ 模仿科技，卻不肯工作。作品借用台灣在機器上放乖乖、讓它「乖乖」運作的習俗，變成認識「越獄」（Jailbreak）的入口。"
     },
     {
       "slug": "self-cannibalizing-ai",
@@ -964,7 +982,7 @@
       "title_zh": "月光・段",
       "year": "2018",
       "type": "Light Installation, Public Art",
-      "materials": "7 segment, scaffolding, wood board — 200 × 100 × 250 cm",
+      "materials": "7 segment, scaffolding, wood board",
       "collaborators": "LLL (林瑜亮 Lin Yu-Liang, 李翎暄 Li Ling-Syuan)",
       "cover": "images/wix/4eb1dd_8f2574ee3a384d79a224cb20f25692a2~mv2.webp",
       "images": [
@@ -983,8 +1001,8 @@
       "text_de": "Für das Yue-Jin-Laternenfest wollten wir eine reine Lichtarbeit entwickeln, die auf dem Fluss von Zahlen beruht. Inspiriert von der Form des Bezirks Yanshui, die an eine Mondsichel erinnert, antworteten wir mit der Gestalt eines Vollmonds.\n\nDer Mond war früher ein Werkzeug der Zeitrechnung; heute sehen wir „Zeit“ meist in elektronischer Form. Wir übersetzen diese elektronischen Ziffern in 7-Segment-Leuchten und verbinden Mond und Zahlen. Wo sich Altes und Neues durchdringen, zeigt sich zugleich die Schönheit der Zahl und des Mondes.",
       "type_de": "Lichtinstallation, Kunst im öffentlichen Raum",
       "type_zh": "燈光裝置、公共藝術",
-      "materials_de": "7-Segment-Anzeigen, Gerüst, Holzplatten — 200 × 100 × 250 cm",
-      "materials_zh": "七段顯示器、鷹架、木板 — 200 × 100 × 250 cm",
+      "materials_de": "7-Segment-Anzeigen, Gerüst, Holzplatten",
+      "materials_zh": "七段顯示器、鷹架、木板",
       "tags": [
         "light installation",
         "seven-segment display",
@@ -1008,7 +1026,8 @@
       ],
       "kw": "Light Installation, Public Art",
       "kw_de": "Lichtinstallation, Kunst im öffentlichen Raum",
-      "kw_zh": "燈光裝置、公共藝術"
+      "kw_zh": "燈光裝置、公共藝術",
+      "dimensions": "200 × 100 × 250 cm"
     },
     {
       "slug": "message-in-a-bottle",
@@ -1121,7 +1140,7 @@
       "title_zh": "光段",
       "year": "2017",
       "type": "Light Installation",
-      "materials": "7 segment light, light stand, angle steel, self-designed PCB board — 175 × 35 × 30 cm",
+      "materials": "7 segment light, light stand, angle steel, self-designed PCB board",
       "collaborators": "LLL (林瑜亮 Lin Yu-Liang, 李翎暄 Li Ling-Syuan)",
       "cover": "images/wix/4eb1dd_6f5c193c2808446bb77995688f32161b~mv2_d_3888_2592_s_4_2.webp",
       "images": [
@@ -1142,8 +1161,8 @@
       "text_de": "Wir stellen uns die Bewegungen und Flüsse von Information im digitalen Zeitalter vor: Zahlen, die eine nach der anderen steigen und fallen – so wie Ereignisse in der Gegenwart aufeinanderfolgen, erwartbar und doch ohne erkennbaren Anfang. Dieses Bild übersetzen wir in eine Vielzahl rückwärts zählender Ziffern.\n\nJede Ziffer ist ein „Pixel“, das die verbleibende Leuchtdauer eines Lichtpunkts angibt – ein Countdown von 9 bis zum Erlöschen. Zwischen Nahsicht und Überblick entsteht ein Spiel von Licht und Schatten: Aus der Ferne eine flirrende Lichtperformance, aus der Nähe ist jeder einzelne Vorgang im Detail zu sehen.",
       "type_de": "Lichtinstallation",
       "type_zh": "燈光裝置",
-      "materials_de": "7-Segment-Leuchten, Lichtstativ, Winkelstahl, selbst entworfene Platine — 175 × 35 × 30 cm",
-      "materials_zh": "七段顯示燈、燈架、角鋼、自製電路板 — 175 × 35 × 30 cm",
+      "materials_de": "7-Segment-Leuchten, Lichtstativ, Winkelstahl, selbst entworfene Platine",
+      "materials_zh": "七段顯示燈、燈架、角鋼、自製電路板",
       "tags": [
         "light installation",
         "seven-segment display",
@@ -1167,7 +1186,8 @@
       ],
       "kw": "Light Installation",
       "kw_de": "Lichtinstallation",
-      "kw_zh": "燈光裝置"
+      "kw_zh": "燈光裝置",
+      "dimensions": "175 × 35 × 30 cm"
     },
     {
       "slug": "inevitable-cross-of-the-parallel",

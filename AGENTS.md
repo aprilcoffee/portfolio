@@ -71,7 +71,7 @@
 | `site` | `description`、`statement`、`job_title`、`home_text` | `description_de/_zh`、`statement_de/_zh`、`job_title_de/_zh`、`home_text_de/_zh` |
 
 `home_text` 是首頁下方的大字，留空時只留白不顯示（不會退回英文或 statement）；`statement` 只用在 JSON-LD、分享與 llms.txt，不顯示在首頁。
-| `works[]` | `text`、`type`、`materials`、`status`、`tags`（主題標籤，list） | `text_de/_zh`、`type_de/_zh`、`materials_de/_zh`、`status_de/_zh`、`tags_de/_zh` |
+| `works[]` | `text`、`type`、`materials`、`status`、`tags`（主題標籤，list）、`lead`、`dimensions`、`duration`、`setup` | `text_de/_zh`、`type_de/_zh`、`materials_de/_zh`、`status_de/_zh`、`tags_de/_zh`、`lead_de/_zh`、`dimensions_de/_zh`、`duration_de/_zh`、`setup_de/_zh` |
 | `press[]`（講座錄影與他人評論） | `note` | `note_de/_zh` |
 | `performances[]`（作品頁下方的表演紀錄） | `note`、`title`（只在需要區分時，例如 Imaginary Landscape（表演版）） | `note_de/_zh`、`title_de/_zh` |
 | `workshops[]` | `title`、`summary`、`text`、`held` | `_de/_zh` |
@@ -84,6 +84,7 @@
   `site.name_zh`（劉庭均）也一樣。
 - CV 行沒有翻譯時，`build.py` 會給那一行加 `lang="en"`，讓瀏覽器與搜尋引擎知道這段是英文。
 - `works[].summary`（選填，+ `_de/_zh`）：搜尋結果與分享用的描述。只有作品文字開頭不適合當描述時才填（例如 Sixteen Tokens for a Cave 以 token 詩開頭）；沒填就用文字開頭。
+- `works[].lead`（選填，+ `_de/_zh`）：作品頁標題下方、資訊表上方的兩三句開頭摘要，用較大的字，寫觀眾在現場看到什麼（展覽的角度，不放論文引用）；也是 `summary` 留空時的頁面描述。`dimensions`（尺寸）、`duration`（長度）、`setup`（技術需求）顯示在資訊表的「媒材」下面，留空就不顯示；尺寸不要再寫進 `materials`。
 - `works[].status`（例如 In development）顯示在作品卡與作品頁的「Status」列；留空就不顯示。
 - `press[]` 的 `group` 只能是 `watch`（講座錄影，顯示在工作坊與講座頁）、`read`（他人引用或討論作品的文字，About 頁簡介下方、CV 之前的「引用與討論」／Cited and discussed，`#texts`）；展覽、活動、機構介紹頁不放；標題與來源不翻譯，沒有 `note_de/_zh` 時該語言顯示英文並標 `lang="en"`。
 - 側邊欄：主選單只有 `NAV`（創作計畫、講座與工作坊、關於），部落格與朋友在側欄下方的小字（`FOOT`），都在 `build.py` 開頭。表演沒有獨立頁，是作品頁最下方深色的「表演紀錄」區塊（`#performances`），沒有引言；中文寫「音像演出」不寫「影音表演」。作品的 `type` 與卡片小字 `kw` 用同一套詞（兩者保持一致）；影像裝置中文寫「影像裝置」；舊的 `/performance/`、`/press/` 轉址到新位置。中文名稱在 `UI["zh"]["nav"]`；中文側邊欄用標題字體（`assets/style.css` 的 `html:lang(zh) .nav a`）。
