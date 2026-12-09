@@ -32,26 +32,18 @@
 <link rel="preload" href="/assets/fonts/Minipax-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19"></noscript>
 <link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=056b0fcb">
+<link rel="stylesheet" href="/assets/style.css?v=dee8c41b">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Raspberry Pi Python 燈條控制 (ws281x 系列)", "datePublished": "2021-03-12", "inLanguage": "zh-Hant", "url": "https://liutingchun.com/blog/raspberry-pi-python-light-strip/", "image": "https://liutingchun.com/images/wix/4eb1dd_2c024145eb3340659134cb0f6d09dbda~mv2.webp", "description": "如何使用 Python 操作彩色 LED 燈條，安裝相關套件與使用規格。", "author": {"@type": "Person", "name": "Ting-Chun Liu", "url": "https://liutingchun.com/", "jobTitle": "Media artist"}, "mainEntityOfPage": "https://liutingchun.com/blog/raspberry-pi-python-light-strip/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ting-Chun Liu", "item": "https://liutingchun.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog (archived)", "item": "https://liutingchun.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi Python 燈條控制 (ws281x 系列)", "item": "https://liutingchun.com/blog/raspberry-pi-python-light-strip/"}]}]</script>
 </head>
 <body>
-<aside class="side" id="side" lang="en">
+<header class="side" id="side" lang="en">
   <div class="side-head">
     <a class="brand" href="/"><span class="brand-en">Ting-Chun Liu</span><span class="brand-zh" lang="zh-Hant">劉庭均</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
   </div>
   <nav class="nav" id="nav" aria-label="Main"><a href="/works/"><span>Works</span></a><a href="/workshops/"><span>Talks, Workshops &amp; Writing</span></a><a href="/about/"><span>About</span></a></nav>
   <nav class="langs" aria-label="Language"><a href="/blog/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/zh/blog/" hreflang="zh-Hant" lang="zh-Hant">繁中</a></nav>
-  <div class="side-foot">
-    <div class="signal" data-effect="signal" aria-hidden="true"></div>
-    <nav class="foot-nav" aria-label="More"><a href="/blog/" class="on" aria-current="page">Blog (archived)</a><a href="/friends/">Friends</a></nav>
-    <div><a href="mailto:tingchun.liu.tw@gmail.com">tingchun.liu.tw@gmail.com</a></div>
-    <div class="links"><a href="https://www.instagram.com/liu_tingchun/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/aprilcoffee" target="_blank" rel="noopener">GitHub</a></div>
-    <div>© 2026 Ting-Chun Liu</div>
-    <div class="legal"><a href="/impressum/" lang="de">Impressum</a><a href="/datenschutz/">Privacy</a></div>
-  </div>
-</aside>
+</header>
 <main class="main" id="main">
 <article class="post"><aside class="post-info" lang="en"><h1 lang="zh-Hant">Raspberry Pi Python 燈條控制 (ws281x 系列)</h1><dl class="meta"><dt>Date</dt><dd>2021-03-12</dd><dt>Category</dt><dd>technique</dd><dt>Author</dt><dd><a href="https://liutingchun.com/about/">Ting-Chun Liu, media artist</a></dd></dl><a class="back" href="/blog/">← Blog Archive</a></aside><div class="prose post-body"><p>這篇貼文想簡單分享一些如何使用python操作彩色LED燈條，如何安裝相關套件跟一些使用規格。原理其實跟使用Arduino搭配NeoPixel或FastLED這兩款套件相同，只是在這邊語法上會使用Raspberry Pi的GPIO與Python。如果對寫程式比較棘手，也推薦直接購買LED燈條控制器 (如 T500K) 搭配適當的軟體 (LEDEdit)，就可以直接將影片map成燈光。因為發現自己始終沒有整理好的檔案，所以決定順手寫一下部落格來做個資料的整理。</p>
 <p>使用python的好處是，當進行與其他軟體的互動或通訊時，相容性會高很多。遠端操作上也可以直接使用<a href="/blog/raspberrypi-python-osc/">OSC進行通訊</a>，或是Websocket等等各種協定。對於只會撰寫python的朋友也會容易許多。</p>
@@ -145,6 +137,14 @@ while True:
 <p>當我們可以操作單顆燈時，變化便可以自己設定。</p>
 <p>祝大家玩得愉快</p></div><nav class="pager" aria-label="Posts"><a href="/blog/xanadu-travel-agency/"><span class="mono">←</span><span class="t">海灘作為想像的彼方—仙納度旅行社計畫</span></a><a href="/blog/raspberry-pi3-b-plus-video-sync/"><span class="mono">→</span><span class="t">Raspberry Pi3 B+ 同步播放器</span></a></nav></article>
 </main>
+<footer class="side-foot" lang="en">
+  <div class="signal" data-effect="signal" aria-hidden="true"></div>
+  <nav class="foot-nav" aria-label="More"><a href="/blog/" class="on" aria-current="page">Blog (archived)</a><a href="/friends/">Friends</a></nav>
+  <div><a href="mailto:tingchun.liu.tw@gmail.com">tingchun.liu.tw@gmail.com</a></div>
+  <div class="links"><a href="https://www.instagram.com/liu_tingchun/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/aprilcoffee" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="legal"><a href="/impressum/" lang="de">Impressum</a><a href="/datenschutz/">Privacy</a></div>
+  <div>© 2026 Ting-Chun Liu</div>
+</footer>
 
 <script src="/assets/site.js?v=ce2fb605" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="/assets/effects.js?v=e3f489b7" defer></script>
 </body>
