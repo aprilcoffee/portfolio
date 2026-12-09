@@ -2,9 +2,9 @@
    White ground, text and image composed on one grid, one rare red accent. */
 
 /* Everything is sized in rem: the whole layout follows the root font size, so the
-   desktop scale below reproduces the design as it looked at 80% browser zoom.
+   desktop scale below started from the design as it looked at 80% browser zoom (raised to 87.5% in 2026-12: text was too small).
    Phones keep 100%. */
-html { font-size: 80%; }
+html { font-size: 87.5%; }
 @media (max-width: 800px) { html { font-size: 100%; } }
 
 :root {
@@ -17,7 +17,7 @@ html { font-size: 80%; }
   --red: #e4032e;
 
   /* on wide screens the whole page (menu, content, footer) stops at --wrap and sits in the middle */
-  --wrap: 108rem;
+  --wrap: 96rem;
   --pad: max(2.75rem, calc((100vw - var(--wrap)) / 2));
   --gap: 0.875rem;          /* gutter between plates */
   --col: 41.25rem;         /* information column (work text) */
