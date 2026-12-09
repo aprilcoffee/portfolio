@@ -161,80 +161,6 @@
   },
   "works": [
     {
-      "slug": "steering-through-the-inner-residue",
-      "title": "Steering Through the Inner Residue",
-      "title_zh": "",
-      "year": "2026",
-      "type": "AI Video Installation",
-      "materials": "LED panels, video controllers, open-weight diffusion models",
-      "collaborators": "Leon-Etienne Kühr",
-      "cover": "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
-      "images": [
-        "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
-        "images/wix/4eb1dd_4b9a48e197954f8086a4cba4dfe051fd~mv2.webp",
-        "images/wix/4eb1dd_1087aba70b4d4c4faf0c1877c7176a74~mv2.webp",
-        "images/wix/4eb1dd_df3ca811dff34a67a4b0c7f2ac0a0bc0~mv2.webp",
-        "images/wix/4eb1dd_01f05030cafe4471ada61f91b7d14f36~mv2.webp",
-        "images/wix/4eb1dd_41e25155b22f416e8724d434e8708f94~mv2.webp",
-        "images/wix/4eb1dd_a1842ea4c21e49e49c74422da3a667a8~mv2.webp"
-      ],
-      "video": "https://vimeo.com/1171767792",
-      "links": [
-        {
-          "label": "Paper (ACM Digital Library)",
-          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463"
-        },
-        {
-          "label": "Talk, Expanded 2026, Linz",
-          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/"
-        }
-      ],
-      "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
-      "text": "What happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.\n\nPaper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).",
-      "hidden": false,
-      "aliases": [
-        "/works/steer-through-the-inner-residue"
-      ],
-      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
-      "text_de": "Was passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.\n\nAufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).",
-      "type_de": "KI-Videoinstallation",
-      "type_zh": "人工智慧影像裝置",
-      "video_thumb": "https://i.vimeocdn.com/video/2131561516-dd24130e009a36218d32fd00a1f89b423817edd70b9cb70f2e4f8b1fb1601804-d_1280",
-      "tags": [
-        "recursion",
-        "feedback",
-        "diffusion models",
-        "model collapse",
-        "cybernetics",
-        "video installation"
-      ],
-      "tags_de": [
-        "Rekursion",
-        "Feedback",
-        "Diffusionsmodelle",
-        "Modellkollaps",
-        "Kybernetik",
-        "Videoinstallation"
-      ],
-      "tags_zh": [
-        "遞迴",
-        "回授",
-        "擴散模型",
-        "模型崩壞",
-        "模控論",
-        "影像裝置"
-      ],
-      "kw": "AI Video Installation",
-      "kw_de": "KI-Videoinstallation",
-      "kw_zh": "人工智慧影像裝置",
-      "materials_de": "LED-Panels, Video-Controller, Open-Weight-Diffusionsmodelle",
-      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型",
-      "lead": "LED panels show images that an open-weight diffusion model makes from its own previous output, with no text prompt at all. Loop after loop, colours oversaturate, forms break into patterns, and different starting images arrive at the same motifs: a visual fingerprint of the model that nobody designed.",
-      "lead_de": "LED-Panels zeigen Bilder, die ein Open-Weight-Diffusionsmodell aus seinem eigenen vorherigen Output erzeugt, ganz ohne Text-Prompt. Schleife um Schleife übersättigen die Farben, Formen zerfallen in Muster, und verschiedene Ausgangsbilder landen bei denselben Motiven: ein visueller Fingerabdruck des Modells, den niemand entworfen hat.",
-      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。",
-      "size": "large"
-    },
-    {
       "slug": "interpolation-of-the-invisible-color",
       "title": "Interpolation of the Invisible Color",
       "title_zh": "",
@@ -315,6 +241,80 @@
       "lead_de": "Die 479 Werke auf den zehn Regalen des Storage Museum Düsseldorf, ein zweites Mal kartiert durch Embeddings, die vollständig auf lokalen Rechnern berechnet wurden. Besucher*innen bewegen sich nach maschinell gemessener Ähnlichkeit durch die Sammlung, neben der Ordnung, die das Museumsteam von Hand angelegt hat, und werden daran erinnert, dass Korrelation keine Bedeutung ist.",
       "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。",
       "size": "wide"
+    },
+    {
+      "slug": "steering-through-the-inner-residue",
+      "title": "Steering Through the Inner Residue",
+      "title_zh": "",
+      "year": "2026",
+      "type": "AI Video Installation",
+      "materials": "LED panels, video controllers, open-weight diffusion models",
+      "collaborators": "Leon-Etienne Kühr",
+      "cover": "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
+      "images": [
+        "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
+        "images/wix/4eb1dd_4b9a48e197954f8086a4cba4dfe051fd~mv2.webp",
+        "images/wix/4eb1dd_1087aba70b4d4c4faf0c1877c7176a74~mv2.webp",
+        "images/wix/4eb1dd_df3ca811dff34a67a4b0c7f2ac0a0bc0~mv2.webp",
+        "images/wix/4eb1dd_01f05030cafe4471ada61f91b7d14f36~mv2.webp",
+        "images/wix/4eb1dd_41e25155b22f416e8724d434e8708f94~mv2.webp",
+        "images/wix/4eb1dd_a1842ea4c21e49e49c74422da3a667a8~mv2.webp"
+      ],
+      "video": "https://vimeo.com/1171767792",
+      "links": [
+        {
+          "label": "Paper (ACM Digital Library)",
+          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463"
+        },
+        {
+          "label": "Talk, Expanded 2026, Linz",
+          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/"
+        }
+      ],
+      "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
+      "text": "What happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.\n\nPaper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).",
+      "hidden": false,
+      "aliases": [
+        "/works/steer-through-the-inner-residue"
+      ],
+      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
+      "text_de": "Was passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.\n\nAufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).",
+      "type_de": "KI-Videoinstallation",
+      "type_zh": "人工智慧影像裝置",
+      "video_thumb": "https://i.vimeocdn.com/video/2131561516-dd24130e009a36218d32fd00a1f89b423817edd70b9cb70f2e4f8b1fb1601804-d_1280",
+      "tags": [
+        "recursion",
+        "feedback",
+        "diffusion models",
+        "model collapse",
+        "cybernetics",
+        "video installation"
+      ],
+      "tags_de": [
+        "Rekursion",
+        "Feedback",
+        "Diffusionsmodelle",
+        "Modellkollaps",
+        "Kybernetik",
+        "Videoinstallation"
+      ],
+      "tags_zh": [
+        "遞迴",
+        "回授",
+        "擴散模型",
+        "模型崩壞",
+        "模控論",
+        "影像裝置"
+      ],
+      "kw": "AI Video Installation",
+      "kw_de": "KI-Videoinstallation",
+      "kw_zh": "人工智慧影像裝置",
+      "materials_de": "LED-Panels, Video-Controller, Open-Weight-Diffusionsmodelle",
+      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型",
+      "lead": "LED panels show images that an open-weight diffusion model makes from its own previous output, with no text prompt at all. Loop after loop, colours oversaturate, forms break into patterns, and different starting images arrive at the same motifs: a visual fingerprint of the model that nobody designed.",
+      "lead_de": "LED-Panels zeigen Bilder, die ein Open-Weight-Diffusionsmodell aus seinem eigenen vorherigen Output erzeugt, ganz ohne Text-Prompt. Schleife um Schleife übersättigen die Farben, Formen zerfallen in Muster, und verschiedene Ausgangsbilder landen bei denselben Motiven: ein visueller Fingerabdruck des Modells, den niemand entworfen hat.",
+      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。",
+      "size": "large"
     },
     {
       "slug": "latent-heat-generation",
