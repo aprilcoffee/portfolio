@@ -653,18 +653,17 @@ html:lang(zh) .plates figcaption { font-family: var(--note); }
 /* workshop pages: the cover large, the other screenshots in two columns, also on phones (click to enlarge) */
 @media (max-width: 800px) { .plates .shop-cols { columns: 2; } }
 /* Talks, Workshops & Writing (4): each part in its own mode, so the page reads as different rooms
-   writing = a wall of printed matter (pictures uncropped, in columns of varied height);
+   writing = a wall of printed matter (small uncropped pictures in colour, in columns of varied size);
    workshops = cards; talk recordings = a dark screening band (like the performances under the works);
    upcoming = large dates like a poster; past = a quiet small index */
-#writing .text-list { display: block; columns: 3 17rem; column-gap: 2.5rem; }
+#writing .text-list { display: block; columns: 4 14rem; column-gap: 2.5rem; }
 #writing .text-row { display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 2.75rem; }
-#writing .text-row .pic { aspect-ratio: auto; background: none; margin-bottom: 0.9rem; }
-#writing .text-row .pic img { height: auto; object-fit: contain; filter: grayscale(1); transition: filter .4s; }
-#writing .text-row:hover .pic img { filter: none; }
+#writing .text-row .pic { aspect-ratio: auto; background: none; margin-bottom: 0.9rem; width: 66%; }
+#writing .text-row .pic img { height: auto; object-fit: contain; }
 #writing .text-row .pic .ph { display: none; }
-#writing .text-row:nth-child(3n+2) .pic { width: 72%; }
-#writing .text-row:nth-child(4n) .pic { width: 86%; margin-left: auto; }
-#writing .text-row .t { font-size: 1.25rem; line-height: 1.3; }
+#writing .text-row:nth-child(3n+2) .pic { width: 48%; }
+#writing .text-row:nth-child(4n) .pic { width: 80%; }
+#writing .text-row .t { font-size: 1.125rem; line-height: 1.3; }
 
 #talks { background: var(--ink); color: #f2f2f2; padding: 2.5rem 2.5rem 3rem; }
 #talks .sub-head { border-top: 0; padding-top: 0; }
@@ -688,7 +687,7 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 @media (max-width: 800px) {
   #writing .text-list { columns: 2; column-gap: 1.25rem; }
   #writing .text-row { margin-bottom: 2rem; }
-  #writing .text-row .pic, #writing .text-row:nth-child(n) .pic { width: 100%; margin-left: 0; aspect-ratio: auto; }
+  #writing .text-row .pic, #writing .text-row:nth-child(n) .pic { width: 70%; aspect-ratio: auto; }
   #writing .text-row .t { font-size: 1.0625rem; }
   #talks { padding: 1.75rem 1.25rem 2.25rem; margin-left: -1.25rem; margin-right: -1.25rem; }
   #talks .perf.talks { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
