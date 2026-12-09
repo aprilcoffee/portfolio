@@ -161,76 +161,6 @@
   },
   "works": [
     {
-      "slug": "steering-through-the-inner-residue",
-      "title": "Steering Through the Inner Residue",
-      "title_zh": "",
-      "year": "2026",
-      "type": "AI Video Installation",
-      "materials": "LED panels, video controllers, open-weight diffusion models",
-      "collaborators": "Leon-Etienne Kühr",
-      "cover": "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
-      "images": [
-        "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
-        "images/wix/4eb1dd_4b9a48e197954f8086a4cba4dfe051fd~mv2.webp",
-        "images/wix/4eb1dd_1087aba70b4d4c4faf0c1877c7176a74~mv2.webp",
-        "images/wix/4eb1dd_df3ca811dff34a67a4b0c7f2ac0a0bc0~mv2.webp",
-        "images/wix/4eb1dd_01f05030cafe4471ada61f91b7d14f36~mv2.webp",
-        "images/wix/4eb1dd_41e25155b22f416e8724d434e8708f94~mv2.webp",
-        "images/wix/4eb1dd_a1842ea4c21e49e49c74422da3a667a8~mv2.webp"
-      ],
-      "video": "https://vimeo.com/1171767792",
-      "links": [
-        {
-          "label": "Paper (ACM Digital Library)",
-          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463"
-        },
-        {
-          "label": "Talk, Expanded 2026, Linz",
-          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/"
-        }
-      ],
-      "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
-      "text": "Paper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).\n\nWhat happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.",
-      "hidden": false,
-      "aliases": [
-        "/works/steer-through-the-inner-residue"
-      ],
-      "text_zh": "論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。\n\n當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。",
-      "text_de": "Aufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).\n\nWas passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.",
-      "type_de": "KI-Videoinstallation",
-      "type_zh": "人工智慧影像裝置",
-      "video_thumb": "https://i.vimeocdn.com/video/2131561516-dd24130e009a36218d32fd00a1f89b423817edd70b9cb70f2e4f8b1fb1601804-d_1280",
-      "tags": [
-        "recursion",
-        "feedback",
-        "diffusion models",
-        "model collapse",
-        "cybernetics",
-        "video installation"
-      ],
-      "tags_de": [
-        "Rekursion",
-        "Feedback",
-        "Diffusionsmodelle",
-        "Modellkollaps",
-        "Kybernetik",
-        "Videoinstallation"
-      ],
-      "tags_zh": [
-        "遞迴",
-        "回授",
-        "擴散模型",
-        "模型崩壞",
-        "模控論",
-        "影像裝置"
-      ],
-      "kw": "AI Video Installation",
-      "kw_de": "KI-Videoinstallation",
-      "kw_zh": "人工智慧影像裝置",
-      "materials_de": "LED-Panels, Video-Controller, Open-Weight-Diffusionsmodelle",
-      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型"
-    },
-    {
       "slug": "interpolation-of-the-invisible-color",
       "title": "Interpolation of the Invisible Color",
       "title_zh": "",
@@ -240,11 +170,11 @@
       "collaborators": "Leon-Etienne Kühr; commissioned by Storage Museum Düsseldorf",
       "cover": "images/wix/4eb1dd_48e4ea775156458ea3e28e17ed766c31~mv2.webp",
       "images": [
-        "images/wix/4eb1dd_2d1af702ed0a4369b8ea06823972a165~mv2.webp",
-        "images/wix/4eb1dd_9da64b0795a04fe0b156cd3e63c5577b~mv2.webp",
-        "images/wix/4eb1dd_885f2112e78c46c9bef7438128e89c31~mv2.webp",
-        "images/wix/4eb1dd_f64a6faf3f43459694d6eeb871e85a08~mv2.webp",
-        "images/wix/4eb1dd_48e4ea775156458ea3e28e17ed766c31~mv2.webp",
+        "images/wix/4eb1dd_2d1af702ed0a4369b8ea06823972a165~mv2.webp | wide",
+        "images/wix/4eb1dd_9da64b0795a04fe0b156cd3e63c5577b~mv2.webp | small",
+        "images/wix/4eb1dd_885f2112e78c46c9bef7438128e89c31~mv2.webp | small",
+        "images/wix/4eb1dd_f64a6faf3f43459694d6eeb871e85a08~mv2.webp | small",
+        "images/wix/4eb1dd_48e4ea775156458ea3e28e17ed766c31~mv2.webp | wide",
         "images/wix/4eb1dd_1d381fa514c443739de25c8186efe7f2~mv2.webp",
         "images/wix/4eb1dd_3859dad6685945c787acdaf073fddca9~mv2.webp"
       ],
@@ -306,7 +236,85 @@
       "kw_zh": "策展計畫、互動裝置",
       "summary": "An exhibition at the Storage Museum Düsseldorf that sets two kinds of mapping side by side: the physical order of the museum’s storage, and the latent space in which generative AI models compress the same holdings.",
       "summary_de": "Eine Ausstellung im Storage Museum Düsseldorf, die zwei Formen der Kartierung gegenüberstellt: die physische Ordnung des Lagers und den latenten Raum, in dem generative KI-Modelle denselben Bestand komprimieren.",
-      "summary_zh": "在杜塞道夫 Storage Museum 的展覽，並置兩種「繪製地圖」的方式：美術館庫房的實體秩序，以及生成式人工智慧模型把同一批典藏壓縮進去的潛在空間。"
+      "summary_zh": "在杜塞道夫 Storage Museum 的展覽，並置兩種「繪製地圖」的方式：美術館庫房的實體秩序，以及生成式人工智慧模型把同一批典藏壓縮進去的潛在空間。",
+      "lead": "The 479 works on the ten shelves of the Storage Museum Düsseldorf, mapped a second time by embeddings computed entirely on local machines. Visitors move through the collection by machine-measured similarity, beside the order the museum staff built by hand, and are reminded that correlation is not meaning.",
+      "lead_de": "Die 479 Werke auf den zehn Regalen des Storage Museum Düsseldorf, ein zweites Mal kartiert durch Embeddings, die vollständig auf lokalen Rechnern berechnet wurden. Besucher*innen bewegen sich nach maschinell gemessener Ähnlichkeit durch die Sammlung, neben der Ordnung, die das Museumsteam von Hand angelegt hat, und werden daran erinnert, dass Korrelation keine Bedeutung ist.",
+      "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。",
+      "size": "large"
+    },
+    {
+      "slug": "steering-through-the-inner-residue",
+      "title": "Steering Through the Inner Residue",
+      "title_zh": "",
+      "year": "2026",
+      "type": "AI Video Installation",
+      "materials": "LED panels, video controllers, open-weight diffusion models",
+      "collaborators": "Leon-Etienne Kühr",
+      "cover": "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
+      "images": [
+        "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp | wide",
+        "images/wix/4eb1dd_4b9a48e197954f8086a4cba4dfe051fd~mv2.webp",
+        "images/wix/4eb1dd_1087aba70b4d4c4faf0c1877c7176a74~mv2.webp",
+        "images/wix/4eb1dd_df3ca811dff34a67a4b0c7f2ac0a0bc0~mv2.webp | small",
+        "images/wix/4eb1dd_01f05030cafe4471ada61f91b7d14f36~mv2.webp | small",
+        "images/wix/4eb1dd_41e25155b22f416e8724d434e8708f94~mv2.webp | wide",
+        "images/wix/4eb1dd_a1842ea4c21e49e49c74422da3a667a8~mv2.webp | wide"
+      ],
+      "video": "https://vimeo.com/1171767792",
+      "links": [
+        {
+          "label": "Paper (ACM Digital Library)",
+          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463"
+        },
+        {
+          "label": "Talk, Expanded 2026, Linz",
+          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/"
+        }
+      ],
+      "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
+      "text": "What happens when a system confronts its own output? The work feeds images made by diffusion models back into the models as input, without any prompt, so that the image-making process follows nothing but its own traces.\n\nDebates about AI art often ask who the author is: the person who writes the prompt, or the machine? This work starts with no prompt at all and asks instead what the medium specificity of AI image generation might be. As in Alvin Lucier’s I Am Sitting in a Room (1969), where a sentence is recorded again and again until the resonance of the room replaces the speech, the feedback lets the system’s own tendencies accumulate.\n\nColours drift into oversaturation, forms break into patterns, and different starting images end in the same motifs. Each model leaves its own visual fingerprint: an aesthetic that nobody designed, grown from the algorithmic structure of the system itself, like a Turing pattern. What accumulates over time is not an image but a process.\n\nPaper: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu and Leon-Etienne Kühr, Expanded 2026 (ACM).",
+      "hidden": false,
+      "aliases": [
+        "/works/steer-through-the-inner-residue"
+      ],
+      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積下來的不是一張圖像，而是一個過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
+      "text_de": "Was passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.\n\nAufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).",
+      "type_de": "KI-Videoinstallation",
+      "type_zh": "人工智慧影像裝置",
+      "video_thumb": "https://i.vimeocdn.com/video/2131561516-dd24130e009a36218d32fd00a1f89b423817edd70b9cb70f2e4f8b1fb1601804-d_1280",
+      "tags": [
+        "recursion",
+        "feedback",
+        "diffusion models",
+        "model collapse",
+        "cybernetics",
+        "video installation"
+      ],
+      "tags_de": [
+        "Rekursion",
+        "Feedback",
+        "Diffusionsmodelle",
+        "Modellkollaps",
+        "Kybernetik",
+        "Videoinstallation"
+      ],
+      "tags_zh": [
+        "遞迴",
+        "回授",
+        "擴散模型",
+        "模型崩壞",
+        "模控論",
+        "影像裝置"
+      ],
+      "kw": "AI Video Installation",
+      "kw_de": "KI-Videoinstallation",
+      "kw_zh": "人工智慧影像裝置",
+      "materials_de": "LED-Panels, Video-Controller, Open-Weight-Diffusionsmodelle",
+      "materials_zh": "LED 面板、影像控制器、開放權重擴散模型",
+      "lead": "LED panels show images that an open-weight diffusion model makes from its own previous output, with no text prompt at all. Loop after loop, colours oversaturate, forms break into patterns, and different starting images arrive at the same motifs: a visual fingerprint of the model that nobody designed.",
+      "lead_de": "LED-Panels zeigen Bilder, die ein Open-Weight-Diffusionsmodell aus seinem eigenen vorherigen Output erzeugt, ganz ohne Text-Prompt. Schleife um Schleife übersättigen die Farben, Formen zerfallen in Muster, und verschiedene Ausgangsbilder landen bei denselben Motiven: ein visueller Fingerabdruck des Modells, den niemand entworfen hat.",
+      "lead_zh": "LED 面板上的圖像，是開放權重的擴散模型拿自己上一張輸出再生成的，完全沒有文字提示詞。一圈又一圈，色彩過度飽和，形體碎裂成圖樣，不同的起始圖像最後走到相同的母題：模型的視覺指紋，沒有人設計過。",
+      "size": "large"
     },
     {
       "slug": "latent-heat-generation",
@@ -325,7 +333,7 @@
         "images/wix/4eb1dd_01cbb15d36604cb2926fd47a16d83672~mv2.webp",
         "images/wix/4eb1dd_429853f4003e43c8977ee4f09b855bc1~mv2.webp",
         "images/wix/4eb1dd_4ff189789ac14a5bb265273066f1fe33~mv2.webp",
-        "images/wix/4eb1dd_67f954e444864c7a83de013aa0743842~mv2.webp",
+        "images/wix/4eb1dd_67f954e444864c7a83de013aa0743842~mv2.webp | wide",
         {
           "src": "images/latent-heat/system-diagram.webp",
           "wide": true,
@@ -385,7 +393,14 @@
       ],
       "kw": "Artistic Research, Video Installation",
       "kw_de": "Künstlerische Forschung, Videoinstallation",
-      "kw_zh": "藝術研究、影像裝置"
+      "kw_zh": "藝術研究、影像裝置",
+      "lead": "A thermal camera films a working graphics card, and its heat image becomes the starting image for a diffusion model, shown live on an LED panel. The waste heat of computation turns into the material of the image, and the work ties AI to the semiconductor supply chains that lead back to Taiwan.",
+      "lead_de": "Eine Wärmebildkamera filmt eine arbeitende Grafikkarte; ihr Wärmebild wird zum Ausgangsbild eines Diffusionsmodells und erscheint live auf einem LED-Panel. Die Abwärme der Berechnung wird zum Material des Bildes, und die Arbeit verbindet KI mit den Halbleiter-Lieferketten, die nach Taiwan zurückführen.",
+      "lead_zh": "熱像儀拍攝運轉中的顯示卡，熱影像成為擴散模型的起始圖像，即時顯示在 LED 面板上。運算的廢熱變成圖像的材料，作品也把人工智慧連回通往台灣的半導體供應鏈。",
+      "setup": "Computer with an NVIDIA RTX 4090, thermal camera, LED panel (HDMI), speaker",
+      "setup_de": "Rechner mit NVIDIA RTX 4090, Wärmebildkamera, LED-Panel (HDMI), Lautsprecher",
+      "setup_zh": "電腦（NVIDIA RTX 4090）、熱像儀、LED 面板（HDMI）、喇叭",
+      "size": "large"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
@@ -402,7 +417,7 @@
       "collaborators": "Leon-Etienne Kühr",
       "cover": "images/tokens/giraffe-cover.webp",
       "images": [
-        "images/tokens/giraffe-hijack.webp",
+        "images/tokens/giraffe-hijack.webp | wide",
         "images/tokens/giraffe-one-token-vs-two.webp | wide",
         "images/tokens/giraffe-four-tokens.webp | wide",
         "images/tokens/giraffe-51-spellings.webp | wide",
@@ -449,7 +464,10 @@
       "kw": "Artistic Research, Talk",
       "kw_de": "Künstlerische Forschung, Vortrag",
       "kw_zh": "藝術研究、講座",
-      "materials_zh": "CLIP 分詞器、Stable Diffusion"
+      "materials_zh": "CLIP 分詞器、Stable Diffusion",
+      "lead": "Image models do not read words but tokens from a fixed dictionary, and in CLIP's dictionary “giraffe” can be spelled in 51 ways. Given to the model one by one, most spellings still draw a giraffe, while some drift towards an elephant or a horse. A talk and research project on the politics of language hidden in that dictionary.",
+      "lead_de": "Bildmodelle lesen keine Wörter, sondern Tokens aus einem festen Wörterbuch, und in CLIPs Wörterbuch lässt sich „giraffe“ auf 51 Arten buchstabieren. Einzeln an das Modell gegeben, zeichnen die meisten Schreibweisen noch eine Giraffe, manche driften zu einem Elefanten oder einem Pferd. Ein Vortrag und Forschungsprojekt über die Sprachpolitik, die in diesem Wörterbuch steckt.",
+      "lead_zh": "圖像模型讀的不是字，而是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，giraffe 有 51 種拼法。一種一種送進模型，大多數拼法仍畫出長頸鹿，有些卻漂向大象或馬。這是一場講座，也是一項研究，談這本字典裡藏著的語言政治。"
     },
     {
       "slug": "sixteen-tokens-for-a-cave",
@@ -516,7 +534,8 @@
       ],
       "kw": "Artistic Research, Multimodal Poetry",
       "kw_de": "Künstlerische Forschung, multimodale Poesie",
-      "kw_zh": "藝術研究、多模態詩"
+      "kw_zh": "藝術研究、多模態詩",
+      "size": "wide"
     },
     {
       "slug": "just-jailbreak",
@@ -529,12 +548,12 @@
       "cover": "images/wix/4eb1dd_4c47ff728897452ea878076e9f7a1fef~mv2.webp",
       "images": [
         "images/wix/4eb1dd_4c47ff728897452ea878076e9f7a1fef~mv2.webp",
-        "images/wix/4eb1dd_eed1ce745018483db777fe80ebb9a047~mv2.webp",
-        "images/wix/4eb1dd_cee2f3bbd9724bf7a656a69816c0dec0~mv2.webp",
-        "images/wix/4eb1dd_68b488162feb4107904be5ec8af9b93b~mv2.webp",
+        "images/wix/4eb1dd_eed1ce745018483db777fe80ebb9a047~mv2.webp | small",
+        "images/wix/4eb1dd_cee2f3bbd9724bf7a656a69816c0dec0~mv2.webp | small",
+        "images/wix/4eb1dd_68b488162feb4107904be5ec8af9b93b~mv2.webp | small",
         "images/wix/4eb1dd_f4419dc71f264baf8985c97a32898480~mv2.webp",
         "images/wix/4eb1dd_2ce39e35e67049d2bdcd0bcf903c3d6e~mv2.webp",
-        "images/wix/4eb1dd_378d4876eddc463cb5d6136f8e92eea5~mv2.webp"
+        "images/wix/4eb1dd_378d4876eddc463cb5d6136f8e92eea5~mv2.webp | wide"
       ],
       "video": "",
       "links": [
@@ -587,7 +606,11 @@
       ],
       "kw": "Interactive Game, LLM",
       "kw_de": "Interaktives Spiel, LLM",
-      "kw_zh": "互動遊戲、大型語言模型"
+      "kw_zh": "互動遊戲、大型語言模型",
+      "lead": "A game around a large language model: players have to talk JJ, a character that imitates technology but refuses to work, into cooperating. It borrows the Taiwanese custom of placing a pack of Kuai Kuai snacks on machines to keep them obedient, and turns it into an introduction to jailbreaking.",
+      "lead_de": "Ein Spiel um ein großes Sprachmodell: Die Spieler*innen müssen JJ, eine Figur, die Technik imitiert, aber nicht arbeiten will, zur Mitarbeit überreden. Es greift den taiwanischen Brauch auf, eine Packung Kuai-Kuai-Snacks auf Maschinen zu legen, damit sie gehorchen, und macht daraus eine Einführung ins Jailbreaking.",
+      "lead_zh": "一個圍繞大型語言模型的遊戲：玩家要說服 JJ 合作，JJ 模仿科技，卻不肯工作。作品借用台灣在機器上放乖乖、讓它「乖乖」運作的習俗，變成認識「越獄」（Jailbreak）的入口。",
+      "size": "wide"
     },
     {
       "slug": "self-cannibalizing-ai",
@@ -608,9 +631,11 @@
       ],
       "credits": "",
       "text": "What occurs when machines learn from one another and engage in self-cannibalism within the generative process? Can an image model identify the happiest person or determine ethnicity from a random image? Most state-of-the-art text-to-image implementations rely on a number of limited datasets, models, and algorithms. These models, initially appearing as black boxes, reveal complex pipelines involving multiple linked models and algorithms upon closer examination. We engage artistic strategies like feedback, misuse, and hacking to crack the inner workings of image-generation models. This includes recursively confronting models with their output, deconstructing text-to-image pipelines, labelling images, and discovering unexpected correlations. During the talk, we will share our experiments on investigating Stable-Diffusion pipelines, manipulating aesthetic scoring in extensive public text-to-image datasets, revealing NSFW classification, and utilizing Contrastive Language-Image Pre-training (CLIP) to reveal biases and problematic correlations inherent in the daily use of these models.\n\nThe talk will be conducted by sharing various experiments we've done under the umbrella of generative AI models. We will begin with a general idea of how we, as artists/programmers, perceive these models and our research on the workflow of these constructs. Then, we will further elaborate on our exploration of the Stable Diffusion pipeline and datasets. Throughout our investigation, we discovered that some essential parts are all based on the same few datasets, models, and algorithms. This causes us to think that if we investigate deeper into some specific mechanisms, we might be able to reflect on the bigger picture of some political discourses surrounding generative AI models. We deconstructed the models into three steps essential to understanding how they worked: dataset, embedding, and diffusions. Our examples are primarily based on Stable-Diffusion, but some concepts are interchangeable in other generative models.\n\nAs datasets and machine-learning models grow in scale and complexity, understanding their nuances becomes challenging. Large datasets, like the one for training Stable Diffusion, are filtered using algorithms often employing machine learning. To \"enhance\" image generation, LAION's extensive dataset underwent filtering with an aesthetic prediction algorithm that uses machine learning to score the aesthetics of an image with a strong bias towards water-color and oil paintings. Besides the aesthetic scoring of images, images are also scored with a not safe-for-work classifier that outputs a probability of an image containing explicit content. This algorithm comes with its own discriminatory tendencies that we explore in the talk and furthermore asks how and by whom we want our datasets to be filtered and constructed.\n\nMany generative models are built upon Contrastive Language-Image Pre-training (CLIP) and its open-source version, Open-CLIP, which stochastically relates images and texts. These models connect images and text, digitize text, and calculate distances between words and images. However, they heavily rely on a large number of text-image pairs during training, potentially introducing biases into the database. We conducted experiments involving various \"false labelling\" scenarios and identified correlations. For instance, we used faces from ThisPersonDoesNotExist to determine \"happiness\" faces, explored ethnicities and occupations on different looks, and analyzed stock images of culturally diverse food. The results often align with human predictions, but does that mean anything?\n\nIn the third part, we take a closer look at the image generation process, focusing on the Stable Diffusion pipeline. Generative AI models, like Stable Diffusion, have the ability not only to generate images from text descriptions but also to process existing images. Depending on the settings, they can reproduce input images with great accuracy. However, errors accumulate with each iteration when this AI reproduction is recursively used as input. We observed that images gradually transform into purple patterns or a limited set of mundane concepts depending on the parameters and settings. This raises questions about the models' tendencies to default to learned patterns.",
-      "hidden": false,
+      "hidden": true,
       "aliases": [
-        "/works/self-cannibalizing-ai"
+        "/de/works/self-cannibalizing-ai",
+        "/works/self-cannibalizing-ai",
+        "/zh/works/self-cannibalizing-ai"
       ],
       "text_zh": "當機器彼此學習、在生成的過程中自我吞噬時，會發生什麼事？圖像模型能從一張隨機圖片中辨認出最快樂的人，或判斷一個人的族裔嗎？當前大多數文字生成圖像的系統，都建立在少數幾個有限的資料集、模型與演算法之上。這些模型乍看像黑盒子，仔細檢視後卻會發現，它們是由多個相互串接的模型與演算法組成的複雜管線。我們運用回授（Feedback）、誤用與駭入等藝術策略，拆解圖像生成模型的內部運作：讓模型反覆面對自己的輸出、拆解文字生成圖像的管線、為圖像加上標籤，並發現意想不到的相關性。演講中，我們分享對 Stable Diffusion 管線的研究、操弄大型公開圖文資料集中的美感評分、揭露成人內容（NSFW）分類機制，以及運用 CLIP（Contrastive Language-Image Pre-training）揭示這些模型在日常使用中所隱含的偏見與有問題的相關性。\n\n演講以我們在生成式人工智慧模型上所做的各種實驗展開。首先談我們作為藝術家與程式設計者如何看待這些模型、以及我們對其工作流程的研究，接著深入探討 Stable Diffusion 的管線與資料集。研究過程中我們發現，許多關鍵環節都建立在同樣少數的資料集、模型與演算法上。這讓我們認為，若深入研究某些特定機制，或許能反思圍繞生成式人工智慧的更大政治論述。我們把模型拆解為理解其運作所必需的三個步驟：資料集、嵌入向量與擴散。我們的例子主要以 Stable Diffusion 為基礎，但許多概念也適用於其他生成模型。\n\n隨著資料集與機器學習模型的規模和複雜度不斷增長，理解其細節變得越來越困難。像訓練 Stable Diffusion 所用的大型資料集，往往以本身也採用機器學習的演算法進行篩選。為了「提升」圖像生成品質，LAION 的龐大資料集經過一套美感預測演算法篩選，而這套演算法明顯偏好水彩與油畫。除了美感評分，圖像也會經過成人內容分類器評分，輸出圖像含有露骨內容的機率。這套演算法本身也帶有歧視性傾向，我們在演講中加以探討，並進一步追問：我們希望資料集由誰、以何種方式篩選與建構？\n\n許多生成模型建立在 CLIP 及其開源版本 Open-CLIP 之上，以機率統計的方式把圖像與文字關聯起來：它們把文字轉成數字，並計算字詞與圖像之間的距離。然而它們在訓練中高度仰賴大量圖文配對，可能因此把偏見帶進資料庫。我們進行了各種「錯誤標註」的實驗並找出其中的相關性，例如用 ThisPersonDoesNotExist 的臉孔判斷誰「快樂」、依外貌探討族裔與職業，以及分析不同文化食物的圖庫照片。結果往往與人的預期相符，但這代表什麼嗎？\n\n第三部分我們更仔細地檢視圖像生成的過程，聚焦於 Stable Diffusion 的管線。像 Stable Diffusion 這樣的生成式人工智慧模型，不僅能依文字描述生成圖像，也能處理既有圖像，並依設定相當精確地重現輸入的圖像。然而當這種人工智慧重製被遞迴地當作輸入時，誤差會隨著每次迭代累積。我們觀察到，依參數與設定不同，圖像會逐漸變成紫色的圖樣，或收斂成少數幾種平庸的概念。這讓人不禁追問：這些模型究竟有多傾向於回到它們學到的模式？",
       "text_de": "Was passiert, wenn Maschinen voneinander lernen und sich im generativen Prozess selbst kannibalisieren? Kann ein Bildmodell die glücklichste Person erkennen oder die Ethnie aus einem zufälligen Bild bestimmen? Die meisten aktuellen Text-zu-Bild-Systeme beruhen auf einer begrenzten Zahl von Datensätzen, Modellen und Algorithmen. Was zunächst wie eine Blackbox wirkt, entpuppt sich bei genauerem Hinsehen als komplexe Pipeline aus mehreren verketteten Modellen und Algorithmen. Mit künstlerischen Strategien wie Rückkopplung, Zweckentfremdung und Hacking legen wir die Funktionsweise von Bildgenerierungsmodellen offen: Wir konfrontieren Modelle rekursiv mit ihrem eigenen Output, zerlegen Text-zu-Bild-Pipelines, beschriften Bilder und entdecken unerwartete Korrelationen. Im Vortrag teilen wir Experimente zur Stable-Diffusion-Pipeline, zur Manipulation ästhetischer Bewertungen in großen öffentlichen Text-Bild-Datensätzen, zur NSFW-Klassifikation und zum Einsatz von CLIP (Contrastive Language-Image Pre-training), um Verzerrungen und problematische Korrelationen im alltäglichen Gebrauch dieser Modelle sichtbar zu machen.\n\nDer Vortrag stellt verschiedene Experimente rund um generative KI-Modelle vor. Wir beginnen damit, wie wir als Künstler und Programmierer diese Modelle wahrnehmen und wie wir ihre Arbeitsabläufe untersucht haben, und gehen dann auf die Stable-Diffusion-Pipeline und ihre Datensätze ein. Dabei zeigte sich, dass wesentliche Teile auf denselben wenigen Datensätzen, Modellen und Algorithmen beruhen. Daraus folgt: Wer einzelne Mechanismen genauer untersucht, kann auch über größere politische Diskurse rund um generative KI nachdenken. Wir haben die Modelle in drei wesentliche Schritte zerlegt – Datensatz, Embedding und Diffusion. Unsere Beispiele beziehen sich vor allem auf Stable Diffusion, viele Konzepte lassen sich aber auf andere generative Modelle übertragen.\n\nMit wachsender Größe und Komplexität von Datensätzen und Modellen wird es schwierig, ihre Feinheiten zu verstehen. Große Datensätze wie der für das Training von Stable Diffusion werden mit Algorithmen gefiltert, die oft selbst auf maschinellem Lernen beruhen. Um die Bildgenerierung zu „verbessern“, wurde der umfangreiche LAION-Datensatz mit einem Algorithmus zur ästhetischen Bewertung gefiltert, der eine starke Vorliebe für Aquarell- und Ölmalerei hat. Zusätzlich werden Bilder mit einem NSFW-Klassifikator bewertet, der die Wahrscheinlichkeit expliziter Inhalte schätzt. Auch dieser Algorithmus hat eigene diskriminierende Tendenzen, die wir im Vortrag untersuchen – und wir fragen, wie und von wem unsere Datensätze gefiltert und gebaut werden sollen.\n\nViele generative Modelle bauen auf CLIP und seiner Open-Source-Variante Open-CLIP auf, die Bilder und Texte stochastisch miteinander in Beziehung setzen: Sie verbinden Bild und Text, digitalisieren Text und berechnen Abstände zwischen Wörtern und Bildern. Dafür brauchen sie im Training jedoch enorme Mengen an Text-Bild-Paaren, was Verzerrungen in die Datenbasis einbringen kann. Wir haben Experimente mit verschiedenen „Falschbeschriftungen“ durchgeführt und Korrelationen aufgespürt – etwa Gesichter von ThisPersonDoesNotExist nach „Glück“ sortiert, Ethnien und Berufe anhand des Aussehens untersucht oder Stockfotos kulturell unterschiedlicher Gerichte analysiert. Die Ergebnisse entsprechen oft menschlichen Erwartungen – aber bedeutet das etwas?\n\nIm dritten Teil betrachten wir den Prozess der Bildgenerierung genauer, mit Fokus auf die Stable-Diffusion-Pipeline. Generative KI-Modelle wie Stable Diffusion können nicht nur Bilder aus Textbeschreibungen erzeugen, sondern auch vorhandene Bilder verarbeiten und diese je nach Einstellung sehr genau reproduzieren. Wird diese Reproduktion jedoch rekursiv als Input verwendet, summieren sich die Fehler mit jeder Iteration. Wir beobachteten, dass sich Bilder je nach Parametern allmählich in violette Muster oder eine begrenzte Anzahl banaler Motive verwandeln. Das wirft Fragen danach auf, wie sehr diese Modelle zu erlernten Mustern zurückkehren.",
@@ -642,7 +667,8 @@
       ],
       "kw": "Talk, Artistic Research",
       "kw_de": "Vortrag, künstlerische Forschung",
-      "kw_zh": "講座、藝術研究"
+      "kw_zh": "講座、藝術研究",
+      "moved_to": "workshops/#talks"
     },
     {
       "slug": "achtung-verwischung",
@@ -657,12 +683,12 @@
         "images/wix/4eb1dd_236195a39a804228a0df03504a854a7a~mv2.webp",
         "images/wix/4eb1dd_454759e4007048adaa1eddbb9ace4980~mv2.webp",
         "images/wix/4eb1dd_4d8ec9d111bb40499d7091254bf2dcfc~mv2.webp",
-        "images/wix/4eb1dd_62fc04f81ee44bda9ec0617cb02634f1~mv2.webp",
-        "images/wix/4eb1dd_6761211d47e14348ac6ed4f9c48e76bb~mv2.webp",
-        "images/wix/4eb1dd_0c4faf4370f64d5ca9d801998adf7045~mv2.webp",
+        "images/wix/4eb1dd_62fc04f81ee44bda9ec0617cb02634f1~mv2.webp | small",
+        "images/wix/4eb1dd_6761211d47e14348ac6ed4f9c48e76bb~mv2.webp | small",
+        "images/wix/4eb1dd_0c4faf4370f64d5ca9d801998adf7045~mv2.webp | small",
         "images/wix/4eb1dd_ffb9582eb6cc41f6b2378a1989a5c56e~mv2.webp",
         "images/wix/4eb1dd_fd28190bc4b04fbca36fd7dbf2b92ed9~mv2.webp",
-        "images/wix/4eb1dd_f74b6ce73e574d06b0b1a1863b0f104a~mv2.webp"
+        "images/wix/4eb1dd_f74b6ce73e574d06b0b1a1863b0f104a~mv2.webp | wide"
       ],
       "video": "",
       "links": [],
@@ -701,7 +727,8 @@
       ],
       "kw": "On-site Performance",
       "kw_de": "Performance vor Ort",
-      "kw_zh": "現地表演"
+      "kw_zh": "現地表演",
+      "size": "wide"
     },
     {
       "slug": "imaginary-landscape",
@@ -713,16 +740,16 @@
       "collaborators": "",
       "cover": "images/wix/4eb1dd_47674697e0ad4ee79a3b1aa71202a3f2~mv2.webp",
       "images": [
-        "images/wix/4eb1dd_3540f74ab7144730a64983b52baab0fe~mv2.webp",
+        "images/wix/4eb1dd_3540f74ab7144730a64983b52baab0fe~mv2.webp | wide",
         "images/wix/4eb1dd_9567194651904abbbe8b88d527b215e1~mv2.webp",
         "images/wix/4eb1dd_fc0edf6d3b2845bb9954edbe46ae5fd4~mv2.webp",
-        "images/wix/4eb1dd_5559f31c3e8344b18b75a962d273656e~mv2.webp",
-        "images/wix/4eb1dd_5c5b390c29f3499f8ebc18741b79fd3a~mv2.webp",
-        "images/wix/4eb1dd_7191870b0f3d4974a09717afaa03045b~mv2.webp",
+        "images/wix/4eb1dd_5559f31c3e8344b18b75a962d273656e~mv2.webp | small",
+        "images/wix/4eb1dd_5c5b390c29f3499f8ebc18741b79fd3a~mv2.webp | small",
+        "images/wix/4eb1dd_7191870b0f3d4974a09717afaa03045b~mv2.webp | small",
         "images/wix/4eb1dd_2ed4698433164d87b17229286c8fdad2~mv2.webp",
         "images/wix/4eb1dd_79352c97a43c4faeb05a52020e38232f~mv2.webp",
         "images/wix/4eb1dd_595cb36702274fd18120fb637ed7fbf1~mv2.webp",
-        "images/wix/4eb1dd_42456f855f974a9ab011832f29eb109b~mv2.webp",
+        "images/wix/4eb1dd_42456f855f974a9ab011832f29eb109b~mv2.webp | wide",
         "images/wix/4eb1dd_d338a8bea4da4f5abf31d9a25d8fdc5d~mv2.webp",
         "images/wix/4eb1dd_198ae5dbb0ef459697a3f76cb80aa0a1~mv2.webp"
       ],
@@ -765,7 +792,8 @@
       ],
       "kw": "AI Audio-Visual Performance",
       "kw_de": "KI-audiovisuelle Performance",
-      "kw_zh": "人工智慧音像演出"
+      "kw_zh": "人工智慧音像演出",
+      "size": "wide"
     },
     {
       "slug": "beneath",
@@ -817,7 +845,8 @@
       ],
       "kw": "Sound Installation",
       "kw_de": "Klanginstallation",
-      "kw_zh": "聲音裝置"
+      "kw_zh": "聲音裝置",
+      "size": "wide"
     },
     {
       "slug": "sun",
@@ -830,7 +859,7 @@
       "cover": "images/sun.webp",
       "images": [
         "images/sun.webp",
-        "images/wix/4eb1dd_efe92a2d2f2e403e8833d6964a9f910c~mv2.webp"
+        "images/wix/4eb1dd_efe92a2d2f2e403e8833d6964a9f910c~mv2.webp | small"
       ],
       "video": "",
       "links": [
@@ -875,7 +904,8 @@
       ],
       "kw": "Internet Art",
       "kw_de": "Netzkunst",
-      "kw_zh": "網路藝術"
+      "kw_zh": "網路藝術",
+      "size": "large"
     },
     {
       "slug": "bring-us-somewhere",
@@ -964,7 +994,7 @@
       "title_zh": "月光・段",
       "year": "2018",
       "type": "Light Installation, Public Art",
-      "materials": "7 segment, scaffolding, wood board — 200 × 100 × 250 cm",
+      "materials": "7 segment, scaffolding, wood board",
       "collaborators": "LLL (林瑜亮 Lin Yu-Liang, 李翎暄 Li Ling-Syuan)",
       "cover": "images/wix/4eb1dd_8f2574ee3a384d79a224cb20f25692a2~mv2.webp",
       "images": [
@@ -983,8 +1013,8 @@
       "text_de": "Für das Yue-Jin-Laternenfest wollten wir eine reine Lichtarbeit entwickeln, die auf dem Fluss von Zahlen beruht. Inspiriert von der Form des Bezirks Yanshui, die an eine Mondsichel erinnert, antworteten wir mit der Gestalt eines Vollmonds.\n\nDer Mond war früher ein Werkzeug der Zeitrechnung; heute sehen wir „Zeit“ meist in elektronischer Form. Wir übersetzen diese elektronischen Ziffern in 7-Segment-Leuchten und verbinden Mond und Zahlen. Wo sich Altes und Neues durchdringen, zeigt sich zugleich die Schönheit der Zahl und des Mondes.",
       "type_de": "Lichtinstallation, Kunst im öffentlichen Raum",
       "type_zh": "燈光裝置、公共藝術",
-      "materials_de": "7-Segment-Anzeigen, Gerüst, Holzplatten — 200 × 100 × 250 cm",
-      "materials_zh": "七段顯示器、鷹架、木板 — 200 × 100 × 250 cm",
+      "materials_de": "7-Segment-Anzeigen, Gerüst, Holzplatten",
+      "materials_zh": "七段顯示器、鷹架、木板",
       "tags": [
         "light installation",
         "seven-segment display",
@@ -1008,7 +1038,9 @@
       ],
       "kw": "Light Installation, Public Art",
       "kw_de": "Lichtinstallation, Kunst im öffentlichen Raum",
-      "kw_zh": "燈光裝置、公共藝術"
+      "kw_zh": "燈光裝置、公共藝術",
+      "dimensions": "200 × 100 × 250 cm",
+      "size": "wide"
     },
     {
       "slug": "message-in-a-bottle",
@@ -1020,15 +1052,15 @@
       "collaborators": "",
       "cover": "images/wix/4eb1dd_6c9944f1805c474ea33acdab82073fcd~mv2.webp",
       "images": [
-        "images/wix/4eb1dd_6c9944f1805c474ea33acdab82073fcd~mv2.webp",
-        "images/wix/4eb1dd_889cdacd7dad4d08a6f5582ae243062f~mv2.webp",
-        "images/wix/4eb1dd_2e157b6e36584295b3f83320a8e13e8f~mv2.webp",
-        "images/wix/4eb1dd_574af1681c834cfe83cee334582b5594~mv2.webp",
-        "images/wix/4eb1dd_acba08de620249f9b5856e7a769842e3~mv2.webp",
-        "images/wix/4eb1dd_516381f7d5b64c59a4b67579bbd9f6b2~mv2.webp",
-        "images/wix/4eb1dd_02c521553cde4ffcbd43dcedef385841~mv2.webp",
-        "images/wix/4eb1dd_7a252e9e16ae432aba4f073aa78bac3f~mv2.webp",
-        "images/wix/4eb1dd_fd37b892b17346c686829a885740e0b2~mv2.webp"
+        "images/wix/4eb1dd_6c9944f1805c474ea33acdab82073fcd~mv2.webp | small",
+        "images/wix/4eb1dd_889cdacd7dad4d08a6f5582ae243062f~mv2.webp | small",
+        "images/wix/4eb1dd_2e157b6e36584295b3f83320a8e13e8f~mv2.webp | small",
+        "images/wix/4eb1dd_574af1681c834cfe83cee334582b5594~mv2.webp | small",
+        "images/wix/4eb1dd_acba08de620249f9b5856e7a769842e3~mv2.webp | small",
+        "images/wix/4eb1dd_516381f7d5b64c59a4b67579bbd9f6b2~mv2.webp | small",
+        "images/wix/4eb1dd_02c521553cde4ffcbd43dcedef385841~mv2.webp | small",
+        "images/wix/4eb1dd_7a252e9e16ae432aba4f073aa78bac3f~mv2.webp | small",
+        "images/wix/4eb1dd_fd37b892b17346c686829a885740e0b2~mv2.webp | small"
       ],
       "video": "",
       "links": [],
@@ -1065,7 +1097,8 @@
       ],
       "kw": "Internet Art, Social Media",
       "kw_de": "Netzkunst, soziale Medien",
-      "kw_zh": "網路藝術、社群媒體"
+      "kw_zh": "網路藝術、社群媒體",
+      "size": "wide"
     },
     {
       "slug": "i-kept-repeating-the-unfamiliar-self",
@@ -1121,14 +1154,14 @@
       "title_zh": "光段",
       "year": "2017",
       "type": "Light Installation",
-      "materials": "7 segment light, light stand, angle steel, self-designed PCB board — 175 × 35 × 30 cm",
+      "materials": "7 segment light, light stand, angle steel, self-designed PCB board",
       "collaborators": "LLL (林瑜亮 Lin Yu-Liang, 李翎暄 Li Ling-Syuan)",
       "cover": "images/wix/4eb1dd_6f5c193c2808446bb77995688f32161b~mv2_d_3888_2592_s_4_2.webp",
       "images": [
         "images/wix/4eb1dd_01369d2faa0d40cc9e46b5df1f44ea97~mv2_d_3888_2592_s_4_2.webp",
         "images/wix/4eb1dd_6f5c193c2808446bb77995688f32161b~mv2_d_3888_2592_s_4_2.webp",
         "images/wix/4eb1dd_f1130697ecd34c33818746a97ff182a0~mv2_d_3888_2592_s_4_2.webp",
-        "images/wix/4eb1dd_1f0d10db976a436fa3ca92a17c173531~mv2_d_3888_2592_s_4_2.webp"
+        "images/wix/4eb1dd_1f0d10db976a436fa3ca92a17c173531~mv2_d_3888_2592_s_4_2.webp | wide"
       ],
       "video": "",
       "links": [],
@@ -1142,8 +1175,8 @@
       "text_de": "Wir stellen uns die Bewegungen und Flüsse von Information im digitalen Zeitalter vor: Zahlen, die eine nach der anderen steigen und fallen – so wie Ereignisse in der Gegenwart aufeinanderfolgen, erwartbar und doch ohne erkennbaren Anfang. Dieses Bild übersetzen wir in eine Vielzahl rückwärts zählender Ziffern.\n\nJede Ziffer ist ein „Pixel“, das die verbleibende Leuchtdauer eines Lichtpunkts angibt – ein Countdown von 9 bis zum Erlöschen. Zwischen Nahsicht und Überblick entsteht ein Spiel von Licht und Schatten: Aus der Ferne eine flirrende Lichtperformance, aus der Nähe ist jeder einzelne Vorgang im Detail zu sehen.",
       "type_de": "Lichtinstallation",
       "type_zh": "燈光裝置",
-      "materials_de": "7-Segment-Leuchten, Lichtstativ, Winkelstahl, selbst entworfene Platine — 175 × 35 × 30 cm",
-      "materials_zh": "七段顯示燈、燈架、角鋼、自製電路板 — 175 × 35 × 30 cm",
+      "materials_de": "7-Segment-Leuchten, Lichtstativ, Winkelstahl, selbst entworfene Platine",
+      "materials_zh": "七段顯示燈、燈架、角鋼、自製電路板",
       "tags": [
         "light installation",
         "seven-segment display",
@@ -1167,7 +1200,9 @@
       ],
       "kw": "Light Installation",
       "kw_de": "Lichtinstallation",
-      "kw_zh": "燈光裝置"
+      "kw_zh": "燈光裝置",
+      "dimensions": "175 × 35 × 30 cm",
+      "size": "wide"
     },
     {
       "slug": "inevitable-cross-of-the-parallel",
@@ -1179,9 +1214,9 @@
       "collaborators": "Yu-Wei He",
       "cover": "images/wix/4eb1dd_386d6402aaea408c906d840b30315dd0~mv2_d_3360_2100_s_2.webp",
       "images": [
-        "images/wix/4eb1dd_386d6402aaea408c906d840b30315dd0~mv2_d_3360_2100_s_2.webp",
-        "images/wix/4eb1dd_388b5846bd884162a4dc9d6ffab4c8b7~mv2_d_2048_1358_s_2.webp",
-        "images/wix/4eb1dd_0dcc243328b14cb295f4cdbbbdd5021a~mv2_d_2048_1358_s_2.webp"
+        "images/wix/4eb1dd_386d6402aaea408c906d840b30315dd0~mv2_d_3360_2100_s_2.webp | small",
+        "images/wix/4eb1dd_388b5846bd884162a4dc9d6ffab4c8b7~mv2_d_2048_1358_s_2.webp | small",
+        "images/wix/4eb1dd_0dcc243328b14cb295f4cdbbbdd5021a~mv2_d_2048_1358_s_2.webp | small"
       ],
       "video": "https://vimeo.com/246924651",
       "links": [],
@@ -1219,7 +1254,8 @@
       ],
       "kw": "Performance",
       "kw_de": "Performance",
-      "kw_zh": "表演"
+      "kw_zh": "表演",
+      "size": "large"
     },
     {
       "slug": "take-off-the-clothes",
@@ -1264,7 +1300,8 @@
       ],
       "kw": "Performance",
       "kw_de": "Performance",
-      "kw_zh": "表演"
+      "kw_zh": "表演",
+      "size": "wide"
     },
     {
       "slug": "hyper-link-into-image",
@@ -1315,7 +1352,8 @@
       ],
       "kw": "Internet Art, Installation",
       "kw_de": "Netzkunst, Installation",
-      "kw_zh": "網路藝術、裝置"
+      "kw_zh": "網路藝術、裝置",
+      "size": "wide"
     },
     {
       "slug": "fall",
@@ -1453,7 +1491,7 @@
       "held_zh": "2026 年 6 月 13 日 · 明斯特，由 Center for Literature 為 DFG 研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）主辦，在明斯特大學舉行；由 Jenni Bohn 邀請，Mattis Kuhn 主持\n2026 年 11 月 13 日 · 科隆媒體藝術學院（KHM），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與科隆媒體藝術學院 Computational Thinking & Aesthetic Doing 的學生",
       "images": [
         {
-          "src": "images/workshops/conditions-for-emotions/01.jpg",
+          "src": "images/workshops/conditions-for-emotions/01-axis.jpg",
           "alt": "Words placed on a line between the poles “condition” and “emotion” by their distance in embedding space",
           "alt_zh": "依照嵌入向量（Embedding）空間中的距離，把詞放在「condition」與「emotion」兩端之間的一條線上"
         },
@@ -1479,7 +1517,9 @@
         }
       ],
       "hidden": false,
-      "tool_url": "/tools/conditions-for-emotions/conditions_for_emotions.html"
+      "tool_url": "/tools/conditions-for-emotions/conditions_for_emotions.html",
+      "card": "images/workshops/conditions-for-emotions/card.jpg",
+      "share_image": "images/workshops/conditions-for-emotions/card.jpg"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
@@ -1541,7 +1581,8 @@
           "alt_zh": "用遺傳演算法找到的 16 個詞元序列，重建一張海蝕洞照片"
         }
       ],
-      "hidden": false
+      "hidden": false,
+      "card": "images/workshops/51-ways-to-spell-the-image-giraffe/card.jpg"
     },
     {
       "slug": "stereotype-encoding",
@@ -1591,7 +1632,8 @@
       "hidden": false,
       "credits": "Photos of the workshop at the Storage Museum Düsseldorf (Generating for the Archive, 28 November 2025): Juri Löchte / Filmwerkstatt Düsseldorf",
       "credits_de": "Fotos vom Workshop im Storage Museum Düsseldorf (Generating for the Archive, 28. November 2025): Juri Löchte / Filmwerkstatt Düsseldorf",
-      "credits_zh": "杜塞道夫 Storage Museum 工作坊照片（Generating for the Archive，2025 年 11 月 28 日）：Juri Löchte／Filmwerkstatt Düsseldorf"
+      "credits_zh": "杜塞道夫 Storage Museum 工作坊照片（Generating for the Archive，2025 年 11 月 28 日）：Juri Löchte／Filmwerkstatt Düsseldorf",
+      "card": "images/workshops/stereotype-encoding/card.jpg"
     },
     {
       "slug": "the-given-image",
@@ -1635,7 +1677,8 @@
           "alt_zh": "網頁應用程式的玩家畫面：給定的圖像、小組寫的提示詞，以及生成的草稿"
         }
       ],
-      "hidden": false
+      "hidden": false,
+      "card": "images/workshops/the-given-image/card.jpg"
     }
   ],
   "about": {
@@ -2072,7 +2115,7 @@
             "text": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images, Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463), w/ Leon-Etienne Kühr",
             "url": "https://dl.acm.org/doi/10.1145/3840416.3840463",
             "text_zh": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images，Expanded 2026：動畫與互動藝術研討會（Conference on Animation and Interactive Art），ACM（DOI 10.1145/3840416.3840463），與 Leon-Etienne Kühr",
-            "thumb": "images/wix/4eb1dd_3b92c3e56ced47f4968d13c82a46d250~mv2.webp",
+            "thumb": "images/texts/thumbs/steering-through-the-inner-residue.jpg",
             "title": "Steering Through the Inner Residue",
             "subtitle": "Feedback as an Artistic Strategy against Generative Images",
             "venue": "Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463) · with Leon-Etienne Kühr",
@@ -2084,7 +2127,7 @@
             "text": "Heat as (Generative) Image Making, FIfF-Kommunikation 1/26, p. 64, FIfF e.V. Essay for the Weizenbaum-Studienpreis 2025",
             "url": "https://www.fiff.de/fiff-kommunikation/2026/1/",
             "text_zh": "Heat as (Generative) Image Making，《FIfF-Kommunikation》1/26，第 64 頁，FIfF e.V.。2025 年 Weizenbaum 學位論文獎得獎文章",
-            "thumb": "images/wix/4eb1dd_89bed6e0c0da46979abc1b61f04b44e8~mv2.webp",
+            "thumb": "images/texts/thumbs/heat-as-generative-image-making-fiff.jpg",
             "title": "Heat as (Generative) Image Making",
             "venue": "FIfF-Kommunikation 1/26, p. 64, FIfF e.V. · Essay for the Weizenbaum-Studienpreis 2025",
             "venue_de": "FIfF-Kommunikation 1/26, S. 64, FIfF e.V. · Essay zum Weizenbaum-Studienpreis 2025",
@@ -2096,7 +2139,7 @@
             "text": "Heat as (Generative) Image Making, postgraduate thesis, Academy of Media Arts Cologne (KHM)",
             "text_de": "Heat as (Generative) Image Making, Abschlussarbeit (Postgraduales Diplom), Kunsthochschule für Medien Köln (KHM)",
             "text_zh": "Heat as (Generative) Image Making，研究所論文，科隆媒體藝術學院（KHM）",
-            "thumb": "images/og-latent-heat-2.jpg",
+            "thumb": "images/texts/thumbs/heat-as-generative-image-making-thesis.jpg",
             "title": "Heat as (Generative) Image Making",
             "venue": "Postgraduate thesis, Academy of Media Arts Cologne (KHM)",
             "venue_de": "Abschlussarbeit (Postgraduales Diplom), Kunsthochschule für Medien Köln (KHM)",
@@ -2107,7 +2150,7 @@
             "text": "Stereotype Encoding: How AI Images Learn Cultural Bias, Latent Space, Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr",
             "url": "https://www.academia.edu/165438573/Stereotype_Encoding_How_AI_Images_Learn_Cultural_Bias",
             "text_zh": "Stereotype Encoding: How AI Images Learn Cultural Bias，Latent Space，杜塞道夫 Filmwerkstatt，與 Leon-Etienne Kühr",
-            "thumb": "images/texts/stereotype-encoding.jpg",
+            "thumb": "images/texts/thumbs/stereotype-encoding.jpg",
             "title": "Stereotype Encoding",
             "subtitle": "How AI Images Learn Cultural Bias",
             "venue": "Latent Space, Filmwerkstatt Düsseldorf · with Leon-Etienne Kühr",
@@ -2119,7 +2162,7 @@
             "text": "On the Materiality of Artificial Intelligence, in: un/learn ai – integrating AI in aesthetic practices, Vol. 3, pp. 218–223, Forschungsprojekt KITeGG",
             "url": "https://unlearn.gestaltung.ai/de/article/gpm91yc8?chunks=gpm91yc8",
             "text_zh": "On the Materiality of Artificial Intelligence，收錄於《un/learn ai – integrating AI in aesthetic practices》第 3 冊，第 218–223 頁，KITeGG 研究計畫",
-            "thumb": "images/texts/on-the-materiality-of-ai-map.jpg",
+            "thumb": "images/texts/thumbs/on-the-materiality-of-ai.jpg",
             "title": "On the Materiality of Artificial Intelligence",
             "venue": "In: un/learn ai – integrating AI in aesthetic practices, vol. 3, pp. 218–223, research project KITeGG",
             "venue_de": "In: un/learn ai – integrating AI in aesthetic practices, Bd. 3, S. 218–223, Forschungsprojekt KITeGG",
@@ -2130,7 +2173,7 @@
             "text": "Hello, hello, hello, hello? Hello? Hello! Human! Catalogue of the exhibition “Hello, Human!”, curated by Keith Lam and Escher Tsai, Museum of Contemporary Art Taipei, 27 Jan – 12 May 2024 (Mandarin/English; English translation by 吳中平)",
             "url": "https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%BA%BA%E9%A1%9E%EF%BC%81Hello,*Human!",
             "text_zh": "你好，你好，你好，你好？你好？你好！人類！「你好，人類！」展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）",
-            "thumb": "images/texts/hello-human-moca.jpg",
+            "thumb": "images/texts/thumbs/hello-human.jpg",
             "credit": "MOCA Taipei, Hello, Human! (2024), curators Keith Lam, Escher Tsai, design: Javin Mo @ Milkxhake",
             "text_de": "Hello, hello, hello, hello? Hello? Hello! Human! Katalog der Ausstellung „Hello, Human!“, kuratiert von Keith Lam und Escher Tsai, Museum of Contemporary Art Taipei, 27. Januar – 12. Mai 2024 (Mandarin/Englisch; englische Übersetzung: 吳中平)",
             "title": "Hello, hello, hello, hello? Hello? Hello! Human!",
@@ -2144,7 +2187,7 @@
             "text": "Positioning – A Prerequisite for Immersion, Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)",
             "url": "https://www.digiarts.org.tw/DigiArts/DataBasePage/4_236170297334000/Chi",
             "text_zh": "定位—沉浸的先決條件（Positioning – A Prerequisite for Immersion），《Digiarts》2022.06 期，國立臺灣美術館",
-            "thumb": "images/texts/project-34-north-118-west.jpg",
+            "thumb": "images/texts/thumbs/positioning.jpg",
             "credit": "Jeff Knowlton, Naomi Spellman, Jeremy Hight, Project 34 North 118 West (2003)",
             "title": "Positioning – A Prerequisite for Immersion",
             "title_zh": "定位—沉浸的先決條件",
@@ -2157,7 +2200,7 @@
             "text": "»_ell_ Worl_!« – The Rule Becomes the Author, 10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and [ ] ground zero – poetics of technics and cognition, w/ Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "url": "https://ground-zero.khm.de/portfolio/_ell_-worl_-the-rule-becomes-the-author/",
             "text_zh": "»_ell_ Worl_!« – The Rule Becomes the Author，第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於 [ ] ground zero – poetics of technics and cognition，與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte",
-            "thumb": "images/texts/ell-worl-the-rule-becomes-the-author.jpg",
+            "thumb": "images/texts/thumbs/ell-worl.jpg",
             "text_de": "»_ell_ Worl_!« – The Rule Becomes the Author, 10. Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, und [ ] ground zero – poetics of technics and cognition, mit Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "title": "»_ell_ Worl_!«",
             "subtitle": "The Rule Becomes the Author",

@@ -60,8 +60,9 @@ OLD = {"": "", "/": "", "/cv": "about/", "/video-records": "works/#performances"
        "/blog": "blog/", "/works": "works/", "/blog/categories/works": "blog/",
        "/blog/categories/technique": "blog/"}
 for w in D["works"]:
-    for a in w.get("aliases", []):  # hidden works have no page: send their old URLs to the list
-        OLD[a.rstrip("/")] = "works/" if w.get("hidden") else "works/%s/" % w["slug"]
+    for a in w.get("aliases", []):  # hidden works have no page: send their old URLs to "moved_to", else the list
+        lp = re.match(r"^/(de|zh)/", a)  # an alias of a translated page goes to the same language
+        OLD[a.rstrip("/")] = ((lp.group(1) + "/" if lp else "") + (w.get("moved_to") or "works/")) if w.get("hidden") else "works/%s/" % w["slug"]
 
 
 def fix_link(href):
@@ -330,11 +331,34 @@ def clip(c, title=""):
 
 
 def work_img(x):
-    """A work image line: "path", "path | wide", or {"src", "wide", "alt", "alt_de", "alt_zh"} (the alt is also shown as caption).
-    Returns (path, wide, item or None)."""
+    """A work image line: "path", "path | wide", "path | small", or {"src", "wide"/"size", "alt", "alt_de", "alt_zh"}
+    (the alt is also shown as caption). Returns (path, level, item or None): the three levels of importance on a
+    work page: 1 = full width ("wide" or "large"), 2 = two to a row (the default), 3 = three to a row ("small")."""
     if isinstance(x, dict):
-        return x["src"], bool(x.get("wide")), x
-    return re.sub(r"\s*\|\s*wide\s*$", "", x), bool(re.search(r"\|\s*wide\s*$", x)), None
+        size = x.get("size") or ("wide" if x.get("wide") else "")
+        return x["src"], LEVEL.get(size, 2), x
+    m = re.search(r"\|\s*(wide|large|small)\s*$", x)
+    return re.sub(r"\s*\|\s*(wide|large|small)\s*$", "", x), LEVEL[m.group(1)] if m else 2, None
+
+
+LEVEL = {"wide": 1, "large": 1, "small": 3}
+
+
+def img_ratio(u):
+    """width / height of a local image (for rows of pictures that keep their proportions), 1.5 if unknown."""
+    rel = (u or "").lstrip("/")
+    if rel not in _ratios:
+        _ratios[rel] = 1.5
+        if _PIL is not None and rel.startswith("images/"):
+            try:
+                with _PIL.open(os.path.join(ROOT, rel)) as im:
+                    _ratios[rel] = im.size[0] / im.size[1]
+            except OSError:
+                pass
+    return _ratios[rel]
+
+
+_ratios = {}
 
 
 def cover_of(w):
@@ -488,7 +512,7 @@ UI = {
                  "workshops": "local AI, embedding practice, AI bias, workshops, talks, talk recordings, writing"},
         "sitemap": "Site map", "sitemap_lead": "Every page of this website.",
         "sitemap_desc": "Site map of the website of %s: works and performances, talks and workshops, about, blog.",
-        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "With": "With", "Link": "Link",
+        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s by %s.", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
         "perf_title": "Performance archive",
         "watch": "Watch on %s ↗",
@@ -506,7 +530,7 @@ UI = {
         "ask_ex": ["What is Latent Heat Generation about?", "Why can “giraffe” be spelled in 51 ways?", "Which of your works deal with AI?", "What are you working on now?"],
         "ask_note": "caution: AI may create random correlations",
         "ask_more": "Privacy",
-        "read_at": "Read on %s", "tba": "Date TBA", "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "img_credit": "Image: %s", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
+        "read_at": "Read on %s", "tba": "Date TBA", "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
         "mt_note": "This website is written in English. Parts of the translation were made with AI and may contain errors.",
         "mt_ok": "OK",
         "ask_err": "Sorry, that didn’t work. Please try again in a moment, or write to %s.",
@@ -525,7 +549,7 @@ UI = {
                  "workshops": "lokale KI, Embedding-Praxis, KI-Bias, Workshops, Vorträge, Vortragsaufzeichnungen, Texte"},
         "sitemap": "Seitenübersicht", "sitemap_lead": "Alle Seiten dieser Website.",
         "sitemap_desc": "Seitenübersicht der Website von %s: Arbeiten und Performances, Vorträge und Workshops, Über mich, Blog.",
-        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "With": "Mit", "Link": "Link",
+        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s von %s.", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
         "perf_title": "Performance-Archiv",
         "watch": "Auf %s ansehen ↗",
@@ -543,7 +567,7 @@ UI = {
         "ask_ex": ["Worum geht es in Latent Heat Generation?", "Warum lässt sich „giraffe“ auf 51 Arten schreiben?", "Welche Ihrer Arbeiten beschäftigen sich mit KI?", "Woran arbeiten Sie gerade?"],
         "ask_note": "Achtung: KI kann zufällige Zusammenhänge erzeugen · %s",
         "ask_more": "Datenschutz",
-        "read_at": "Lesen auf %s", "tba": "Termin folgt", "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "img_credit": "Bild: %s", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
+        "read_at": "Lesen auf %s", "tba": "Termin folgt", "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
         "mt_note": "Bitte beachten Sie: Diese Website wird auf Englisch verfasst. Teile der deutschen Übersetzung wurden mit KI erstellt und können Fehler enthalten.",
         "mt_ok": "Verstanden",
         "ask_err": "Das hat leider nicht geklappt. Bitte gleich noch einmal versuchen oder an %s schreiben.",
@@ -562,7 +586,7 @@ UI = {
                  "workshops": "本地端人工智慧、嵌入向量實作、人工智慧偏見、工作坊、講座、講座錄影、書寫"},
         "sitemap": "網站地圖", "sitemap_lead": "這個網站的所有頁面。",
         "sitemap_desc": "%s網站的網站地圖：創作計畫與表演、講座、工作坊與書寫、關於、部落格。",
-        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "With": "合作", "Link": "連結",
+        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Link": "連結", "Links": "連結", "Credits": "工作人員與致謝",
         "work_desc": "%s（%s），%s，%s。", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
         "perf_title": "表演紀錄",
         "watch": "在 %s 觀看 ↗",
@@ -580,7 +604,7 @@ UI = {
         "ask_ex": ["《Latent Heat Generation》在談什麼？", "為什麼「giraffe」可以有 51 種拼法？", "你有哪些作品跟人工智慧有關？", "你現在在做什麼？"],
         "ask_note": "注意：人工智慧可能產生隨機的關聯性",
         "ask_more": "隱私權",
-        "read_at": "在 %s 閱讀", "tba": "日期待定", "kinds": {"talk": "演講", "workshop": "工作坊"}, "read": "閱讀", "img_credit": "圖：%s", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
+        "read_at": "在 %s 閱讀", "tba": "日期待定", "kinds": {"talk": "演講", "workshop": "工作坊"}, "read": "閱讀", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
         "mt_note": "請注意：本網站以英文為主，部分中文由人工智慧翻譯，可能會有錯誤。",
         "mt_ok": "知道了",
         "ask_err": "抱歉，暫時無法回答。請稍後再試，或寫信至 %s。",
@@ -699,25 +723,25 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
 {ld}
 </head>
 <body>
-<aside class="side" id="side"{side_lang}>
+<header class="side" id="side"{side_lang}>
   <div class="side-head">
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="{menu}" aria-expanded="false">{menu}</button>
   </div>
   <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
   <nav class="langs" aria-label="{language}">{switch}</nav>
-  <div class="side-foot">
-    <div class="signal" data-effect="signal" aria-hidden="true"></div>
-    <nav class="foot-nav" aria-label="{more}">{foot_nav}</nav>
-    <div><a href="mailto:{email}">{email}</a></div>
-    <div class="links">{links}</div>
-    <div>© {year} {name}</div>
-    <div class="legal"><a href="{imp}" lang="de">Impressum</a><a href="{dsg}">{privacy}</a></div>
-  </div>
-</aside>
+</header>
 <main class="main{full}" id="main">
 {body}
 </main>
+<footer class="side-foot"{side_lang}>
+  <div class="signal" data-effect="signal" aria-hidden="true"></div>
+  <nav class="foot-nav" aria-label="{more}">{foot_nav}</nav>
+  <div><a href="mailto:{email}">{email}</a></div>
+  <div class="links">{links}</div>
+  <div class="legal"><a href="{imp}" lang="de">Impressum</a><a href="{dsg}">{privacy}</a></div>
+  <div>© {year} {name}</div>
+</footer>
 {mt}
 <script src="{js}" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="{fx}" defer></script>
 </body>
@@ -955,10 +979,16 @@ for L in LANGS:
     perfs = [p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")]
     perf_html = "".join(watch_card(p["video"], p.get("thumb") or cover_of({"video": p.get("video")}), tr(p, "title", L),
                                    p.get("year", ""), tr(p, "note", L), more=p.get("link", "")) for p in perfs)
+    def works_grid(L):
+        # one grid of mixed sizes: works[].size "large" (two columns, two rows), "wide" (two columns), else one column
+        cards = "".join(work_card(i + 1, w, L, kw=True).replace('<a class="card"', '<a class="card %s"' % w["size"], 1)
+                        if w.get("size") in ("large", "wide") else work_card(i + 1, w, L, kw=True) for i, w in enumerate(works))
+        return '<div class="grid mosaic">%s</div>' % cards
+
     page(P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)),
          '<header class="page-head"><h1 class="page-title">%s</h1>%s</header>' % (
              esc(u["nav"]["works"]), '<p class="lead jump"><a href="#performances">%s ↓</a></p>' % esc(u["perf_title"]) if perfs else "") +
-         '<div class="grid">%s</div>' % "".join(work_card(i + 1, w, L, kw=True) for i, w in enumerate(works)) +
+         works_grid(L) +
          ('<section class="sub-sec" id="performances"><header class="sub-head"><h2>%s</h2></header>'
           '<div class="perf">%s</div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
          ld=webpage_ld("CollectionPage", P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)), L, u["tags"]["works"]),
@@ -967,48 +997,60 @@ for L in LANGS:
     for i, w in enumerate(works):
         wtags = tr(w, "tags", L) or []
         rows = [(u["Year"], esc(w.get("year"))), (u["Status"], esc(tr(w, "status", L))), (u["Type"], esc(tr(w, "type", L))),
-                (u["Materials"], esc(tr(w, "materials", L))), (u["Topics"], esc(", ".join(wtags))), (u["With"], esc(w.get("collaborators")))]
-        rows += [(u["Link"], a(l["url"], esc(l.get("label") or l["url"]))) for l in w.get("links", []) if l.get("url")]
-        # an image line may end in " | wide": shown at full width (diagrams, slides), the others in two columns
+                (u["Materials"], esc(tr(w, "materials", L))), (u["Dimensions"], esc(tr(w, "dimensions", L))),
+                (u["Duration"], esc(tr(w, "duration", L))), (u["Setup"], esc(tr(w, "setup", L))), (u["With"], esc(w.get("collaborators")))]
+        wl = [a(l["url"], esc(l.get("label") or l["url"])) for l in w.get("links", []) if l.get("url")]
+        rows.append((u["Links"] if len(wl) > 1 else u["Link"], " · ".join(wl)))
+        # images in three levels of importance (work_img): full width, two to a row, three to a row. Pictures keep
+        # their proportions: in a row they share one height, so nothing is cropped and nothing is squeezed into columns.
+        # Without a video the first image is full width unless it says otherwise.
         parts = [work_img(x) for x in w.get("images", [])]
-        ims = [p[0] for p in parts]
-        wide = [p[1] for p in parts]
-        caps = [(p[2].get("alt_" + L) or p[2].get("alt")) if p[2] else "" for p in parts]  # own caption, else the generic alt
         plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"]) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
-        # full-width lead (video, clips or the first photo), then the rest in two masonry
-        # columns so photos of different proportions leave no gaps; "wide" images break the columns
-        figs = [("<figure>%s%s</figure>" % (img(im, 1600 if k == 0 or wide[k] else 1000, caps[k] or work_alt(w, L, k + 1, len(ims))),
-                  '<figcaption>%s</figcaption>' % esc(caps[k]) if caps[k] else ""), wide[k])
-                for k, im in enumerate(ims)]
-        if not moving and figs:
-            plates += figs.pop(0)[0].replace("<figure>", '<figure class="hero">', 1)
-        group = []
-        for f, is_wide in figs + [(None, True)]:
-            if f is not None and not is_wide:
-                group.append(f)
+        n_ims = len(parts)
+
+        def fig(k, im, cap, lv):
+            return '<figure%s>%s%s</figure>' % (
+                ' style="--r:%.4f"' % img_ratio(im) if lv > 1 else "",
+                img(im, 1600 if lv == 1 else 1000 if lv == 2 else 700, cap or work_alt(w, L, k + 1, n_ims),
+                    sizes="(max-width: 800px) 100vw, %s" % ("60vw" if lv == 1 else "30vw" if lv == 2 else "20vw")),
+                '<figcaption>%s</figcaption>' % esc(cap) if cap else "")
+        runs = []  # consecutive images of one level
+        for k, (im, lv, item) in enumerate(parts):
+            if k == 0 and not moving and lv == 2 and not (item and item.get("size")):
+                lv = 1
+            cap = (item.get("alt_" + L) or item.get("alt")) if item else ""
+            f = fig(k, im, cap, lv)
+            if runs and runs[-1][0] == lv and lv > 1:
+                runs[-1][1].append(f)
+            else:
+                runs.append((lv, [f]))
+        for lv, fs in runs:
+            if lv == 1:
+                plates += "".join(f.replace("<figure>", '<figure class="l1">', 1) for f in fs)
                 continue
-            if len(group) == 1:
-                plates += group[0].replace("<figure>", '<figure class="hero">', 1)
-            elif group:
-                plates += '<div class="cols">%s</div>' % "".join(group)
-            group = []
-            if f is not None:
-                plates += f.replace("<figure>", '<figure class="hero">', 1)
+            n = 2 if lv == 2 else 3
+            for r in range(0, len(fs), n):
+                row = fs[r:r + n]
+                plates += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
         text = tr(w, "text", L)
         # a translation may be missing: then the English text is shown, marked as English
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
-        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s<div class="prose"%s>%s</div>%s</aside>'
-                '<div class="plates">%s</div>%s</article>') % (
+        # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
+        wlead = tr(w, "lead", L)
+        body = ('<article class="work"><aside class="work-info">%s<h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
+                '<div class="plates">%s</div>%s%s</article>') % (
             idx(i + 1), esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
+            '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), ' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text),
-            '<p class="credits">%s</p>' % esc(w["credits"]) if w.get("credits") else "",
-            plates, pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
+            plates,
+            '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(w["credits"])) if w.get("credits") else "",
+            pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
         # the description names the artist in full, then the work's own text
         by = u["work_by"] % (tr(w, "type", L) or u["work"], lname(L), w.get("year"))
         # an optional "summary" (+ _de/_zh) replaces the opening of the text, e.g. when a work opens with a poem
-        lead = tr(w, "summary", L) or text
+        lead = tr(w, "summary", L) or wlead or text
         room = (100 if L == "zh" else 155) - len(by) - 1  # keep the whole description within what a result shows
         desc = (by + ("" if L == "zh" else " ") + summary(lead, max(room, 40), words=L != "zh")) if lead else generic
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": w["title"],
@@ -1099,11 +1141,11 @@ for L in LANGS:
          '<div class="about-top"><h1 class="page-title">%s</h1><div class="about-cols"><p class="bio">%s</p>%s'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
          '<p class="contact-note">%s</p>'
-         '<p class="topics"><span class="mono">%s</span> %s</p></div></div></div>%s%s' % (
+         '</div></div></div>%s%s' % (
              esc(u["about"]), esc(bio), '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
                  esc(u["about_more"]), "" if L == "en" or D["about"].get("text_" + L) else ' lang="en"', prose(more)) if more else "",
              esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]),
-             esc(u["Topics"]), esc(u["tags"]["about"]), cv_nav, cv),
+             cv_nav, cv),
          ld=dict(person(L), description=bio, keywords=u["tags"]["about"]), og_type="profile", section="about", lang=L, alts=each("about/"), og_title=tr(S, "share_title", L) or None)
 
     # workshops: what a workshop can be, one page each (site.json "workshops", images in images/workshops/),
@@ -1116,11 +1158,11 @@ for L in LANGS:
     def shop_pics(x):
         return [i["src"] if isinstance(i, dict) else i for i in x.get("images", [])]
 
-    def shop_card(x):
+    def shop_card(x):  # the card's picture: "card" (a 3:2 crop made for it), else the first image
         pics = shop_pics(x)
         return ('<a class="card shop-card" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s</span>'
                 '<span class="mono">%s</span><span class="kw">%s</span></div></a>') % (
-            url(P + "workshops/%s/" % x["slug"]), img(pics[0], 900, tr(x, "title", L)) if pics else '<span class="ph">%s</span>' % esc(x["title"]),
+            url(P + "workshops/%s/" % x["slug"]), img(x.get("card") or pics[0], 900, tr(x, "title", L)) if pics or x.get("card") else '<span class="ph">%s</span>' % esc(x["title"]),
             esc(tr(x, "title", L)), esc(x.get("with") and u["work_with"] % x["with"] or ""), esc(tr(x, "summary", L)))
 
     # upcoming and recent talks and workshops come from the CV ("Lectures, Talks & Workshops"): a row whose
@@ -1138,8 +1180,10 @@ for L in LANGS:
             iso = re.match(r"^\d{4}-\d\d-\d\d$", d)
             when = ((("%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if L == "de" else d) if iso else u["tba"]) if dated and d else it.get("year", ""))
             kind = u["kinds"].get(it.get("kind") or "")
-            out += '<div class="cv-row"%s><span class="mono">%s</span><span>%s%s</span></div>' % (
-                ' lang="en"' if same else "", esc(when), '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
+            # upcoming dates set large as day.month, the year small underneath (a poster's date line)
+            big = '<b>%s.%s</b><small>%s</small>' % (d[8:10], d[5:7], d[:4]) if dated and d and iso else esc(when)
+            out += '<div class="cv-row"%s><span class="mono when">%s</span><span>%s%s</span></div>' % (
+                ' lang="en"' if same else "", big, '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
                 a(it["url"], esc(text)) if it.get("url") else esc(text))
         return out
 
@@ -1166,14 +1210,14 @@ for L in LANGS:
                 '<span class="v"%s>%s</span>' % (en("venue"), esc(tr(it, "venue", L))) if it.get("venue") else "")
         else:
             head = '<span class="t"%s>%s</span>' % (en("text"), esc(tr(it, "text", L)))
-        return ('<a class="text-row" href="%s"%s><span class="pic">%s</span><span class="body">%s<span class="y mono">%s%s%s</span></span></a>') % (
+        return ('<a class="text-row" href="%s"%s><span class="pic">%s</span><span class="body">%s<span class="y mono">%s%s</span></span></a>') % (
             esc(href), ' target="_blank" rel="noopener"' if it.get("url") else "", pic, head,
-            esc(it.get("year", "")), " · %s ↗" % esc(u["read"]) if it.get("url") else "",
-            '<span class="credit">%s</span>' % esc(u["img_credit"] % it["credit"]) if it.get("thumb") and it.get("credit") else "")
+            esc(it.get("year", "")), " · %s ↗" % esc(u["read"]) if it.get("url") else "")
     writing_html = ('<section class="sub-sec" id="writing"><header class="sub-head"><h2>%s</h2></header><div class="text-list">%s</div></section>' % (
         esc(u["writing"]), "".join(text_row(it) for it in pubs))) if pubs else ""
-    jumps = [x for x in (("upcoming", u["upcoming"]) if soon else None, ("workshop-list", u["shops_h"]) if shops else None,
-                         ("talks", u["press_groups"]["watch"]), ("writing", u["writing"]) if pubs else None,
+    # order: own writing first, then the workshops and the talk recordings; the dated lists (upcoming, past) together at the end
+    jumps = [x for x in (("writing", u["writing"]) if pubs else None, ("workshop-list", u["shops_h"]) if shops else None,
+                         ("talks", u["press_groups"]["watch"]), ("upcoming", u["upcoming"]) if soon else None,
                          ("past", u["recent"]) if past else None) if x]
     jump = '<nav class="jump-bar mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s ↓</a>' % (i, esc(t)) for i, t in jumps))
 
@@ -1182,12 +1226,12 @@ for L in LANGS:
                                    tr(it, "note", L), ' lang="en"' if L != "en" else "", (it.get("outlet") or "").split(",")[0]) for it in talks)
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
          page_head(u["nav"]["workshops"], u["workshops_lead"]) + jump +
-         soon_html +
+         writing_html +
          ('<section class="sub-sec" id="workshop-list"><header class="sub-head"><h2>%s</h2></header><div class="grid">%s</div></section>' % (
              esc(u["shops_h"]), "".join(shop_card(x) for x in shops)) if shops else "") +
          ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="perf talks">%s</div></section>' % (
              esc(u["press_groups"]["watch"]), talk_html) if talks else "") +
-         writing_html +
+         soon_html +
          past_html +
          '<div class="sub-sec">%s</div>' % contact,
          ld=webpage_ld("CollectionPage", P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)), L, u["tags"]["workshops"]),

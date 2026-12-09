@@ -151,7 +151,7 @@
     var thumbs = h('div', { className: 'thumbs' });
     function drawThumbs() {
       thumbs.innerHTML = '';
-      [w.cover].concat(w.images || []).filter(Boolean).map(function (u) { return typeof u === 'string' ? u.replace(/\s*\|\s*wide\s*$/, '') : u.src; }).forEach(function (u) {
+      [w.cover].concat(w.images || []).filter(Boolean).map(function (u) { return typeof u === 'string' ? u.replace(/\s*\|\s*(wide|large|small)\s*$/, '') : u.src; }).forEach(function (u) {
         thumbs.appendChild(h('img', { src: resolve(u), loading: 'lazy' }));
       });
     }
@@ -160,13 +160,14 @@
     // one line per image: "path", "path | wide", or "path | wide | caption | DE | 中文" (or "path | | caption …" for a normal-width image with a caption)
     function workImgLine(m) {
       if (typeof m === 'string') return m;
-      return [m.src, m.wide ? 'wide' : '', m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
+      return [m.src, m.size || (m.wide ? 'wide' : ''), m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
     }
     function parseWorkImg(t) {
       var p = t.split('|').map(function (v) { return v.trim(); });
-      if (p.length <= 2 && (p.length === 1 || p[1] === 'wide')) return t;
+      if (p.length <= 2 && (p.length === 1 || /^(wide|large|small)$/.test(p[1]))) return t;
       var o = { src: p[0] };
       if (p[1] === 'wide') o.wide = true;
+      else if (p[1] === 'large' || p[1] === 'small') o.size = p[1];
       if (p[2]) o.alt = p[2];
       if (p[3]) o.alt_de = p[3];
       if (p[4]) o.alt_zh = p[4];
@@ -214,6 +215,10 @@
 
     var hidden = h('input', { type: 'checkbox', checked: !!w.hidden });
     hidden.addEventListener('change', function () { w.hidden = hidden.checked; save(); render(); });
+    var size = h('select', {}, [['', '小 Small'], ['wide', '寬 Wide'], ['large', '大 Large']].map(function (o) {
+      return h('option', { value: o[0], text: o[1], selected: (w.size || '') === o[0] });
+    }));
+    size.addEventListener('change', function () { if (size.value) w.size = size.value; else delete w.size; save(); });
 
     return h('div', { className: 'form' }, [
       h('div', { className: 'actions' }, [
@@ -223,7 +228,8 @@
         btn('刪除', function () {
           if (confirm('刪除「' + w.title + '」？')) { D.works.splice(i, 1); save(); render(); }
         }, 'sm danger'),
-        h('label', { className: 'check', style: 'margin-left:auto' }, [hidden, '隱藏（不顯示在網站）'])
+        h('label', { className: 'check', style: 'margin-left:auto' }, ['作品列表卡片大小 ', size]),
+        h('label', { className: 'check' }, [hidden, '隱藏（不顯示在網站）'])
       ]),
       h('div', { className: 'row' }, [
         field('標題 Title', w, 'title', { after: function () { document.querySelector('.item.on span').textContent = w.title; } }),
@@ -237,12 +243,17 @@
       h('div', { className: 'row' }, [field('形式 Type', w, 'type'), field('媒材 Materials', w, 'materials')]),
       h('div', { className: 'row' }, [field('形式（德文 DE）', w, 'type_de'), field('媒材（德文 DE）', w, 'materials_de')]),
       h('div', { className: 'row' }, [field('形式（中文）', w, 'type_zh'), field('媒材（中文）', w, 'materials_zh')]),
+      h('div', { className: 'row' }, [field('尺寸 Dimensions（例：175 × 35 × 30 cm；Variable dimensions）', w, 'dimensions'), field('尺寸 DE', w, 'dimensions_de'), field('尺寸 中文', w, 'dimensions_zh')]),
+      h('div', { className: 'row' }, [field('長度 Duration（例：Loop, 12 min）', w, 'duration'), field('長度 DE', w, 'duration_de'), field('長度 中文', w, 'duration_zh')]),
+      h('div', { className: 'row' }, [field('技術需求 Setup（器材、電源、網路…；留空＝不顯示）', w, 'setup'), field('技術需求 DE', w, 'setup_de'), field('技術需求 中文', w, 'setup_zh')]),
       h('div', { className: 'row' }, [field('合作 With', w, 'collaborators'), field('影片 Vimeo / YouTube 網址', w, 'video')]),
       h('div', { className: 'row' }, [field('關鍵字一行 Keywords（作品列表標題下的小字，例：AI video installation）', w, 'kw'), field('關鍵字 DE', w, 'kw_de'), field('關鍵字 中文', w, 'kw_zh')]),
       tagsField('主題標籤 Topics（逗號分隔；顯示在作品頁並給搜尋引擎）', w, 'tags'),
       h('div', { className: 'row' }, [tagsField('主題標籤 DE（留空＝德文頁顯示英文）', w, 'tags_de'), tagsField('主題標籤 中文（留空＝中文頁顯示英文）', w, 'tags_zh')]),
       field('分享預覽小字 Summary（貼到臉書、LINE 時的說明，也是搜尋結果的描述；留空＝用說明文字開頭）', w, 'summary', { area: true }),
       h('div', { className: 'row' }, [field('分享小字 DE', w, 'summary_de', { area: true }), field('分享小字 中文', w, 'summary_zh', { area: true })]),
+      field('開頭摘要 Lead（兩三句：觀眾在現場看到什麼；顯示在作品頁標題下方，較大的字；留空＝不顯示）', w, 'lead', { area: true }),
+      h('div', { className: 'row' }, [field('開頭摘要 DE', w, 'lead_de', { area: true }), field('開頭摘要 中文', w, 'lead_zh', { area: true })]),
       field('說明文字 English（空一行＝分段；以「# 」開頭＝小標題）', w, 'text', { area: true, cls: 'tall' }),
       field('說明文字 Deutsch（留空＝德文頁顯示英文）', w, 'text_de', { area: true, cls: 'tall' }),
       field('說明文字 中文（留空＝中文頁顯示英文）', w, 'text_zh', { area: true, cls: 'tall' }),
@@ -250,7 +261,7 @@
       lines('連結（每行：名稱 | 網址）', w, 'links', ['label', 'url']),
       field('封面圖（留空＝用第一張圖）', w, 'cover', { after: drawThumbs }),
       field('分享縮圖（貼到臉書時的圖；會自動裁成 1200×630 並加上標題；留空＝用封面）', w, 'share_image'),
-      h('label', {}, ['圖片（每行一個網址或 images/… 路徑；第一張放大顯示，其餘兩欄；行尾加「 | wide」＝這張佔滿整寬，適合圖表與投影片；要加圖說就寫「路徑 | wide | 圖說 | DE | 中文」，不是整寬就把 wide 空著）', imagesTa]),
+      h('label', {}, ['圖片（每行一個網址或 images/… 路徑；依重要性分三級：行尾加「 | wide」＝佔滿整寬（重點、圖表），不加＝兩張一列，加「 | small」＝三張一列（細節）；圖都照原比例、不裁切；沒有影片時第一張預設整寬；要加圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄也可以寫 small 或空著）', imagesTa]),
       h('div', { className: 'actions' }, [btn('上傳圖片到 GitHub…', function () { upload.click(); }, 'sm'), upStatus, upload]),
       thumbs
     ]);
@@ -376,6 +387,7 @@
       ]),
       h('div', { className: 'row' }, [field('資料夾代稱 slug（上傳的圖片放在 images/workshops/<slug>/；只用英文小寫與 -）', x, 'slug'), field('年份 Year', x, 'year')]),
       field('合作 With（例：Leon-Etienne Kühr；留空＝不顯示）', x, 'with'),
+      field('卡片縮圖（3:2 裁好的圖，只用在「講座、工作坊與書寫」頁的卡片；留空＝用第一張圖）', x, 'card'),
       field('工作坊工具（網址，例：/tools/conditions-for-emotions/；會在工作坊頁顯示「開啟工作坊工具」按鈕，開新分頁；留空＝不顯示）', x, 'tool_url'),
       h('div', { className: 'row' }, [field('一句話介紹 Summary（列表卡片與頁首大字）', x, 'summary', { area: true }), field('一句話 DE', x, 'summary_de', { area: true }), field('一句話 中文', x, 'summary_zh', { area: true })]),
       field('說明文字 English（空一行＝分段；以「# 」開頭＝小標題）', x, 'text', { area: true, cls: 'tall' }),
@@ -422,7 +434,7 @@
           btn('↑', function () { if (i) { a.sections.splice(i - 1, 0, a.sections.splice(i, 1)[0]); save(); render(); } }, 'sm'),
           btn('刪除', function () { if (confirm('刪除段落「' + sec.title + '」？')) { a.sections.splice(i, 1); save(); render(); } }, 'sm danger')
         ]),
-        lines('每行：年份 | 內容 | 連結 | 中文 | DE | 日期 | 類型 | 預覽圖 | 圖片來源 | 標題 | 標題 中文 | 副標 | 出處 | 出處 DE | 出處 中文（最後六欄只給「出版與寫作」：書寫列表會分三行顯示標題、副標、出處，留空就照「內容」一行顯示；圖片來源會在書寫列表顯示成「圖：…」；類型寫 talk 或 workshop，會在近期場次標成「演講」「工作坊」；日期也可以寫 TBA＝日期待定；後面幾欄都可留空；日期寫 2026-12-17，日期還沒到的講座會出現在「講座與工作坊」頁的「即將舉行」；最後一欄是預覽圖路徑，出版與寫作留空會自動抓）', sec, 'items', ['year', 'text', 'url', 'text_zh', 'text_de', 'date', 'kind', 'thumb', 'credit', 'title', 'title_zh', 'subtitle', 'venue', 'venue_de', 'venue_zh'], null, sec.items.length > 8 ? 'tall' : '')
+        lines('每行：年份 | 內容 | 連結 | 中文 | DE | 日期 | 類型 | 預覽圖 | 圖片來源 | 標題 | 標題 中文 | 副標 | 出處 | 出處 DE | 出處 中文（最後六欄只給「出版與寫作」：書寫列表會分三行顯示標題、副標、出處，留空就照「內容」一行顯示；圖片來源只留作紀錄，不顯示在網頁上；類型寫 talk 或 workshop，會在近期場次標成「演講」「工作坊」；日期也可以寫 TBA＝日期待定；後面幾欄都可留空；日期寫 2026-12-17，日期還沒到的講座會出現在「講座與工作坊」頁的「即將舉行」；最後一欄是預覽圖路徑，出版與寫作留空會自動抓）', sec, 'items', ['year', 'text', 'url', 'text_zh', 'text_de', 'date', 'kind', 'thumb', 'credit', 'title', 'title_zh', 'subtitle', 'venue', 'venue_de', 'venue_zh'], null, sec.items.length > 8 ? 'tall' : '')
       ]));
     });
     box.appendChild(h('div', {}, [btn('+ 新增段落', function () { a.sections.push({ title: 'New section', items: [] }); save(); render(); })]));
