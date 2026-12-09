@@ -1517,7 +1517,8 @@
         }
       ],
       "hidden": false,
-      "tool_url": "/tools/conditions-for-emotions/conditions_for_emotions.html"
+      "tool_url": "/tools/conditions-for-emotions/conditions_for_emotions.html",
+      "card": "images/workshops/conditions-for-emotions/card.jpg"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",
@@ -1579,7 +1580,8 @@
           "alt_zh": "用遺傳演算法找到的 16 個詞元序列，重建一張海蝕洞照片"
         }
       ],
-      "hidden": false
+      "hidden": false,
+      "card": "images/workshops/51-ways-to-spell-the-image-giraffe/card.jpg"
     },
     {
       "slug": "stereotype-encoding",
@@ -1629,7 +1631,8 @@
       "hidden": false,
       "credits": "Photos of the workshop at the Storage Museum Düsseldorf (Generating for the Archive, 28 November 2025): Juri Löchte / Filmwerkstatt Düsseldorf",
       "credits_de": "Fotos vom Workshop im Storage Museum Düsseldorf (Generating for the Archive, 28. November 2025): Juri Löchte / Filmwerkstatt Düsseldorf",
-      "credits_zh": "杜塞道夫 Storage Museum 工作坊照片（Generating for the Archive，2025 年 11 月 28 日）：Juri Löchte／Filmwerkstatt Düsseldorf"
+      "credits_zh": "杜塞道夫 Storage Museum 工作坊照片（Generating for the Archive，2025 年 11 月 28 日）：Juri Löchte／Filmwerkstatt Düsseldorf",
+      "card": "images/workshops/stereotype-encoding/card.jpg"
     },
     {
       "slug": "the-given-image",
@@ -1673,7 +1676,8 @@
           "alt_zh": "網頁應用程式的玩家畫面：給定的圖像、小組寫的提示詞，以及生成的草稿"
         }
       ],
-      "hidden": false
+      "hidden": false,
+      "card": "images/workshops/the-given-image/card.jpg"
     }
   ],
   "about": {

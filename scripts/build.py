@@ -1129,11 +1129,11 @@ for L in LANGS:
     def shop_pics(x):
         return [i["src"] if isinstance(i, dict) else i for i in x.get("images", [])]
 
-    def shop_card(x):
+    def shop_card(x):  # the card's picture: "card" (a 3:2 crop made for it), else the first image
         pics = shop_pics(x)
         return ('<a class="card shop-card" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s</span>'
                 '<span class="mono">%s</span><span class="kw">%s</span></div></a>') % (
-            url(P + "workshops/%s/" % x["slug"]), img(pics[0], 900, tr(x, "title", L)) if pics else '<span class="ph">%s</span>' % esc(x["title"]),
+            url(P + "workshops/%s/" % x["slug"]), img(x.get("card") or pics[0], 900, tr(x, "title", L)) if pics or x.get("card") else '<span class="ph">%s</span>' % esc(x["title"]),
             esc(tr(x, "title", L)), esc(x.get("with") and u["work_with"] % x["with"] or ""), esc(tr(x, "summary", L)))
 
     # upcoming and recent talks and workshops come from the CV ("Lectures, Talks & Workshops"): a row whose

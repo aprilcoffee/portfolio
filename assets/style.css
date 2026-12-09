@@ -486,7 +486,7 @@ html:lang(zh) .card .cap .kw, html:lang(zh) .perf p, html:lang(zh) .press-note, 
 html:lang(zh) .page-head .lead, html:lang(zh) .sub-head .lead, html:lang(zh) .cv-nav, html:lang(zh) .cv-more summary,
 html:lang(zh) .perf-more, html:lang(zh) .post-body figcaption { font-family: var(--note); }
 /* workshop cards: show the whole screenshot, no cropping */
-.shop-card .thumb img { object-fit: contain; }
+.shop-card .thumb img { object-fit: cover; }  /* the card pictures are 3:2 crops (workshops[].card) */
 
 /* About: longer text under the bio, a jump list of the CV sections, long sections folded */
 .about-text { margin-top: 1.75rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.75; }
