@@ -137,7 +137,7 @@ def region(ga, f):
                    "userEngagementDuration", "engagementRate"], place, None, 1),
         "days": (["date"], ["activeUsers", "screenPageViews"], place, None, 400),
         "cities": (["city"], ["activeUsers", "screenPageViews"], place, "activeUsers", 30),
-        "pages": (["pagePath", "pageTitle"], ["screenPageViews", "activeUsers", "userEngagementDuration"],
+        "pages": (["pagePath"], ["screenPageViews", "activeUsers", "userEngagementDuration"],
                   place, "screenPageViews", 100),
         "page_events": (["pagePath", "eventName"], ["eventCount"],
                         all_of(place, {"notExpression": events_in(QUIET)}), "eventCount", 500),
@@ -147,6 +147,7 @@ def region(ga, f):
         "sources": (["sessionSourceMedium"], ["sessions", "activeUsers"], place, "sessions", 20),
         "landing": (["landingPagePlusQueryString"], ["sessions"], place, "sessions", 20),
         "devices": (["deviceCategory"], ["activeUsers"], place, "activeUsers", 10),
+        "titles": (["pagePath", "pageTitle"], ["screenPageViews"], place, "screenPageViews", 500),
         "langs": (["contentGroup"], ["screenPageViews"], place, "screenPageViews", 10),
         "videos": (["customEvent:video_title", "customEvent:video_section"], ["eventCount"],
                    all_of(place, exact("eventName", "video_open")), "eventCount", 50),
@@ -168,7 +169,30 @@ def region(ga, f):
             return name, {"error": str(err)}
 
     with ThreadPoolExecutor(6) as pool:
-        return dict(pool.map(run, jobs.items()))
+        out = dict(pool.map(run, jobs.items()))
+    add_titles(out.pop("titles"), out["pages"])
+    return out
+
+
+OWN = ("Ting-Chun Liu", "劉庭均")
+
+
+def add_titles(titles, pages):
+    """GA keeps the title the browser shows, so a visitor's translation tool (Chrome translate,
+    a browser extension) adds titles like "情感的条件——刘婷俊". One row per page: the site's own
+    title, and how many views came with a translated one."""
+    if isinstance(titles, dict) or isinstance(pages, dict):
+        return
+    by = {}
+    for t in titles:
+        by.setdefault(t["pagePath"], []).append(t)
+    for p in pages:
+        ts = sorted(by.get(p["pagePath"], []), key=lambda t: (not any(o in t["pageTitle"] for o in OWN),
+                                                              -t["screenPageViews"]))
+        p["pageTitle"] = ts[0]["pageTitle"] if ts else p["pagePath"]
+        other = [t for t in ts[1:] if not any(o in t["pageTitle"] for o in OWN)]
+        p["translated"] = sum(t["screenPageViews"] for t in other)
+        p["translatedTitles"] = [t["pageTitle"] for t in other[:8]]
 
 
 def countries(ga, f):
@@ -216,7 +240,7 @@ class Demo:
         for c in combos:
             row = dict(zip(dims, c))
             if "pageTitle" in row:
-                row["pageTitle"] = dict(self.PAGES).get(row.get("pagePath"), "")
+                row["pageTitle"] = r.choice([dict(self.PAGES).get(row.get("pagePath"), "")] * 3 + ["情感的条件——刘婷俊"])
             for m in mets:
                 row[m] = round(r.random(), 2) if m == "engagementRate" else r.randint(1, 300) * (40 if m == "userEngagementDuration" else 1)
             out.append(row)
@@ -387,8 +411,9 @@ function loadView(){
     h += table(d.pages, [
       {h:'頁面', f:function(r){ var tags = (pe[r.pagePath]||[]).map(function(x){
           return '<span class="tag'+(HOT[x.eventName]?' hot':'')+'">'+esc((EV[x.eventName]||x.eventName))+' '+x.eventCount+'</span>'}).join('');
-        return '<span class="lang">'+langOf(r.pagePath)+'</span>'+esc(r.pageTitle.replace(/ [–-] (Ting-Chun Liu|劉庭均)$/,''))+
+        return '<span class="lang">'+langOf(r.pagePath)+'</span>'+esc(r.pageTitle.replace(/ [—–-] (Ting-Chun Liu|劉庭均)$/,''))+
           '<div class="path"><a href="https://liutingchun.com'+esc(r.pagePath)+'" target="_blank">'+esc(r.pagePath)+'</a></div>'+pm(r)+
+          (r.translated?'<div class="tags"><span class="tag" title="'+esc(r.translatedTitles.join('\n'))+'">有人用翻譯軟體看 '+r.translated+' 次</span></div>':'')+
           (tags?'<div class="tags">'+tags+'</div>':'')}},
       {h:'瀏覽', n:1, f:function(r){return num(r.screenPageViews)}},
       {h:'人數', n:1, f:function(r){return num(r.activeUsers)}},
