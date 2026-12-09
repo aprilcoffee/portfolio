@@ -331,11 +331,34 @@ def clip(c, title=""):
 
 
 def work_img(x):
-    """A work image line: "path", "path | wide", or {"src", "wide", "alt", "alt_de", "alt_zh"} (the alt is also shown as caption).
-    Returns (path, wide, item or None)."""
+    """A work image line: "path", "path | wide", "path | small", or {"src", "wide"/"size", "alt", "alt_de", "alt_zh"}
+    (the alt is also shown as caption). Returns (path, level, item or None): the three levels of importance on a
+    work page: 1 = full width ("wide" or "large"), 2 = two to a row (the default), 3 = three to a row ("small")."""
     if isinstance(x, dict):
-        return x["src"], bool(x.get("wide")), x
-    return re.sub(r"\s*\|\s*wide\s*$", "", x), bool(re.search(r"\|\s*wide\s*$", x)), None
+        size = x.get("size") or ("wide" if x.get("wide") else "")
+        return x["src"], LEVEL.get(size, 2), x
+    m = re.search(r"\|\s*(wide|large|small)\s*$", x)
+    return re.sub(r"\s*\|\s*(wide|large|small)\s*$", "", x), LEVEL[m.group(1)] if m else 2, None
+
+
+LEVEL = {"wide": 1, "large": 1, "small": 3}
+
+
+def img_ratio(u):
+    """width / height of a local image (for rows of pictures that keep their proportions), 1.5 if unknown."""
+    rel = (u or "").lstrip("/")
+    if rel not in _ratios:
+        _ratios[rel] = 1.5
+        if _PIL is not None and rel.startswith("images/"):
+            try:
+                with _PIL.open(os.path.join(ROOT, rel)) as im:
+                    _ratios[rel] = im.size[0] / im.size[1]
+            except OSError:
+                pass
+    return _ratios[rel]
+
+
+_ratios = {}
 
 
 def cover_of(w):
@@ -700,25 +723,25 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
 {ld}
 </head>
 <body>
-<aside class="side" id="side"{side_lang}>
+<header class="side" id="side"{side_lang}>
   <div class="side-head">
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="{menu}" aria-expanded="false">{menu}</button>
   </div>
   <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
   <nav class="langs" aria-label="{language}">{switch}</nav>
-  <div class="side-foot">
-    <div class="signal" data-effect="signal" aria-hidden="true"></div>
-    <nav class="foot-nav" aria-label="{more}">{foot_nav}</nav>
-    <div><a href="mailto:{email}">{email}</a></div>
-    <div class="links">{links}</div>
-    <div>© {year} {name}</div>
-    <div class="legal"><a href="{imp}" lang="de">Impressum</a><a href="{dsg}">{privacy}</a></div>
-  </div>
-</aside>
+</header>
 <main class="main{full}" id="main">
 {body}
 </main>
+<footer class="side-foot"{side_lang}>
+  <div class="signal" data-effect="signal" aria-hidden="true"></div>
+  <nav class="foot-nav" aria-label="{more}">{foot_nav}</nav>
+  <div><a href="mailto:{email}">{email}</a></div>
+  <div class="links">{links}</div>
+  <div class="legal"><a href="{imp}" lang="de">Impressum</a><a href="{dsg}">{privacy}</a></div>
+  <div>© {year} {name}</div>
+</footer>
 {mt}
 <script src="{js}" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="{fx}" defer></script>
 </body>
@@ -978,32 +1001,38 @@ for L in LANGS:
                 (u["Duration"], esc(tr(w, "duration", L))), (u["Setup"], esc(tr(w, "setup", L))), (u["With"], esc(w.get("collaborators")))]
         wl = [a(l["url"], esc(l.get("label") or l["url"])) for l in w.get("links", []) if l.get("url")]
         rows.append((u["Links"] if len(wl) > 1 else u["Link"], " · ".join(wl)))
-        # an image line may end in " | wide": shown at full width (diagrams, slides), the others in two columns
+        # images in three levels of importance (work_img): full width, two to a row, three to a row. Pictures keep
+        # their proportions: in a row they share one height, so nothing is cropped and nothing is squeezed into columns.
+        # Without a video the first image is full width unless it says otherwise.
         parts = [work_img(x) for x in w.get("images", [])]
-        ims = [p[0] for p in parts]
-        wide = [p[1] for p in parts]
-        caps = [(p[2].get("alt_" + L) or p[2].get("alt")) if p[2] else "" for p in parts]  # own caption, else the generic alt
         plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"]) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
-        # full-width lead (video, clips or the first photo), then the rest in two masonry
-        # columns so photos of different proportions leave no gaps; "wide" images break the columns
-        figs = [("<figure>%s%s</figure>" % (img(im, 1600 if k == 0 or wide[k] else 1000, caps[k] or work_alt(w, L, k + 1, len(ims))),
-                  '<figcaption>%s</figcaption>' % esc(caps[k]) if caps[k] else ""), wide[k])
-                for k, im in enumerate(ims)]
-        if not moving and figs:
-            plates += figs.pop(0)[0].replace("<figure>", '<figure class="hero">', 1)
-        group = []
-        for f, is_wide in figs + [(None, True)]:
-            if f is not None and not is_wide:
-                group.append(f)
+        n_ims = len(parts)
+
+        def fig(k, im, cap, lv):
+            return '<figure%s>%s%s</figure>' % (
+                ' style="--r:%.4f"' % img_ratio(im) if lv > 1 else "",
+                img(im, 1600 if lv == 1 else 1000 if lv == 2 else 700, cap or work_alt(w, L, k + 1, n_ims),
+                    sizes="(max-width: 800px) 100vw, %s" % ("60vw" if lv == 1 else "30vw" if lv == 2 else "20vw")),
+                '<figcaption>%s</figcaption>' % esc(cap) if cap else "")
+        runs = []  # consecutive images of one level
+        for k, (im, lv, item) in enumerate(parts):
+            if k == 0 and not moving and lv == 2 and not (item and item.get("size")):
+                lv = 1
+            cap = (item.get("alt_" + L) or item.get("alt")) if item else ""
+            f = fig(k, im, cap, lv)
+            if runs and runs[-1][0] == lv and lv > 1:
+                runs[-1][1].append(f)
+            else:
+                runs.append((lv, [f]))
+        for lv, fs in runs:
+            if lv == 1:
+                plates += "".join(f.replace("<figure>", '<figure class="l1">', 1) for f in fs)
                 continue
-            if len(group) == 1:
-                plates += group[0].replace("<figure>", '<figure class="hero">', 1)
-            elif group:
-                plates += '<div class="cols">%s</div>' % "".join(group)
-            group = []
-            if f is not None:
-                plates += f.replace("<figure>", '<figure class="hero">', 1)
+            n = 2 if lv == 2 else 3
+            for r in range(0, len(fs), n):
+                row = fs[r:r + n]
+                plates += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
         text = tr(w, "text", L)
         # a translation may be missing: then the English text is shown, marked as English
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
