@@ -240,7 +240,7 @@
       "lead": "The 479 works on the ten shelves of the Storage Museum Düsseldorf, mapped a second time by embeddings computed entirely on local machines. Visitors move through the collection by machine-measured similarity, beside the order the museum staff built by hand, and are reminded that correlation is not meaning.",
       "lead_de": "Die 479 Werke auf den zehn Regalen des Storage Museum Düsseldorf, ein zweites Mal kartiert durch Embeddings, die vollständig auf lokalen Rechnern berechnet wurden. Besucher*innen bewegen sich nach maschinell gemessener Ähnlichkeit durch die Sammlung, neben der Ordnung, die das Museumsteam von Hand angelegt hat, und werden daran erinnert, dass Korrelation keine Bedeutung ist.",
       "lead_zh": "杜塞道夫 Storage Museum 十座架上的 479 件作品，用完全在本機計算的嵌入向量（Embedding）再繪製一次地圖。觀眾依照機器量出的相似度在典藏之間移動，旁邊是館員親手排出的秩序；作品也提醒：相關不等於意義。",
-      "size": "wide"
+      "size": "large"
     },
     {
       "slug": "steering-through-the-inner-residue",
@@ -1296,7 +1296,8 @@
       ],
       "kw": "Performance",
       "kw_de": "Performance",
-      "kw_zh": "表演"
+      "kw_zh": "表演",
+      "size": "wide"
     },
     {
       "slug": "hyper-link-into-image",
@@ -1347,7 +1348,8 @@
       ],
       "kw": "Internet Art, Installation",
       "kw_de": "Netzkunst, Installation",
-      "kw_zh": "網路藝術、裝置"
+      "kw_zh": "網路藝術、裝置",
+      "size": "wide"
     },
     {
       "slug": "fall",
