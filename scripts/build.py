@@ -1172,7 +1172,7 @@ for L in LANGS:
     # (title / title_zh, subtitle, venue + _de/_zh); otherwise the CV line as it is
     def text_row(it):
         href = it.get("url") or abs_url(P + "about/") + "#cv-publications-writing"
-        pic = img(it["thumb"], 640, "", sizes="(max-width: 800px) 50vw, 25vw") if it.get("thumb") else '<span class="ph"></span>'
+        pic = img(it["thumb"], 240, "") if it.get("thumb") else '<span class="ph"></span>'
         en = lambda k: ' lang="en"' if L != "en" and not it.get(k + "_" + L) else ""
         if it.get("title"):
             head = '<span class="t"%s>%s</span>%s%s' % (
