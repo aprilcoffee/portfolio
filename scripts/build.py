@@ -1048,6 +1048,13 @@ for L in LANGS:
     def cv_id(title):
         return "cv-" + re.sub(r"[^a-z]+", "-", title.lower()).strip("-")  # prefixed: #performances is the works page's band
 
+    # a CV row whose "date" lies after the build day (or is "TBA") has not happened yet: the About page leaves it out,
+    # the workshops page lists it under "Upcoming"; the next build after that day moves it into the CV
+    today = datetime.date.today().isoformat()
+    def is_soon(it):  # a future date, or a date not set yet ("TBA")
+        d = it.get("date") or ""
+        return bool(d) and (d >= today or not re.match(r"^\d{4}-\d\d-\d\d$", d))
+
     CV_SHOW = 8
     CV_SHORT = 5  # neighbouring sections with this many rows or fewer sit side by side
     secs, jumps = [], []  # (row count, html)
@@ -1055,6 +1062,8 @@ for L in LANGS:
     for sec in D["about"]["sections"]:
         rows = []
         for it in sec["items"]:
+            if is_soon(it):
+                continue
             text = tr(it, "text", L)
             same = L != "en" and not it.get("text_" + L)  # not translated: mark the row as English
             rows.append('<div class="cv-row"%s><span class="mono">%s</span><span>%s</span></div>' % (
@@ -1116,11 +1125,7 @@ for L in LANGS:
 
     # upcoming and recent talks and workshops come from the CV ("Lectures, Talks & Workshops"): a row whose
     # "date" (YYYY-MM-DD) lies after the build day is upcoming; the newest other rows are recent
-    today = datetime.date.today().isoformat()
     lec = next((s_ for s_ in D["about"]["sections"] if s_["title"].startswith("Lectures")), {"items": [], "title": ""})
-    def is_soon(it):  # a future date, or a date not set yet ("TBA")
-        d = it.get("date") or ""
-        return bool(d) and (d >= today or not re.match(r"^\d{4}-\d\d-\d\d$", d))
     soon = sorted((it for it in lec["items"] if is_soon(it)), key=lambda it: it["date"] if it["date"][:1].isdigit() else "9999")
     past = [it for it in lec["items"] if not is_soon(it)][:6]
 
