@@ -16,7 +16,9 @@ html { font-size: 80%; }
   --tint: #f4f4f2;
   --red: #e4032e;
 
-  --pad: 2.75rem;
+  /* on wide screens the whole page (menu, content, footer) stops at --wrap and sits in the middle */
+  --wrap: 108rem;
+  --pad: max(2.75rem, calc((100vw - var(--wrap)) / 2));
   --gap: 0.875rem;          /* gutter between plates */
   --col: 41.25rem;         /* information column (work text) */
   --plates-max: 51.25rem;  /* image field on work pages */
@@ -324,9 +326,7 @@ button.embed.lite:hover img { opacity: 1; }
 /* works: one grid of mixed sizes (works[].size): large = 2 x 2, wide = 2 x 1, the rest 1 x 1;
    in large and wide cards the image fills whatever height the row leaves, so the grid has no holes */
 .grid.mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: 3rem var(--gap); }
-/* with the menu at the top the list could take the whole screen: kept to a measure, so a large card is not half the screen
-   (five columns were tried: the cards spanning two columns then leave holes) */
-.grid.mosaic { max-width: 88rem; }
+/* the page width is capped by --wrap (five columns were tried: the cards spanning two columns then leave holes) */
 .grid.mosaic .card .cap .t { font-size: 1.0625rem; }
 .grid.mosaic .card .cap .zh { font-size: 0.9375rem; }
 .grid.mosaic .card.large, .grid.mosaic .card.wide { grid-column: span 2; display: flex; flex-direction: column; }
