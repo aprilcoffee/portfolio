@@ -29,7 +29,7 @@
 | 頁面結構、HTML、SEO（title、canonical、hreflang、JSON-LD、sitemap） | `scripts/build.py` |
 | Impressum、Datenschutz（只有德文） | `scripts/build.py` 裡 `page("impressum/"…)`、`page("datenschutz/"…)`、`CHAT_PRIVACY` |
 | 字型 | `assets/fonts/`（都是 SIL OFL 開源字型，放在自己的伺服器；`fonts.css`、Minipax、粉圓由 `scripts/build-fonts.py` 產生，`fonts-google.css` 與芫荽的切片由 `scripts/fetch-google-fonts.py` 從 Google Fonts 下載一次，都不要手改；授權在 `assets/fonts/LICENSES/`，出處標示在 Impressum 的「Schriften」段落）。中文的分工：`--text` 內文（Minipax＋讀者裝置的系統黑體，跟臉書一樣：蘋果是蘋方、Windows 是微軟正黑體、Android 是 Noto Sans CJK；作品文字、About、工作坊、CV）；`--display` 標題、選單、卡片標題（Minipax Bold＋LTC Round／粉圓）；`--note` 中文小字與說明（Minipax＋芫荽 Iansui：首頁問答框下方那段文字（2026-10 從粉圓改成芫荽、縮小、三語都不分段）、卡片關鍵字、頁首引言、表演與講座說明、CV 跳轉列、圖說）；問答框用 `--mono`，中文落到芫荽。2026-10 試過內文用粉圓，無法閱讀，不要再用粉圓排內文；源起明體、仙人掌明體、思源宋體 Medium 都試過，作者不喜歡，內文改用系統黑體 |
-| 樣式 | `assets/style.css`（全部用 rem；桌機 `html{font-size:87.5%}`（2026-12 從 80% 放大），≤800px 用 91.5%（2026-12 起閱讀內文在桌機與手機都是 16px，跟一般 App（臉書、Claude）差不多：`--fs-body`；導言、簡介大一級 `--fs-lead`；CV 15px；其他照 rem 等比例；2026-12 從 100% 縮小，原本手機字太大；問答框輸入欄固定 16px，避免 iOS 自動放大）；斷點 1024px、800px；大螢幕整頁（選單、內容、頁尾）最寬到 `--wrap`（96rem）並置中，靠 `--pad` 自動加大左右留白）。2026-12 起選單在頁面上方（`layout()` 的 `<header class="side">`：名字、主選單、語言切換，捲動時固定在上方；手機收成「選單」按鈕），原本側欄下方的部落格、朋友、email、連結、Impressum 移到每頁最下方的 `<footer class="side-foot">`，訊號線特效也在那裡；頁面內容因此用滿整個寬度 |
+| 樣式 | `assets/style.css`（全部用 rem；桌機 `html{font-size:80%}`（2026-12 試過放大到 87.5% 與內文 16px，作者覺得整體太大；比較其他藝術家網站（Philipp Schmitt 17px、Anna Ridler 16px）後取中間：閱讀內文 15px（`--fs-body` 1.1719rem：作品說明、文章、About），導言、簡介、工作坊摘要 17px，CV 14px，作品標題 26px、頁面標題 30px），≤800px 用 91.5%（手機閱讀內文 16px，跟一般 App 差不多：`--fs-body` 1.0938rem；導言、簡介大一級 `--fs-lead`；CV 約 15px；手機的這些字級寫在 `style.css` 最後面，才蓋得過桌機的設定；問答框輸入欄固定 16px，避免 iOS 自動放大）；斷點 1024px、800px；大螢幕整頁（選單、內容、頁尾）最寬到 `--wrap`（108rem）並置中，靠 `--pad` 自動加大左右留白）。2026-12 起選單在頁面上方（`layout()` 的 `<header class="side">`：名字、主選單、語言切換，捲動時固定在上方；手機收成「選單」按鈕），原本側欄下方的部落格、朋友、email、連結、Impressum 移到每頁最下方的 `<footer class="side-foot">`，訊號線特效也在那裡；頁面內容因此用滿整個寬度 |
 | 選單、語言切換等前端行為 | `assets/site.js` |
 | p5.js 背景特效（首頁字元場、側欄訊號線） | `assets/effects.js`；首頁字元場裡藏的藍色標題是 `site.hidden_links`（每筆 `text`、`url`；後台「首頁背景藏的標題」），游標靠近才浮現，浮現時點一下前往連結：站內路徑由 `build.py` 的 `hidden_links()` 加上語言前綴，完整網址（文章）照原樣。只放近期的作品、工作坊、講座與文章，英文即可 |
 | 首頁問答框的前端（打字機效果、ASCII 顯卡風扇與溫度顏色） | `assets/chat.js`；ASCII 顯卡由 `build.py` 的 `_ask_gpu()` 產生，HTML 在 `ask_box()` |
@@ -75,7 +75,7 @@
 | `press[]`（講座錄影與他人評論） | `note` | `note_de/_zh` |
 | `performances[]`（作品頁下方的表演紀錄） | `note`、`title`（只在需要區分時，例如 Imaginary Landscape（表演版）） | `note_de/_zh`、`title_de/_zh` |
 | `workshops[]` | `title`、`summary`、`text`、`held` | `_de/_zh` |
-| `about` | `bio`（短，也是頁面描述與 JSON-LD）、`text`（較長的介紹，顯示在 bio 下方，空一行分段） | `bio_de/_zh`、`text_de/_zh` |
+| `about` | `bio`（短，也是頁面描述與 JSON-LD）、`text`（較長的介紹，顯示在 bio 下方（寬螢幕在右欄），空一行分段；2026-12 起用第一人稱「我」，bio 仍是第三人稱，因為它也是頁面描述與 JSON-LD） | `bio_de/_zh`、`text_de/_zh` |
 | `about.sections[]`（CV 區塊，順序即頁面順序：教學、獎項與獎助、展覽、講座、出版、學歷、表演、新媒體專案；頁首有跳轉列，標題放在列表上方、條目佔滿寬度；相鄰的短區塊（5 筆以內，例如教學與獎項）並排成兩欄（`build.py` 的 `CV_SHORT`）；超過 10 筆的區塊只先顯示 8 筆，其餘收進「顯示全部」） | `title` | `title_de/_zh` |
 | `about.sections[].items[]`（CV 每一行：`year`、`text`、`url`、選填 `date`） | `text` | `text_de/_zh`；後台每行寫「年份 \| 內容 \| 連結 \| 中文 \| DE \| 日期 \| 類型 \| 預覽圖」；`date` 可寫 `TBA`（日期待定，也算即將舉行）；`kind` 是 `talk` 或 `workshop`，在近期場次標成「演講」「工作坊」，舊版後台只有前三欄、存檔會弄掉翻譯，已修正 |
 
