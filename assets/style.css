@@ -2,9 +2,9 @@
    White ground, text and image composed on one grid, one rare red accent. */
 
 /* Everything is sized in rem: the whole layout follows the root font size, so the
-   desktop scale below started from the design as it looked at 80% browser zoom (raised to 87.5% in 2026-12: text was too small).
-   Phones: 91.5%, so running text is the standard 16px (2026-12; at 100% it was 17.5px and everything felt too large). */
-html { font-size: 87.5%; }
+   desktop scale is the design as it looked at 80% browser zoom (87.5% was tried in 2026-12 and felt too large: back to the
+   sizes from when the menu was a sidebar). Phones: 91.5%, so running text is the standard 16px. */
+html { font-size: 80%; }
 @media (max-width: 800px) { html { font-size: 91.5%; } }
 
 :root {
@@ -17,7 +17,7 @@ html { font-size: 87.5%; }
   --red: #e4032e;
 
   /* on wide screens the whole page (menu, content, footer) stops at --wrap and sits in the middle */
-  --wrap: 96rem;
+  --wrap: 108rem;
   --pad: max(2.75rem, calc((100vw - var(--wrap)) / 2));
   --gap: 0.875rem;          /* gutter between plates */
   --col: 41.25rem;         /* information column (work text) */
@@ -34,9 +34,8 @@ html { font-size: 87.5%; }
   --sans: var(--text);
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", "Iansui", monospace;
 
-  /* reading text is 16px on every screen, as in most apps (Facebook, Claude); a lead or bio one step larger.
-     The root scale differs (87.5% desktop, 91.5% phones), so the rem values do too: both are 16px */
-  --fs-body: 1.1429rem;
+  /* running text: 1.1562rem on desktop (as in the sidebar era); phones override it to 16px (see the 800px block) */
+  --fs-body: 1.1562rem;
   --fs-lead: calc(var(--fs-body) * 1.18);
   --fs-meta: 0.875rem;
   --fs-title: clamp(2rem, 3.4vw, 3rem);
@@ -214,13 +213,13 @@ a.card:hover .cap .t { text-decoration: underline; text-underline-offset: 0.25re
 .work-info h1 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.15; }
 .work-info .zh { font-size: 1.25rem; color: var(--mut); margin-top: 0.375rem; }
 
-.work-info .work-lead { margin-top: 1.5rem; font-size: var(--fs-lead); line-height: 1.55; letter-spacing: -0.005em; }
+.work-info .work-lead { margin-top: 1.5rem; font-size: clamp(1.1875rem, 1.45vw, 1.3125rem); line-height: 1.55; letter-spacing: -0.005em; }
 .work-info .work-lead + .meta { margin-top: 1.5rem; }
 .meta { display: grid; grid-template-columns: 6.2em 1fr; gap: 0.375rem 0.75rem; margin: 1.75rem 0 0; font-size: 0.9688rem; line-height: 1.5; }
 .meta dt { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); padding-top: 2px; }
 .meta dd { margin: 0; }
 
-.work-info .prose { margin-top: 2rem; font-size: var(--fs-body); line-height: 1.75; }
+.work-info .prose { margin-top: 2rem; font-size: 1.125rem; line-height: 1.75; }
 .work-info .prose p + p { margin-top: .9em; }
 .work-info .prose h3 { font-size: 1.125rem; margin: 1.6em 0 .5em; }
 .credits { grid-column: 1 / -1; margin-top: 5rem; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.7; color: var(--mut); }
@@ -271,7 +270,7 @@ button.embed.lite:hover img { opacity: 1; }
 .about-top { margin-bottom: 4.5rem; }
 .about-top > .page-title { margin-bottom: 1.75rem; }
 .cv-sec { margin-right: clamp(0rem, 18vw, 22rem); }
-.bio { font-size: var(--fs-lead); line-height: 1.55; max-width: 54rem; letter-spacing: -0.005em; }
+.bio { font-size: clamp(1.125rem, 1.55vw, 1.375rem); line-height: 1.5; max-width: 54rem; letter-spacing: -0.005em; }
 .contact { margin-top: 1.75rem; display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; font-size: 1.0625rem; }
 .about-top .contact { grid-template-columns: 6.75rem 1fr; }
 .contact .mono { font-size: 0.8125rem; color: var(--mut); }
@@ -303,7 +302,7 @@ button.embed.lite:hover img { opacity: 1; }
 .post-info .back { display: inline-block; margin-top: 1.75rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); }
 .post-info .back:hover { color: var(--ink); }
 
-.post-body { font-size: var(--fs-body); line-height: 1.85; }
+.post-body { font-size: 1.1562rem; line-height: 1.9; }
 .post-body p { margin: 0 0 1.15em; }
 .post-body h3, .post-body h4 { font-size: 1.3125rem; margin: 2.2em 0 .8em; }
 .post-body ul, .post-body ol { padding-left: 1.3em; margin: 0 0 1.15em; }
@@ -436,7 +435,7 @@ button.embed.lite:hover img { opacity: 1; }
 /* workshops */
 .shop-card .cap .mono { grid-column: 1 / -1; }
 .card .cap .with { grid-column: 1 / -1; margin-top: 0.1875rem; }
-.shop-sum { margin-top: 1.75rem; font-size: var(--fs-lead); line-height: 1.55; }
+.shop-sum { margin-top: 1.75rem; font-size: 1.3125rem; line-height: 1.5; }
 .held { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .held h2 { font-weight: 400; color: var(--mut); margin-bottom: 0.5rem; }
 .held p { font-size: 0.9688rem; line-height: 1.7; }
@@ -484,7 +483,7 @@ html:lang(zh) .perf-more, html:lang(zh) .post-body figcaption { font-family: var
 .shop-card .thumb img { object-fit: cover; }  /* the card pictures are 3:2 crops (workshops[].card) */
 
 /* About: longer text under the bio, a jump list of the CV sections, long sections folded */
-.about-text { margin-top: 1.75rem; max-width: 46rem; font-size: var(--fs-body); line-height: 1.75; }
+.about-text { margin-top: 1.75rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.75; }
 .about-text p + p { margin-top: 0.9em; }
 .about-top .about-text + .contact { margin-top: 2.25rem; }
 .cv-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: -2.5rem 0 3rem; font-size: 0.875rem; color: var(--mut); }
@@ -499,7 +498,7 @@ html:lang(zh) .perf-more, html:lang(zh) .post-body figcaption { font-family: var
 /* the CV itself: headings above the lists, rows across the full width, short sections side by side */
 .cv .cv-sec { display: block; margin-right: 0; padding: 1.25rem 0 1.5rem; }
 .cv .cv-sec h2 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
-.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.15rem 0; font-size: calc(var(--fs-body) * 0.94); line-height: 1.5; }  /* 15px: a list, a little smaller than reading text */
+.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.15rem 0; font-size: 1.0625rem; line-height: 1.5; }
 .cv .cv-row .mono { font-size: 0.875rem; }
 .cv-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 3rem; border-top: 1px solid var(--line); }
 .cv-pair .cv-sec { border-top: 0; }
@@ -610,7 +609,7 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
   .about-cols .about-meta { grid-area: meta; }
   .about-cols .about-more { grid-area: more; margin-top: 0.35rem; }
   .about-more[open] summary { display: none; }
-  .about-more .about-text { margin-top: 0; max-width: 40rem; }
+  .about-more .about-text { margin-top: 0; max-width: 40rem; font-size: 0.9688rem; line-height: 1.75; }
 }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
@@ -657,4 +656,13 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 @media (max-width: 800px) {
   .prow.l2 { flex-direction: column; }
   .prow.l2 figure, .prow.l2.part figure { flex: none; width: 100%; }
+}
+
+/* phones: reading text is the standard 16px, a lead or bio one step larger, the CV a little smaller
+   (last in the file so it wins over the desktop sizes above) */
+@media (max-width: 800px) {
+  .work-info .prose, .post-body, .about-text, .about-more .about-text { font-size: var(--fs-body); }
+  .post-body { line-height: 1.85; }
+  .bio, .work-info .work-lead, .shop-sum { font-size: var(--fs-lead); line-height: 1.55; }
+  .cv .cv-row { font-size: calc(var(--fs-body) * 0.94); }
 }
