@@ -338,6 +338,19 @@ button.embed.lite:hover img { opacity: 1; }
 .grid.mosaic .card.large .cap .t { font-size: 1.5rem; }
 .grid.mosaic .card.large .cap .zh { font-size: 1.125rem; }
 .grid.mosaic .card.wide .cap .t { font-size: 1.25rem; }
+/* wide screens (2026-12, smaller cards): three columns; a large card is a two-column banner one row high,
+   wide and normal cards are one cell (3:2), so the images stay about a third of the page wide */
+@media (min-width: 1025px) {
+  .grid.mosaic { grid-template-columns: repeat(3, 1fr); gap: 2.25rem var(--gap); }
+  .grid.mosaic .card.wide { grid-column: auto; display: block; }
+  .grid.mosaic .card.wide .thumb { aspect-ratio: 3 / 2; position: static; }
+  .grid.mosaic .card.wide .thumb img { position: static; }
+  .grid.mosaic .card.wide .cap .t { font-size: 1.0625rem; }
+  .grid.mosaic .card.large { grid-row: auto; }
+  .grid.mosaic .card.large .thumb { aspect-ratio: auto; }
+  .grid.mosaic .card.large .cap .t { font-size: 1.25rem; }
+  .grid.mosaic .card.large .cap .zh { font-size: 1rem; }
+}
 @media (max-width: 1024px) { .grid.mosaic { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 800px) {
   .grid.mosaic { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
@@ -603,13 +616,14 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
   .about-top .contact-note { margin-left: 5.25rem; }
 }
 @media (min-width: 1025px) {
-  .about-cols { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem;
+  .about-cols { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 3.5rem;
     grid-template-areas: "bio more" "meta more"; grid-template-rows: auto 1fr; align-items: start; }
   .about-cols .bio { grid-area: bio; }
   .about-cols .about-meta { grid-area: meta; }
   .about-cols .about-more { grid-area: more; margin-top: 0.35rem; }
   .about-more[open] summary { display: none; }
-  .about-more .about-text { margin-top: 0; max-width: 46rem; font-size: 1.0938rem; line-height: 1.7; }
+  .about-more .about-text { margin-top: 0; max-width: none; font-size: 1.0938rem; line-height: 1.65; columns: 2; column-gap: 2.5rem; }
+  .about-more .about-text p { break-inside: avoid-column; }
 }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
