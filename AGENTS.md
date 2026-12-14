@@ -5,7 +5,7 @@
 
 ## 先記住的規則
 
-0. **作者給的版面意見（字太大、太空、排版）預設是指電腦版（桌機）。** 只改桌機的設定；手機版除非作者特別提到，否則不要跟著改。
+0. **作者看網站多半用電腦，給的版面意見（字太大、太空、排版）通常是從電腦版看到的。** 先照意見改電腦版，再看手機版要不要用適合手機的方式跟著調整（手機不是不改，只是意見不一定直接套用到手機）；兩種都要檢查。
 1. **不要手改產生出來的 HTML。** `index.html`、`works/`、`workshops/`、`about/`、`blog/`、`performance/` 與 `press/`（現在只是轉址）、`friends/`、`de/`、`zh/`、
    `impressum/`、`datenschutz/`、`sitemap.xml`、`robots.txt`、`llms.txt`、`blog/feed.xml`，還有根目錄那些舊 Wix 網址的
    轉址資料夾（`cv/`、`post/`、`sun/`、`fall/`、`beneath/`…）全部由 `scripts/build.py` 產生，下一次建置就會被覆蓋。
