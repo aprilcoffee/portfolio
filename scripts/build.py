@@ -1205,10 +1205,10 @@ for L in LANGS:
             esc(it.get("year", "")), " · %s ↗" % esc(u["read"]) if it.get("url") else "")
     writing_html = ('<section class="sub-sec" id="writing"><header class="sub-head"><h2>%s</h2></header><div class="text-list">%s</div></section>' % (
         esc(u["writing"]), "".join(text_row(it) for it in pubs))) if pubs else ""
-    # order: own writing first, then the workshops and the talk recordings; the dated lists (upcoming, past) together at the end
-    jumps = [x for x in (("writing", u["writing"]) if pubs else None, ("workshop-list", u["shops_h"]) if shops else None,
-                         ("talks", u["press_groups"]["watch"]), ("upcoming", u["upcoming"]) if soon else None,
-                         ("past", u["recent"]) if past else None) if x]
+    # order: upcoming dates first, then own writing, the workshops and the talk recordings; past dates at the end
+    jumps = [x for x in (("upcoming", u["upcoming"]) if soon else None, ("writing", u["writing"]) if pubs else None,
+                         ("workshop-list", u["shops_h"]) if shops else None,
+                         ("talks", u["press_groups"]["watch"]), ("past", u["recent"]) if past else None) if x]
     jump = '<nav class="jump-bar mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s ↓</a>' % (i, esc(t)) for i, t in jumps))
 
     talks = [it for it in D.get("press", []) if it.get("group") == "watch" and it.get("url")]
@@ -1216,12 +1216,12 @@ for L in LANGS:
                                    tr(it, "note", L), ' lang="en"' if L != "en" else "", (it.get("outlet") or "").split(",")[0]) for it in talks)
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
          page_head(u["nav"]["workshops"], u["workshops_lead"]) + jump +
+         soon_html +
          writing_html +
          ('<section class="sub-sec" id="workshop-list"><header class="sub-head"><h2>%s</h2></header><div class="grid">%s</div></section>' % (
              esc(u["shops_h"]), "".join(shop_card(x) for x in shops)) if shops else "") +
          ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="perf talks">%s</div></section>' % (
              esc(u["press_groups"]["watch"]), talk_html) if talks else "") +
-         soon_html +
          past_html +
          '<div class="sub-sec">%s</div>' % contact,
          ld=webpage_ld("CollectionPage", P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)), L, u["tags"]["workshops"]),

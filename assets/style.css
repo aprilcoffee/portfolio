@@ -112,7 +112,7 @@ html:lang(zh) .nav a { font-family: var(--display); font-synthesis: none; }
 .main { min-height: calc(100vh - 4.25rem); padding: 2.5rem var(--pad) 7.5rem; }
 .main.full { padding: 0; }
 
-.page-head { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; align-items: end; margin-bottom: 3.5rem; }
+.page-head { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; align-items: end; margin-bottom: 2.25rem; }
 .page-title { font-size: var(--fs-title); line-height: 1.1; }
 .page-head .lead { color: var(--mut); max-width: 47.5rem; }
 
@@ -270,7 +270,7 @@ button.embed.lite:hover img { opacity: 1; }
 .about-top { margin-bottom: 4.5rem; }
 .about-top > .page-title { margin-bottom: 1.75rem; }
 .cv-sec { margin-right: clamp(0rem, 18vw, 22rem); }
-.bio { font-size: 1.3281rem; line-height: 1.5; max-width: 54rem; letter-spacing: -0.005em; }
+.bio { font-size: 1.25rem; line-height: 1.5; max-width: 54rem; letter-spacing: -0.005em; }
 .contact { margin-top: 1.75rem; display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; font-size: 1.0625rem; }
 .about-top .contact { grid-template-columns: 6.75rem 1fr; }
 .contact .mono { font-size: 0.8125rem; color: var(--mut); }
@@ -338,6 +338,19 @@ button.embed.lite:hover img { opacity: 1; }
 .grid.mosaic .card.large .cap .t { font-size: 1.5rem; }
 .grid.mosaic .card.large .cap .zh { font-size: 1.125rem; }
 .grid.mosaic .card.wide .cap .t { font-size: 1.25rem; }
+/* wide screens (2026-12, smaller cards): three columns; a large card is a two-column banner one row high,
+   wide and normal cards are one cell (3:2), so the images stay about a third of the page wide */
+@media (min-width: 1025px) {
+  .grid.mosaic { grid-template-columns: repeat(3, 1fr); gap: 2.25rem var(--gap); }
+  .grid.mosaic .card.wide { grid-column: auto; display: block; }
+  .grid.mosaic .card.wide .thumb { aspect-ratio: 3 / 2; position: static; }
+  .grid.mosaic .card.wide .thumb img { position: static; }
+  .grid.mosaic .card.wide .cap .t { font-size: 1.0625rem; }
+  .grid.mosaic .card.large { grid-row: auto; }
+  .grid.mosaic .card.large .thumb { aspect-ratio: auto; }
+  .grid.mosaic .card.large .cap .t { font-size: 1.25rem; }
+  .grid.mosaic .card.large .cap .zh { font-size: 1rem; }
+}
 @media (max-width: 1024px) { .grid.mosaic { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 800px) {
   .grid.mosaic { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
@@ -415,9 +428,9 @@ button.embed.lite:hover img { opacity: 1; }
 .side-foot .foot-nav a { white-space: nowrap; }
 
 /* a second block on a list page (performances under works, talks under workshops) */
-.sub-sec { margin-top: 6rem; }
-.sub-head { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; align-items: end; padding-top: 1.75rem; border-top: 1px solid var(--line); margin-bottom: 2.5rem; }
-.sub-head h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.2; }
+.sub-sec { margin-top: 3.5rem; }
+.sub-head { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; align-items: end; padding-top: 1.25rem; border-top: 1px solid var(--line); margin-bottom: 1.5rem; }
+.sub-head h2 { font-size: clamp(1.375rem, 1.8vw, 1.625rem); line-height: 1.2; }
 .sub-head .lead { color: var(--mut); max-width: 47.5rem; }
 .perf .by { font-size: 0.8125rem; color: var(--mut); margin-top: 0.25rem; }
 .perf-card .thumb::after { content: "▶"; position: absolute; right: 1rem; top: 0.875rem; font-size: 0.875rem; color: #fff; opacity: .85; }
@@ -444,7 +457,7 @@ button.embed.lite:hover img { opacity: 1; }
 @media (max-width: 1024px) { #performances .perf { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) {
   .sub-head { grid-template-columns: 1fr; gap: 0.75rem; }
-  .sub-sec { margin-top: 4rem; }
+  .sub-sec { margin-top: 2.75rem; }
   #performances { padding: 1.75rem 1.25rem 2.25rem; }
   #performances .perf { grid-template-columns: 1fr; }
 }
@@ -483,7 +496,7 @@ html:lang(zh) .perf-more, html:lang(zh) .post-body figcaption { font-family: var
 .shop-card .thumb img { object-fit: cover; }  /* the card pictures are 3:2 crops (workshops[].card) */
 
 /* About: longer text under the bio, a jump list of the CV sections, long sections folded */
-.about-text { margin-top: 1.75rem; max-width: 46rem; font-size: var(--fs-body); line-height: 1.75; }
+.about-text { margin-top: 1.75rem; max-width: 46rem; font-size: 1.0938rem; line-height: 1.75; }
 .about-text p + p { margin-top: 0.9em; }
 .about-top .about-text + .contact { margin-top: 2.25rem; }
 .cv-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: -2.5rem 0 3rem; font-size: 0.875rem; color: var(--mut); }
@@ -498,7 +511,7 @@ html:lang(zh) .perf-more, html:lang(zh) .post-body figcaption { font-family: var
 /* the CV itself: headings above the lists, rows across the full width, short sections side by side */
 .cv .cv-sec { display: block; margin-right: 0; padding: 1.25rem 0 1.5rem; }
 .cv .cv-sec h2 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
-.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.15rem 0; font-size: 1.0938rem; line-height: 1.5; }
+.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.15rem 0; font-size: 1.0547rem; line-height: 1.5; }
 .cv .cv-row .mono { font-size: 0.875rem; }
 .cv-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 3rem; border-top: 1px solid var(--line); }
 .cv-pair .cv-sec { border-top: 0; }
@@ -540,7 +553,7 @@ html.zoomed { overflow: hidden; }
 .ev-list .kind { display: inline-block; margin-right: 0.6rem; padding: 0 0.4rem; border: 1px solid var(--line); font-size: 0.75rem; line-height: 1.5; color: var(--mut); vertical-align: 0.1em; }
 /* Talks, Workshops & Writing: own texts as small-picture rows, two columns where there is room;
    title, subtitle and where it appeared on separate lines */
-.text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 2rem 3rem; }
+.text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 1.25rem 3rem; }
 .text-row { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.25rem; align-items: start; }
 .text-row .pic { aspect-ratio: 4 / 3; overflow: hidden; background: #f1f1ef; }
 .text-row .pic img, .text-row .pic .ph { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -557,12 +570,12 @@ html:lang(zh) .text-row .v { font-family: var(--note); }
   .text-row .pic { aspect-ratio: 1 / 1; }
 }
 /* Talks, Workshops & Writing (2): a jump bar under the heading, one-column text list */
-.jump-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: -1rem 0 2.5rem; font-size: 0.8125rem; color: var(--mut); }
+.jump-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: -0.75rem 0 1.5rem; font-size: 0.8125rem; color: var(--mut); }
 .jump-bar a { white-space: nowrap; }
 .jump-bar a:hover { color: var(--ink); }
 #writing { margin-top: 0; }  /* the first section, right under the jump bar */
 /* workshops (what can be booked) as cards with the picture on top, four in a row */
-#workshop-list .grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem var(--gap); }
+#workshop-list .grid { grid-template-columns: repeat(4, 1fr); gap: 1.75rem var(--gap); }
 #workshop-list .card .thumb { aspect-ratio: 3 / 2; }
 #workshop-list .card .cap .kw { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 /* talk recordings: the description cut to three lines (the whole text is on the recording's page) */
@@ -603,13 +616,14 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
   .about-top .contact-note { margin-left: 5.25rem; }
 }
 @media (min-width: 1025px) {
-  .about-cols { max-width: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 4rem;
+  .about-cols { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 3.5rem;
     grid-template-areas: "bio more" "meta more"; grid-template-rows: auto 1fr; align-items: start; }
   .about-cols .bio { grid-area: bio; }
   .about-cols .about-meta { grid-area: meta; }
   .about-cols .about-more { grid-area: more; margin-top: 0.35rem; }
   .about-more[open] summary { display: none; }
-  .about-more .about-text { margin-top: 0; max-width: 40rem; font-size: var(--fs-body); line-height: 1.75; }
+  .about-more .about-text { margin-top: 0; max-width: none; font-size: 1.0938rem; line-height: 1.65; columns: 2; column-gap: 2.5rem; }
+  .about-more .about-text p { break-inside: avoid-column; }
 }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
@@ -619,7 +633,7 @@ html:lang(zh) .plates figcaption { font-family: var(--note); }
 /* Talks, Workshops & Writing (4): each part in its own mode, so the page reads as different rooms
    writing stays the small-picture rows above; workshops = cards; talk recordings = a dark screening band (like the performances under the works);
    upcoming = the date large in mono, black, above the text; past = a quiet small index */
-#talks { background: var(--ink); color: #f2f2f2; padding: 2.5rem 2.5rem 3rem; }
+#talks { background: var(--ink); color: #f2f2f2; padding: 2rem 2rem 2.25rem; }
 #talks .sub-head { border-top: 0; padding-top: 0; }
 #talks .perf.talks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem var(--gap); }
 #talks .perf-card .thumb { background: #262626; }
@@ -629,10 +643,12 @@ html:lang(zh) .plates figcaption { font-family: var(--note); }
 #talks .perf-more:hover { color: #fff; }
 html:lang(zh) #talks .perf p { color: #c4c4c4; }
 
-#upcoming .ev-list .cv-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); font-size: 1.1875rem; }
+/* one line per date: day.month and year on the left, the event beside it */
+#upcoming .ev-list .cv-row { grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.5; max-width: none; }
 #upcoming .ev-list .cv-row:last-child { border-bottom: 1px solid var(--line); }
+#past .ev-list .cv-row { max-width: none; }
 #upcoming .when { display: flex; align-items: baseline; gap: 0.6rem; }
-#upcoming .when b { font-family: var(--mono); font-weight: 400; font-size: 1.75rem; line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
+#upcoming .when b { font-family: var(--mono); font-weight: 400; font-size: 1.125rem; line-height: 1.3; color: var(--ink); letter-spacing: -0.02em; }
 #upcoming .when small { font-size: 0.8125rem; color: var(--mut); }
 
 #past .ev-list .cv-row { font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
@@ -643,8 +659,9 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
   #talks .perf-card, #talks .perf-card .thumb { aspect-ratio: auto; }
   #talks .perf-card .thumb { aspect-ratio: 16 / 9; }
   #talks .perf-card .cap p:not(.by) { display: none; }
-  #upcoming .ev-list .cv-row { font-size: 1.0625rem; }
-  #upcoming .when b { font-size: 1.5rem; }
+  #upcoming .ev-list .cv-row { grid-template-columns: 5.25rem 1fr; gap: 0.5rem; font-size: 1rem; }
+  #upcoming .when { flex-direction: column; gap: 0; }
+  #upcoming .when b { font-size: 1.0625rem; }
 }
 /* work pages: images in three levels of importance (build.py work_img): .l1 full width, .prow.l2 two to a row,
    .prow.l3 three to a row; in a row each picture's width follows its proportions (--r = width / height),
