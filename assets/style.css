@@ -629,14 +629,12 @@ html:lang(zh) .plates figcaption { font-family: var(--note); }
 #talks .perf-more:hover { color: #fff; }
 html:lang(zh) #talks .perf p { color: #c4c4c4; }
 
-#upcoming .ev-list .cv-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: var(--fs-body); max-width: none; }
-/* wide screens: the upcoming dates and the past list in two columns, so the page stays dense */
-@media (min-width: 1025px) {
-  #upcoming .ev-list, #past .ev-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
-  #past .ev-list .cv-row { max-width: none; }
-}
+/* one line per date: day.month and year on the left, the event beside it */
+#upcoming .ev-list .cv-row { grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.5; max-width: none; }
+#upcoming .ev-list .cv-row:last-child { border-bottom: 1px solid var(--line); }
+#past .ev-list .cv-row { max-width: none; }
 #upcoming .when { display: flex; align-items: baseline; gap: 0.6rem; }
-#upcoming .when b { font-family: var(--mono); font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
+#upcoming .when b { font-family: var(--mono); font-weight: 400; font-size: 1.125rem; line-height: 1.3; color: var(--ink); letter-spacing: -0.02em; }
 #upcoming .when small { font-size: 0.8125rem; color: var(--mut); }
 
 #past .ev-list .cv-row { font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
@@ -647,8 +645,9 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
   #talks .perf-card, #talks .perf-card .thumb { aspect-ratio: auto; }
   #talks .perf-card .thumb { aspect-ratio: 16 / 9; }
   #talks .perf-card .cap p:not(.by) { display: none; }
-  #upcoming .ev-list .cv-row { font-size: 1.0625rem; }
-  #upcoming .when b { font-size: 1.5rem; }
+  #upcoming .ev-list .cv-row { grid-template-columns: 5.25rem 1fr; gap: 0.5rem; font-size: 1rem; }
+  #upcoming .when { flex-direction: column; gap: 0; }
+  #upcoming .when b { font-size: 1.0625rem; }
 }
 /* work pages: images in three levels of importance (build.py work_img): .l1 full width, .prow.l2 two to a row,
    .prow.l3 three to a row; in a row each picture's width follows its proportions (--r = width / height),
