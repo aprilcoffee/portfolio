@@ -98,6 +98,7 @@
 - 隱藏的作品（`hidden`）沒有頁面；`aliases` 裡的舊網址會轉到 `moved_to`（例如 Self-cannibalizing AI 轉到 `workshops/#talks`，因為它是講座、錄影在那裡），沒填就轉到作品列表；`/zh/…`、`/de/…` 的別名轉到同語言。
 - `data/lastmod.json` 由 `build.py` 自動維護（每頁的內容雜湊與最後更新日），給 `sitemap.xml` 的 `<lastmod>` 用，不要手改。HTML 版網站地圖在 `/sitemap/`（`/de/sitemap/`、`/zh/sitemap/`），側欄頁尾有連結。
 - **合作一律在最外層標出來**：作品卡片（`work_card()`，取 `collaborators` 分號前的部分）與工作坊卡片（`shop_card()`，`with`）都顯示「與 X 合作」，不只在內頁。新增合作作品或工作坊時一定要填 `collaborators`／`with`。
+- `performances[]` 選填 `slug`（變成作品頁上的錨點，例如 `/works/#loud-noise`）與 `title_plain`（標題用特殊字元時的一般寫法，用在圖片替代文字、GA 的 `video_title`、wiki 的 site-map；畫面上照原標題顯示）。例如 2023 KHM Hofkonzerte 的噪音演出，標題要原樣保留所有字元。
 - 表演影片標題（除了上面說的區分用 `title_zh`）、合作者（`collaborators`）、年份、網址不翻譯。
 - 新增一個要翻譯的欄位時：在 `site.json` 加 `xxx_de`/`xxx_zh`，在 `build.py` 用 `tr(obj, "xxx", L)` 讀，
   並在 `admin/admin.js` 加對應的輸入框（照 `text_de`、`type_zh` 那幾行的寫法），作者才能在後台編輯。

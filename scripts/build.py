@@ -956,21 +956,23 @@ for L in LANGS:
 
     SHORT_HOST = {"thephotographersgallery.org.uk": "The Photographers’ Gallery"}
     # each performance record and talk recording opens on Vimeo / YouTube / the host's site in a new tab
-    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch"):
+    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch", pid="", plain=""):
         v = video_id(href)
         where = "YouTube" if v and v[0] == "youtube" else "Vimeo" if v else urlparse(href).netloc.replace("www.", "")
         where = SHORT_HOST.get(where, where)
-        pic = img(thumb, 1100, title) if thumb else '<span class="ph">%s</span>' % esc(ph or title)
-        return ('<div class="perf-item"><a class="perf-card" href="%s" target="_blank" rel="noopener"><div class="thumb">%s'
+        # plain: a readable form of a title made of special characters, for alt text and analytics
+        pic = img(thumb, 1100, plain or title) if thumb else '<span class="ph">%s</span>' % esc(ph or plain or title)
+        return ('<div class="perf-item"%s><a class="perf-card" href="%s" target="_blank" rel="noopener"%s><div class="thumb">%s'
                 '<span class="watch">%s</span></div><div class="cap"><h3%s>%s</h3>%s%s</div></a>') % (
-            esc(href), pic, esc(u[verb] % where), title_lang, esc(title),
+            ' id="%s"' % esc(pid) if pid else "", esc(href), ' data-title="%s"' % esc(plain) if plain else "", pic, esc(u[verb] % where), title_lang, esc(title),
             '<p class="by mono">%s</p>' % esc(sub) if sub else "", '<p>%s</p>' % esc(note) if note else "") + (
             # an event page next to the recording (a link can't sit inside the card's own link)
             '<a class="perf-more mono" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (esc(more), esc(u["event"])) if more else "") + "</div>"
 
     perfs = [p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")]
     perf_html = "".join(watch_card(p["video"], p.get("thumb") or cover_of({"video": p.get("video")}), tr(p, "title", L),
-                                   p.get("year", ""), tr(p, "note", L), more=p.get("link", "")) for p in perfs)
+                                   p.get("year", ""), tr(p, "note", L), more=p.get("link", ""),
+                                   pid=p.get("slug", ""), plain=p.get("title_plain", "")) for p in perfs)
     def works_grid(L):
         # one grid of mixed sizes: works[].size "large" (two columns, two rows), "wide" (two columns), else one column
         return '<div class="grid mosaic">%s</div>' % "".join(work_card(w, L, kw=True) for w in works)
