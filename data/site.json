@@ -735,7 +735,7 @@
       "title": "Imaginary Landscape",
       "title_zh": "",
       "year": "2022–2024",
-      "type": "AI Audio-Visual Performance",
+      "type": "Audio-Visual Performance / AI Audio-Visual Performance",
       "materials": "",
       "collaborators": "",
       "cover": "images/wix/4eb1dd_47674697e0ad4ee79a3b1aa71202a3f2~mv2.webp",
@@ -763,8 +763,6 @@
       ],
       "text_zh": "自啟蒙運動以來，海灘一直是觀光勝地。隨著大眾旅遊與社群媒體興起，理想化的海灘圖像與現實交織在一起，導致世界各地的海岸線遭受大規模的人為介入與改造。本計畫以這種對海灘之美的想像為出發點，探討社群媒體旅遊圖像所呈現的片面現實，並透過人工智慧揭示當代圖像生成模型的技術與美學特質。\n\n# 一片從未抵達的想像風景\n\n社群媒體上的旅遊圖像只呈現了片面的現實。藉由以數位方式拼湊幻想與想像，計畫創造出一個始終無法抵達的「理想彼方」。最終得出的模型代表一種由人工智慧形塑的集體無意識；它所生成的圖像終究無法企及，就像社群媒體上那些如畫的景點一樣。透過多種形式，計畫邀請觀者質疑這些圖像的真實性，以及它們所體現的集體意識。\n\n# 海灘圖像作為想像風景的歷史脈絡\n\n西方文學中的海洋描繪，長久以來強調未知的危險與災難。法國歷史學家 Alain Corbin 在著作《The Lure of the Sea》（1994）中爬梳西方世界對海洋理解的轉變。中世紀之前，海洋常與洪水、風暴、怪物與各種災厄等未知相連；隨著啟蒙時代科學的進展，這種未知的想像在十七世紀逐漸被驅散。當科學開始解開海洋的謎團，海灘有了與現代性與觀光連結的新象徵，貴族與市民開始建立海水浴場，海灘終於成為現代旅遊的鮮明象徵。\n\n# 社群媒體造成的人工智慧演算法偏見\n\n人類生產的文字與圖像，在當代最大的受眾已從人類轉為機器。電腦利用人類的知識體系來生成文字與圖像，但這個學習過程並非沒有偏見。來自社群媒體或線上圖庫的訓練資料，大多呈現潔淨、明亮、白色的海灘；這樣的表徵偏差，讓電腦學到的海灘本身就是一種人造的景觀。而當機器處理這些圖像並生成新圖時，判斷結果是否符合「海灘」概念的評估偏差也隨之出現。多重偏見疊加，使 Transformer 模型往往產生平庸俗套的海灘圖像。",
       "text_de": "Seit der Aufklärung ist der Strand ein touristischer Sehnsuchtsort. Mit dem Aufkommen von Massentourismus und sozialen Medien haben sich idealisierte Strandbilder mit der Wirklichkeit verflochten – mit der Folge massiver Eingriffe und Umgestaltungen an Küsten weltweit. Ausgehend von dieser Vorstellung vom schönen Strand untersucht das Projekt die einseitigen Wirklichkeiten, die Reisebilder in sozialen Medien zeigen, und legt mithilfe von KI die technischen und ästhetischen Eigenschaften aktueller Bildgenerierungsmodelle offen.\n\n# Die imaginäre Landschaft, die nie erreicht wurde\n\nDas Projekt untersucht einseitige Wirklichkeiten in Reisebildern aus sozialen Medien und zeigt technische wie ästhetische Aspekte aktueller Bildgenerierungsmodelle. Indem es Fantasien und Vorstellungen digital zusammensetzt, erschafft es ein „ideales Anderswo“, das unerreichbar bleibt. Das entstandene Modell verkörpert ein von KI geformtes kollektives Unbewusstes; die Bilder, die es hervorbringt, sind letztlich ebenso unerreichbar wie die malerischen Orte in sozialen Medien. In verschiedenen Formaten fordert das Projekt dazu auf, die Authentizität dieser Bilder und das kollektive Bewusstsein, das sie verkörpern, zu hinterfragen.\n\n# Historischer Kontext: das Strandbild als imaginäre Landschaft\n\nDie Darstellung des Meeres in der westlichen Literatur betonte lange unbekannte Gefahren und Katastrophen. Der französische Historiker Alain Corbin untersucht in „Meereslust. Das Abendland und die Entdeckung der Küste“ (engl. „The Lure of the Sea“, 1994), wie sich die westliche Wahrnehmung des Meeres veränderte. Vor dem Mittelalter wurde das Meer häufig mit dem Unbekannten verbunden – mit Fluten, Stürmen, Ungeheuern und Unheil. Mit dem wissenschaftlichen Fortschritt der Aufklärung verlor das Unbekannte im 17. Jahrhundert allmählich an Schrecken. Als die Wissenschaft die Rätsel des Meeres zu entschlüsseln begann, wurde der Strand zum Symbol von Moderne und Tourismus; Adel und Bürgertum gründeten Seebäder, und der Strand wurde zum Sinnbild des modernen Tourismus.\n\n# KI-Verzerrungen durch soziale Medien\n\nDas wichtigste Publikum menschlich erzeugter Texte und Bilder sind heute nicht mehr Menschen, sondern Maschinen. Computer nutzen menschliche Wissenssysteme, um Texte und Bilder zu erzeugen – doch dieses Lernen ist nicht frei von Verzerrungen. Trainingsbilder aus sozialen Medien oder Online-Bibliotheken zeigen meist makellose, helle, weiße Strände. Diese Repräsentationsverzerrung lässt den Computer Strandbilder als künstliche Kulisse begreifen. Wenn die Maschine diese Bilder verarbeitet und neue erzeugt, kommt bei der Frage, ob ein Ergebnis dem Begriff „Strand“ entspricht, zusätzlich eine Bewertungsverzerrung hinzu. Diese mehrfachen Verzerrungen führen dazu, dass Transformer-Modelle oft banale Strandbilder erzeugen.",
-      "type_de": "KI-audiovisuelle Performance",
-      "type_zh": "人工智慧音像演出",
       "video_thumb": "https://i.vimeocdn.com/video/1864253378-e0839fb7317ce1555fd28dfe1739bfe567a2d7acab8f49f657e7753953b6e804-d_1280",
       "tags": [
         "generative AI",
@@ -790,10 +788,46 @@
         "社群媒體",
         "集體無意識"
       ],
-      "kw": "AI Audio-Visual Performance",
-      "kw_de": "KI-audiovisuelle Performance",
-      "kw_zh": "人工智慧音像演出",
-      "size": "wide"
+      "kw": "Audio-Visual Performance / AI Audio-Visual Performance",
+      "size": "wide",
+      "versions": [
+        {
+          "title": "Imaginary Landscape",
+          "year": "2023–2024",
+          "type": "AI Audio-Visual Performance; Installation (two-channel video)",
+          "links": [
+            {
+              "url": "https://vimeo.com/845734164",
+              "label": "Performance video"
+            },
+            {
+              "url": "https://vimeo.com/953746255",
+              "label": "Installation video"
+            },
+            {
+              "url": "https://github.com/aprilcoffee/I-am-sitting-in-latent-space",
+              "label": "Code"
+            }
+          ]
+        },
+        {
+          "title": "Imaginary Landscape (Island version)",
+          "year": "2022",
+          "type": "Audio-Visual Performance",
+          "materials": "Processing, Max/MSP, metronome",
+          "text": "An earlier version of Imaginary Landscape. Visuals built from images of an island, generated and transformed live together with the sound. No AI image generation.",
+          "shown": [
+            "9 December 2022, group exhibition The Sublime & The Subliminal, Motoki, Stammstr. 32, Köln Ehrenfeld",
+            "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival"
+          ],
+          "links": [
+            {
+              "url": "https://vimeo.com/1255445638",
+              "label": "Video"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "beneath",
@@ -1810,9 +1844,8 @@
           },
           {
             "year": "2023",
-            "text": "FILE: Electronic Language International Festival, São Paulo / Rio de Janeiro",
-            "url": "https://file.org.br/file_sp_2023/file-sao-paulo-2023-interactive-singularities/",
-            "text_zh": "FILE：國際電子語言藝術節，聖保羅／里約熱內盧"
+            "text": "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo",
+            "url": "https://file.org.br/file_sp_2023/file-sao-paulo-2023-interactive-singularities/"
           },
           {
             "year": "2023",
@@ -2245,6 +2278,10 @@
             "text": "Blaues Rauschen Festival ’23, Folkwang-Musikschule",
             "url": "https://blauesrauschen.de/blaues-rauschen-2023/en/start-en/",
             "text_zh": "Blaues Rauschen 音樂節 ’23，Folkwang 音樂學校"
+          },
+          {
+            "year": "2022",
+            "text": "The Sublime & The Subliminal, Motoki, Köln"
           },
           {
             "year": "2019",

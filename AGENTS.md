@@ -87,6 +87,7 @@
 - `works[].summary`（選填，+ `_de/_zh`）：搜尋結果與分享用的描述。只有作品文字開頭不適合當描述時才填（例如 Sixteen Tokens for a Cave 以 token 詩開頭）；沒填就用文字開頭。
 - `works[].lead`（選填，+ `_de/_zh`）：作品頁標題下方、資訊表上方的兩三句開頭摘要，用較大的字，寫觀眾在現場看到什麼（展覽的角度，不放論文引用）；也是 `summary` 留空時的頁面描述。`dimensions`（尺寸）、`duration`（長度）、`setup`（技術需求）顯示在資訊表的「媒材」下面，留空就不顯示；尺寸不要再寫進 `materials`。
 - `works[].size`（`large`／`wide`／不填；後台作品分頁上方的「作品列表卡片大小」）：作品列表是大小混排的格線（`grid-auto-flow: dense`）：桌機三欄（2026-12，作者覺得四欄時圖太大），`large` 是兩欄寬、一列高的橫幅，`wide` 與一般卡片都是一格 3:2；平板（801–1024px）四欄的舊規則改成三欄：`large` 佔兩欄兩列、`wide` 佔兩欄一列；手機兩欄（大卡與寬卡變成整列的 3:2）。順序仍是 `site.json` 的作品順序。
+- `works[].versions`（選填，2026-12，目前只有 Imaginary Landscape）：同一件作品的不同版本，作品頁資訊表下方每個版本一段（`build.py` 作品頁迴圈）：`title`、`year`、`type`、`materials`、`shown`（展演場次，list）、`links`（`{url, label}`）、`text`。沒有 `text` 的版本顯示作品本身的 `text`（主要版本放第一個）。版本內容只寫英文（作者要求），德文、中文頁面標 `lang="en"`；欄位名稱「Shown」在 `UI` 的 `Shown`。後台沒有這個欄位的輸入框，但存檔會保留，要改請直接改 `site.json`。
 - `works[].status`（例如 In development）顯示在作品卡與作品頁的「Status」列；留空就不顯示。
 - `press[]` 的 `group` 只能是 `watch`（講座錄影，顯示在工作坊與講座頁）、`read`（他人引用或討論作品的文字，About 頁簡介下方、CV 之前的「引用與討論」／Cited and discussed，`#texts`）；展覽、活動、機構介紹頁不放；標題與來源不翻譯，沒有 `note_de/_zh` 時該語言顯示英文並標 `lang="en"`。
 - 選單（2026-12 從左側欄移到上方）：主選單只有 `NAV`（創作計畫、講座與工作坊、關於），部落格與朋友在頁尾的小字（`FOOT`），都在 `build.py` 開頭。表演沒有獨立頁，是作品頁最下方深色的「表演紀錄」區塊（`#performances`），沒有引言；中文寫「音像演出」不寫「影音表演」。作品的 `type` 與卡片小字 `kw` 用同一套詞（兩者保持一致）；影像裝置中文寫「影像裝置」；舊的 `/performance/`、`/press/` 轉址到新位置。中文名稱在 `UI["zh"]["nav"]`；中文側邊欄用標題字體（`assets/style.css` 的 `html:lang(zh) .nav a`）。
