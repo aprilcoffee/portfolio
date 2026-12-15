@@ -511,7 +511,7 @@ UI = {
                  "workshops": "local AI, embedding practice, AI bias, workshops, talks, talk recordings, writing"},
         "sitemap": "Site map", "sitemap_lead": "Every page of this website.",
         "sitemap_desc": "Site map of the website of %s: works and performances, talks and workshops, about, blog.",
-        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Link": "Link", "Links": "Links", "Credits": "Credits",
+        "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Shown": "Shown", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s by %s.", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
         "perf_title": "Performance archive",
         "watch": "Watch on %s ↗",
@@ -547,7 +547,7 @@ UI = {
                  "workshops": "lokale KI, Embedding-Praxis, KI-Bias, Workshops, Vorträge, Vortragsaufzeichnungen, Texte"},
         "sitemap": "Seitenübersicht", "sitemap_lead": "Alle Seiten dieser Website.",
         "sitemap_desc": "Seitenübersicht der Website von %s: Arbeiten und Performances, Vorträge und Workshops, Über mich, Blog.",
-        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Link": "Link", "Links": "Links", "Credits": "Credits",
+        "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Shown": "Gezeigt", "Link": "Link", "Links": "Links", "Credits": "Credits",
         "work_desc": "%s (%s), %s von %s.", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
         "perf_title": "Performance-Archiv",
         "watch": "Auf %s ansehen ↗",
@@ -583,7 +583,7 @@ UI = {
                  "workshops": "本地端人工智慧、嵌入向量實作、人工智慧偏見、工作坊、講座、講座錄影、書寫"},
         "sitemap": "網站地圖", "sitemap_lead": "這個網站的所有頁面。",
         "sitemap_desc": "%s網站的網站地圖：創作計畫與表演、講座、工作坊與書寫、關於、部落格。",
-        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Link": "連結", "Links": "連結", "Credits": "工作人員與致謝",
+        "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Shown": "展演", "Link": "連結", "Links": "連結", "Credits": "工作人員與致謝",
         "work_desc": "%s（%s），%s，%s。", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
         "perf_title": "表演紀錄",
         "watch": "在 %s 觀看 ↗",
@@ -956,21 +956,23 @@ for L in LANGS:
 
     SHORT_HOST = {"thephotographersgallery.org.uk": "The Photographers’ Gallery"}
     # each performance record and talk recording opens on Vimeo / YouTube / the host's site in a new tab
-    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch"):
+    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch", pid="", plain=""):
         v = video_id(href)
         where = "YouTube" if v and v[0] == "youtube" else "Vimeo" if v else urlparse(href).netloc.replace("www.", "")
         where = SHORT_HOST.get(where, where)
-        pic = img(thumb, 1100, title) if thumb else '<span class="ph">%s</span>' % esc(ph or title)
-        return ('<div class="perf-item"><a class="perf-card" href="%s" target="_blank" rel="noopener"><div class="thumb">%s'
+        # plain: a readable form of a title made of special characters, for alt text and analytics
+        pic = img(thumb, 1100, plain or title) if thumb else '<span class="ph">%s</span>' % esc(ph or plain or title)
+        return ('<div class="perf-item"%s><a class="perf-card" href="%s" target="_blank" rel="noopener"%s><div class="thumb">%s'
                 '<span class="watch">%s</span></div><div class="cap"><h3%s>%s</h3>%s%s</div></a>') % (
-            esc(href), pic, esc(u[verb] % where), title_lang, esc(title),
+            ' id="%s"' % esc(pid) if pid else "", esc(href), ' data-title="%s"' % esc(plain) if plain else "", pic, esc(u[verb] % where), title_lang, esc(title),
             '<p class="by mono">%s</p>' % esc(sub) if sub else "", '<p>%s</p>' % esc(note) if note else "") + (
             # an event page next to the recording (a link can't sit inside the card's own link)
             '<a class="perf-more mono" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (esc(more), esc(u["event"])) if more else "") + "</div>"
 
     perfs = [p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")]
     perf_html = "".join(watch_card(p["video"], p.get("thumb") or cover_of({"video": p.get("video")}), tr(p, "title", L),
-                                   p.get("year", ""), tr(p, "note", L), more=p.get("link", "")) for p in perfs)
+                                   p.get("year", ""), tr(p, "note", L), more=p.get("link", ""),
+                                   pid=p.get("slug", ""), plain=p.get("title_plain", "")) for p in perfs)
     def works_grid(L):
         # one grid of mixed sizes: works[].size "large" (two columns, two rows), "wide" (two columns), else one column
         return '<div class="grid mosaic">%s</div>' % "".join(work_card(w, L, kw=True) for w in works)
@@ -1028,11 +1030,26 @@ for L in LANGS:
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        body = ('<article class="work"><aside class="work-info"><h1>%s</h1>%s%s%s<div class="prose"%s>%s</div></aside>'
+        txt = '<div class="prose"%s>%s</div>' % (' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text))
+        # optional "versions": earlier or later versions of the same project, one section each, in English.
+        # A version without its own text carries the work's text (the main version comes first).
+        if w.get("versions"):
+            secs = []
+            for v in w["versions"]:
+                vl = [a(l["url"], esc(l.get("label") or l["url"])) for l in v.get("links", []) if l.get("url")]
+                vrows = [(u["Year"], esc(v.get("year"))), (u["Type"], esc(v.get("type"))), (u["Materials"], esc(v.get("materials"))),
+                         (u["Shown"], "".join('<span class="sh">%s</span>' % esc(x) for x in v.get("shown", []))),
+                         (u["Links"] if len(vl) > 1 else u["Link"], " · ".join(vl))]
+                en = "" if L == "en" else ' lang="en"'
+                secs.append('<section class="version"><h2%s>%s</h2>%s%s</section>' % (
+                    en, esc(v["title"]), meta([(k, '<span%s>%s</span>' % (en, x) if x and en else x) for k, x in vrows]),
+                    '<div class="prose"%s>%s</div>' % (en, prose(v["text"])) if v.get("text") else txt))
+            txt = "".join(secs)
+        body = ('<article class="work"><aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
                 '<div class="plates">%s</div>%s%s</article>') % (
             esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
-            meta(rows), ' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text),
+            meta(rows), txt,
             plates,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
