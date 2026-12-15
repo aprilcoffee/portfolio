@@ -1105,7 +1105,6 @@ for L in LANGS:
         return bool(d) and (d >= today or not re.match(r"^\d{4}-\d\d-\d\d$", d))
 
     CV_SHOW = 8
-    CV_SHORT = 5  # neighbouring sections with this many rows or fewer sit side by side
     secs, jumps = [], []  # (row count, html)
     texts = press_rows("read")
     for sec in D["about"]["sections"]:
@@ -1125,17 +1124,7 @@ for L in LANGS:
         if sec["title"] == "Publications & Writing" and texts:  # texts by others follow the own texts
             jumps.append(("texts", u["press_groups"]["read"]))
             secs.append((texts.count('class="cv-row'), '<section class="cv-sec" id="texts"><h2>%s</h2><div>%s</div></section>' % (esc(u["press_groups"]["read"]), texts)))
-    cv, i = "", 0
-    while i < len(secs):
-        j = i
-        while j < len(secs) and secs[j][0] <= CV_SHORT:
-            j += 1
-        if j - i >= 2:
-            cv += '<div class="cv-pair">%s</div>' % "".join(h for _, h in secs[i:j])
-            i = j
-        else:
-            cv += secs[i][1]
-            i += 1
+    cv = "".join(h for _, h in secs)  # one column, section after section (the list of sections sits on the left)
     cv = '<div class="cv">%s</div>' % cv
     cv_nav = '<nav class="cv-nav mono" aria-label="CV">%s</nav>' % "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps)
 
@@ -1145,14 +1134,16 @@ for L in LANGS:
     page(P + "about/", u["about"], share_text("about", L, bio),
          # the bio first; the longer text sits in a column on the right on wide screens and is folded
          # on phones and tablets ("Read more"; assets/site.js opens it on wide screens)
-         '<div class="about-top"><h1 class="page-title">%s</h1><div class="about-cols"><p class="bio">%s</p>%s'
+         # wide screens: a column on the left that stays in place (title, bio, email, the list of CV sections),
+         # the longer text and the whole CV in one column on the right
+         '<div class="about-grid"><aside class="about-side"><h1 class="page-title">%s</h1><p class="bio">%s</p>'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
-         '<p class="contact-note">%s</p>'
-         '</div></div></div>%s%s' % (
-             esc(u["about"]), esc(bio), '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
+         '<p class="contact-note">%s</p></div>%s</aside>'
+         '<div class="about-main">%s%s</div></div>' % (
+             esc(u["about"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
+             '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
                  esc(u["about_more"]), "" if L == "en" or D["about"].get("text_" + L) else ' lang="en"', prose(more)) if more else "",
-             esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]),
-             cv_nav, cv),
+             cv),
          ld=dict(person(L), description=bio, keywords=u["tags"]["about"]), og_type="profile", section="about", lang=L, alts=each("about/"), og_title=tr(S, "share_title", L) or None)
 
     # workshops: what a workshop can be, one page each (site.json "workshops", images in images/workshops/),
