@@ -71,7 +71,7 @@ for w in works:
 
 out.append("\n## Performance videos (listed on the works page)\n")
 for p in perfs:
-    out.append("- **%s**: %s" % (p["title"], p["video"]))
+    out.append("- **%s**: %s" % (p.get("title_plain") or p["title"], p["video"]))
 
 out.append("\n## Blog posts (Mandarin)\n")
 for p in posts:

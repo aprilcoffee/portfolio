@@ -49,7 +49,7 @@
     var card = e.target.closest && e.target.closest('.perf-card');
     if (!card) return;
     var h = card.querySelector('h3'), sec = card.closest('section[id]');
-    videoEvent(h ? h.textContent : '', card.href, sec ? sec.id : 'videos');
+    videoEvent(card.dataset.title || (h ? h.textContent : ''), card.href, sec ? sec.id : 'videos');
   });
 
   // Video thumbnails turn into the player on click.
