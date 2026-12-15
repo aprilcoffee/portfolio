@@ -11,7 +11,7 @@ sources:
   - https://digitale-burg.de/studio/das-wissen-der-digitalen-literatur
   - https://kisd.de/en/termine/kisdtalk-paranoia-de-prompting/
   - https://www.filmwerkstatt-duesseldorf.de/generating-for-the-archive/
-updated: 2026-11-09
+updated: 2026-12-15
 ---
 # Workshops
 
@@ -26,6 +26,8 @@ In one line (the artist's wording on the website, October 2026): "Installing sma
 Liu's own description (Instagram, July 2026): "How icecream is the word red, compared to blue? How far is the word fascism from the sentence 'a library that screams snow'? While absurd, the machine answers these questions with full confidence." The workshop foregrounds the gap between the deterministic choices the machine makes and the meaning we read into them. It is built for people who have never opened a terminal: participants install small language models (Gemma 3 and EmbeddingGemma) on a local platform (Ollama) and examine the questions on their own computers. Exercises, inspired by classical sentiment analysis: a chat under a condition set in the system prompt (e.g. "Only respond with emoji."); a map that projects sentences from 768-dimensional embeddings down to 2D; scoring the similarity between "I am feeling sad today" and emotions such as joy or anger; a semantic-differential axis (e.g. "condition" vs "emotion"); the model's next-token log-probabilities; swapping one name in a sentence (Alice, Mohammed, Mei, Jürgen) to show bias; measuring how close a picture is to words in the same embedding space (image distance); a camera tab that sends webcam frames to the model with one question and reads the answer aloud (tabs of the November 2026 tool). "The machine brings its own conditions for emotions: correlation, geometry, probability." The aim is not to anthropomorphise the apparatus but, with artistic strategies "like glimpsing into Searle's Chinese Room", to see the absurd process underneath and how our own sense-making projects meaning onto the machine.
 
 Held on 13 June 2026 in Münster: an event of the Center for Literature for the DFG network "Das Wissen der digitalen Literatur" (The Knowledge of Digital Literature), with the workshop in rooms of the University of Münster; invited by Jenni Bohn and moderated by Mattis Kuhn. Next: Friday 13 November 2026, at the invitation of Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), with the University of Münster, TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing. The title is "Conditions for Emotions" (plural), as in Liu's post and the workshop tool. The web tool can be downloaded from the workshop page (one HTML file, November 2026: https://liutingchun.com/tools/conditions-for-emotions/conditions_for_emotions.html). It needs Ollama on the visitor's own computer (ollama.com) with the models gemma3:4b and embeddinggemma-2:440m, and Ollama set to allow the browser (OLLAMA_ORIGINS=*; setup steps in English and German inside the tool). Its tabs: chat, map, distance, image distance, axis, next token, variable, camera.
+
+Next: 5 June 2027, a guest workshop in the seminar “As We May Speak: From NLP to LLM” taught by Qianxun Chen (Digital Media, Leuphana University Lüneburg), held at Hamburg Media School.
 
 ## 51 Ways to Spell the Image Giraffe (2026, with Leon-Etienne Kühr)
 
@@ -50,6 +52,10 @@ A telephone game (Stille Post) for images: a group describes the image it is giv
 ## Open questions
 
 - (Resolved: the Café Nimmersatt workshop was on 27 August 2025.)
+
+## Readable Images and Visible Archive (2027, with Kjell Wistoff)
+
+A one-off workshop at the KI-Winterakademie 2027 “Diffused Responsibility” of K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, on 20 February 2027, given with Kjell Wistoff ([event page](https://k3.nrw/akademie/ki-winterakademie-27/readable-images-and-visible-archive)). It is not one of the workshop formats on the website's workshop page; the content is unknown beyond the title.
 
 ## Related
 

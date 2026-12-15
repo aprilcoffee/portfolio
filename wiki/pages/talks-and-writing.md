@@ -12,11 +12,19 @@ sources:
   - https://ground-zero.khm.de/correlations/
   - https://sugarscroll.de/lectures-posts/ting-chun-liu-leon-etienne-kuehr/
   - https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 # Talks and writing
 
 Lectures, talks, workshops and publications, as listed in the CV on the website.
+
+## Upcoming
+
+- 17 December 2026 — Speaking the Token Language (workshop), Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), with TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing, w/ Leon-Etienne Kühr
+- 20 February 2027 — Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff ([event page](https://k3.nrw/akademie/ki-winterakademie-27/readable-images-and-visible-archive))
+- 5 June 2027 — Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM” (Qianxun Chen, Digital Media, Leuphana University Lüneburg), at Hamburg Media School
+
+These dates come from the CV on the website; once a date has passed, the website moves the entry to the past talks.
 
 ## Lectures, Talks & Workshops
 

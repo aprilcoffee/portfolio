@@ -11,7 +11,7 @@ sources:
   - https://www.filmwerkstatt-duesseldorf.de/interpolation-of-invisible-colors/
   - https://ars.electronica.art/panic/en/view/cybernetic-subjects-21338ddb450c817ab718ce48a0a628f5/
   - https://en.khm.de/termine/news.5963.soft-rotation-x-moers-festival/
-updated: 2026-10-20
+updated: 2026-12-15
 ---
 # Exhibitions and performances
 
@@ -29,7 +29,7 @@ Exhibitions, performances and collaborative new-media / theatre projects, as lis
 - 2023 — Ephemeral Connections, Glasmoog, Cologne
 - 2023 — Ghosts at the Feast, Weltkunstzimmer, Düsseldorf
 - 2023 — Kölner Kongress ’23, Deutschlandfunk, Cologne
-- 2023 — FILE: Electronic Language International Festival, São Paulo / Rio de Janeiro
+- 2023 — FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo ([link](https://file.org.br/hypersonica_2023/ting-chun-liu/))
 - 2023 — soundings Xtra, Aula, Cologne ([link](https://www.khm.de/termine/news.5626.soundings-xtra-sdcm/): audiovisual performance, 19 October 2023)
 - 2022 — ACHT BRÜCKEN Festival, Kölner Philharmonie, Cologne
 - 2020 — Urban Interpreter Online, 241 Art Gallery, Hsinchu
@@ -42,6 +42,8 @@ Exhibitions, performances and collaborative new-media / theatre projects, as lis
 
 - 2025 — 54. moers festival, Moers ([link](https://www.moers-festival.de/); [soft rotation × moers festival, 6–9 June 2025](https://en.khm.de/termine/news.5963.soft-rotation-x-moers-festival/), where Liu is one of seven organisers and performed on 8 June)
 - 2023 — Blaues Rauschen Festival ’23, Folkwang-Musikschule
+- 2023 — KHM Hofkonzerte, Köln (noise performance, 22 July 2023; [video](https://vimeo.com/1255452070))
+- 2022 — The Sublime & The Subliminal, Motoki, Köln Ehrenfeld (Imaginary Landscape (Island version), 9 December 2022)
 - 2019 — Nuit Blanche — Lacking Sound Festival (失聲祭) #Soirée, Winsing Art Place, Taipei
 - 2019 — Xero Xerco 聲淵, Artalley Café, Taipei
 - 2019 — Power Up! 全域通電！, Songshan Cultural and Creative Park, Taipei

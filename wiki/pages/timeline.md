@@ -7,11 +7,16 @@ sources:
   - https://liutingchun.com/about/
   - https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu
   - https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/
-updated: 2026-10-20
+updated: 2026-12-15
 ---
 # Timeline
 
 Year-by-year list of works, teaching, education, awards, talks, publications, exhibitions and performances, generated from the website data.
+
+## 2027 (planned)
+
+- Lectures, Talks & Workshops: Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff (20 February 2027)
+- Lectures, Talks & Workshops: Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM”, Qianxun Chen, Digital Media, Leuphana University Lüneburg, at Hamburg Media School (5 June 2027)
 
 ## 2026
 
@@ -73,18 +78,20 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 - Exhibitions: Ephemeral Connections, Glasmoog, Cologne
 - Exhibitions: Ghosts at the Feast, Weltkunstzimmer, Düsseldorf
 - Exhibitions: Kölner Kongress ’23, Deutschlandfunk, Cologne
-- Exhibitions: FILE: Electronic Language International Festival, São Paulo / Rio de Janeiro
+- Exhibitions: FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo ([link](https://file.org.br/hypersonica_2023/ting-chun-liu/))
 - Performances: Blaues Rauschen Festival ’23, Folkwang-Musikschule
+- Performances: KHM Hofkonzerte, Köln
 - Exhibitions: soundings Xtra, Aula, Cologne
 
 ## 2022
 
-- Work: [Imaginary Landscape](works/imaginary-landscape.md) — Ongoing Project, Audio-Visual Performance
+- Work: [Imaginary Landscape](works/imaginary-landscape.md) — Audio-Visual Performance / AI Audio-Visual Performance (2022–2024; Island version 2022)
 - Work: [Beneath](works/beneath.md) — Sound Installation
 - Teaching: Student Assistant, Experimental Informatics, Academy of Media Arts Cologne (2022–2024)
 - Publications & Writing: Poetic Materialization – Regarding Midjourney, [ ] ground zero – poetics of technics and cognition
 - Publications & Writing: Positioning – A Prerequisite for Immersion, Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)
 - Exhibitions: ACHT BRÜCKEN Festival, Kölner Philharmonie, Cologne
+- Performances: The Sublime & The Subliminal, Motoki, Köln (Imaginary Landscape (Island version))
 
 ## 2021
 
