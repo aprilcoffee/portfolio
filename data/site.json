@@ -326,7 +326,7 @@
       "collaborators": "",
       "cover": "images/wix/4eb1dd_89bed6e0c0da46979abc1b61f04b44e8~mv2.webp",
       "images": [
-        "images/wix/4eb1dd_20873178ecfb4f7f86b189d0a2ff36e4~mv2.webp",
+        "images/wix/4eb1dd_20873178ecfb4f7f86b189d0a2ff36e4~mv2.webp | wide",
         "images/wix/4eb1dd_89bed6e0c0da46979abc1b61f04b44e8~mv2.webp",
         "images/wix/4eb1dd_5464846d68fc4be2beb995b69036c3b5~mv2.webp",
         "images/wix/4eb1dd_330fa732d1754416b4f78a19fbe44227~mv2.webp",
@@ -342,7 +342,7 @@
           "alt_zh": "系統圖：熱像儀拍攝 RTX 4090，手機把影像經 NDI 傳到 TouchDesigner 裡的 StreamDiffusion；Python 負責溫度控制、語音與場景控制；Processing 輸出到 LED 面板"
         }
       ],
-      "video": "",
+      "video": "https://vimeo.com/1255518485",
       "links": [
         {
           "label": "Research notes",
@@ -400,7 +400,8 @@
       "setup": "Computer with an NVIDIA RTX 4090, thermal camera, LED panel (HDMI), speaker",
       "setup_de": "Rechner mit NVIDIA RTX 4090, Wärmebildkamera, LED-Panel (HDMI), Lautsprecher",
       "setup_zh": "電腦（NVIDIA RTX 4090）、熱像儀、LED 面板（HDMI）、喇叭",
-      "size": "large"
+      "size": "large",
+      "video_thumb": "https://i.vimeocdn.com/video/2237823167-178b93472568d60964826a321e4419f4f1eae526312bc1e738140b3cf2041df0-d_1280"
     },
     {
       "slug": "51-ways-to-spell-the-image-giraffe",

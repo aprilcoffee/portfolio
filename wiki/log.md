@@ -218,3 +218,6 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 - topics/workshops.md: next Conditions for Emotions date; Readable Images and Visible Archive
 - works/self-cannibalizing-ai.md: work page now redirects to the talk recordings
 - checked, no change needed: new work leads (Interpolation, Steering, Latent Heat, 51 Ways, Just Jailbreak) and Latent Heat setup were already covered; About text only moved to first person
+
+## [2026-12-15] edit | Latent Heat Generation documentation video (artist)
+- works/latent-heat-generation.md: video https://vimeo.com/1255518485

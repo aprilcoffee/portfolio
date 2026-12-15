@@ -9,7 +9,7 @@ sources:
   - https://aprilcoffee.github.io/heat_as_image/index.html
   - https://github.com/aprilcoffee/heat_as_image
   - https://ars.electronica.art/panic/en/view/cybernetic-subjects-21338ddb450c817ab718ce48a0a628f5/
-updated: 2026-11-22
+updated: 2026-12-15
 ---
 # Latent Heat Generation
 
@@ -23,6 +23,7 @@ An artistic research project that makes the material side of AI visible. Thermal
 - **Type (zh):** 藝術研究、影像裝置
 - **Materials:** Computer, Graphics Cards, UV Wafer, Website
 - **Link:** [Research notes](https://aprilcoffee.github.io/heat_as_image/index.html)
+- **Video:** documentation, 4:29 (https://vimeo.com/1255518485): between images, the LED panel shows the graphics card's temperature
 - **Clips:** 1 video file(s) on the work page
 - **Page:** [https://liutingchun.com/works/latent-heat-generation/](https://liutingchun.com/works/latent-heat-generation/) · [zh](https://liutingchun.com/zh/works/latent-heat-generation/)
 
