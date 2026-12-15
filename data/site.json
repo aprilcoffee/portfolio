@@ -815,15 +815,19 @@
           "year": "2022",
           "type": "Audio-Visual Performance",
           "materials": "Processing, Max/MSP, metronome",
-          "text": "An earlier version of Imaginary Landscape. Visuals built from images of an island, generated and transformed live together with the sound. No AI image generation.",
+          "text": "An earlier version of Imaginary Landscape. Visuals built from images of an island, generated and transformed live together with the sound.",
           "shown": [
             "9 December 2022, group exhibition The Sublime & The Subliminal, Motoki, Stammstr. 32, Köln Ehrenfeld",
             "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival"
           ],
           "links": [
             {
-              "url": "https://vimeo.com/1255445638",
+              "url": "https://vimeo.com/793492866",
               "label": "Video"
+            },
+            {
+              "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/",
+              "label": "FILE 2023"
             }
           ]
         }
@@ -1853,7 +1857,7 @@
           {
             "year": "2023",
             "text": "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo",
-            "url": "https://file.org.br/file_sp_2023/file-sao-paulo-2023-interactive-singularities/"
+            "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/"
           },
           {
             "year": "2023",

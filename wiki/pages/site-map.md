@@ -120,7 +120,7 @@ Organisers', institutions' and publishers' pages for entries in the CV (About pa
 - 2023 Ephemeral Connections, Glasmoog, Cologne: https://en.khm.de/glasmoog_programmarchiv/news.5642.glasmoog-zeigt-ephemeral-connections/
 - 2023 Ghosts at the Feast, Weltkunstzimmer, Düsseldorf: https://weltkunstzimmer.de/en/ghosts-at-the-feast/
 - 2023 Kölner Kongress ’23, Deutschlandfunk, Cologne: https://en.khm.de/termine/news.5463.koelner-kongress-2023-auserzaehlt--divvon-krisen-und-neuerfindungen-des-erzaehlens-div/
-- 2023 FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo: https://file.org.br/file_sp_2023/file-sao-paulo-2023-interactive-singularities/
+- 2023 FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo: https://file.org.br/hypersonica_2023/ting-chun-liu/
 - 2023 soundings Xtra, Aula, Cologne: https://www.khm.de/termine/news.5626.soundings-xtra-sdcm/
 - 2022 ACHT BRÜCKEN Festival, Kölner Philharmonie, Cologne: https://www.khm.de/termine/news.5287.soundinstallationen-von-studierenden-im-foyer-der-koelner-philharmonie/
 - 2018 id_city: Videos by Art Graduates of HK/China/Taiwan, PMQ, Hong Kong: https://www.pmq.org.hk/event/id_city-videos-by-art-graduates-of-china-hk-taiwan/

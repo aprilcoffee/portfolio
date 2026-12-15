@@ -10,7 +10,7 @@ sources:
   - https://arxiv.org/abs/2607.09705
   - https://unthinking.photography/imgexhaust/self-cannibalizing-ai
   - https://doi.org/10.7146/aprja.v13i1.151233
-updated: 2026-10-08
+updated: 2026-12-15
 ---
 # Self-cannibalizing AI
 
@@ -24,7 +24,7 @@ A talk with Leon-Etienne Kühr at the 37th Chaos Communication Congress (37C3, 2
 - **Type (zh):** 講座、藝術研究
 - **With:** Leon-Etienne Kühr
 - **Link:** [Talk recording (media.ccc.de)](https://media.ccc.de/v/37c3-12125-self-cannibalizing_ai)
-- **Page:** [https://liutingchun.com/works/self-cannibalizing-ai/](https://liutingchun.com/works/self-cannibalizing-ai/) · [zh](https://liutingchun.com/zh/works/self-cannibalizing-ai/)
+- **Page:** no work page any more (since December 2026 the old address redirects); the recording is listed among the talk recordings at https://liutingchun.com/workshops/#talks
 
 ## Key ideas
 
