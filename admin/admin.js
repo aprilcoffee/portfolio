@@ -405,7 +405,7 @@
     main.append(
       bar('表演紀錄 Performance archive'),
       h('div', { className: 'form' }, [
-        lines('每行一支：標題 | 說明 | Vimeo/YouTube 網址 | 縮圖（選填）| 說明 DE | 說明 中文 | 年份 | 標題 DE | 標題 中文', D, 'performances', ['title', 'note', 'video', 'thumb', 'note_de', 'note_zh', 'year', 'title_de', 'title_zh'], '顯示在「作品」頁最下方的深色區塊，順序即網站上的順序。點擊會在新分頁開啟 Vimeo / YouTube。沒有縮圖時自動用 Vimeo / YouTube 的縮圖。標題通常不翻譯；只有需要區分時才填（例：Imaginary Landscape（表演版））。', 'tall')
+        lines('每行一支：標題 | 說明 | Vimeo/YouTube 網址 | 縮圖（選填）| 說明 DE | 說明 中文 | 年份 | 標題 DE | 標題 中文 | 活動頁連結 | 錨點 slug | 標題一般寫法', D, 'performances', ['title', 'note', 'video', 'thumb', 'note_de', 'note_zh', 'year', 'title_de', 'title_zh', 'link', 'slug', 'title_plain'], '顯示在「作品」頁最下方的深色區塊，順序即網站上的順序。點擊會在新分頁開啟 Vimeo / YouTube。沒有縮圖時自動用 Vimeo / YouTube 的縮圖。標題通常不翻譯；只有需要區分時才填（例：Imaginary Landscape（表演版））。最後三欄選填：活動頁連結、錨點 slug（例：loud-noise → /works/#loud-noise）、標題用特殊字元時的一般寫法（用在替代文字與 GA）。', 'tall')
       ])
     );
   };

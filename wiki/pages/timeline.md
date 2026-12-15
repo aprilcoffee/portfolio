@@ -75,16 +75,18 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 - Exhibitions: Kölner Kongress ’23, Deutschlandfunk, Cologne
 - Exhibitions: FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo ([link](https://file.org.br/hypersonica_2023/ting-chun-liu/))
 - Performances: Blaues Rauschen Festival ’23, Folkwang-Musikschule
+- Performances: KHM Hofkonzerte, Köln
 - Exhibitions: soundings Xtra, Aula, Cologne
 
 ## 2022
 
-- Work: [Imaginary Landscape](works/imaginary-landscape.md) — Ongoing Project, Audio-Visual Performance
+- Work: [Imaginary Landscape](works/imaginary-landscape.md) — Audio-Visual Performance / AI Audio-Visual Performance (2022–2024; Island version 2022)
 - Work: [Beneath](works/beneath.md) — Sound Installation
 - Teaching: Student Assistant, Experimental Informatics, Academy of Media Arts Cologne (2022–2024)
 - Publications & Writing: Poetic Materialization – Regarding Midjourney, [ ] ground zero – poetics of technics and cognition
 - Publications & Writing: Positioning – A Prerequisite for Immersion, Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)
 - Exhibitions: ACHT BRÜCKEN Festival, Kölner Philharmonie, Cologne
+- Performances: The Sublime & The Subliminal, Motoki, Köln (Imaginary Landscape (Island version))
 
 ## 2021
 

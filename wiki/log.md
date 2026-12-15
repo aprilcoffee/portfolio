@@ -210,3 +210,4 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 - works/imaginary-landscape.md: main AI version and the earlier Island version (2022); FILE São Paulo 2023 | Hipersônica with the FILE page
 - timeline.md, exhibitions-and-performances.md: FILE line (São Paulo only), 2022 Motoki, 2023 KHM Hofkonzerte
 - people/chaya-shen.md: "partner" removed
+- topics/audio-visual-performance.md, timeline.md: Island version, Motoki 2022, KHM Hofkonzerte 2023; worker RULES: "partner" removed
