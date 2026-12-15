@@ -153,3 +153,23 @@
   apply();
   if (wide.addEventListener) wide.addEventListener("change", apply);
 })();
+
+// About: the list of CV sections on the left marks the section being read
+(function () {
+  var nav = document.querySelector(".about-side .cv-nav");
+  if (!nav || !window.IntersectionObserver) return;
+  var links = {}, cur = null;
+  Array.prototype.forEach.call(nav.querySelectorAll("a[href^='#']"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var seen = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    var first = null;
+    for (var id in links) { if (seen[id]) { first = id; break; } }
+    if (first && first !== cur) {
+      if (cur) links[cur].classList.remove("on");
+      links[first].classList.add("on");
+      cur = first;
+    }
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  for (var id in links) { var el = document.getElementById(id); if (el) io.observe(el); }
+})();
