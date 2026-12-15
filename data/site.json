@@ -1471,7 +1471,17 @@
       "slug": "loud-noise",
       "year": "2023",
       "note": "Noise performance at KHM Hofkonzerte 2023, Köln, 22 July 2023.",
-      "video": "https://vimeo.com/1255452070"
+      "video": "https://vimeo.com/1255452070",
+      "thumb": "images/performances/loud-noise.jpg"
+    },
+    {
+      "title": "Imaginary Landscape (Island version)",
+      "slug": "imaginary-landscape-island-version",
+      "year": "2022",
+      "note": "An earlier version of Imaginary Landscape. Performed on 9 December 2022 at the group exhibition The Sublime & The Subliminal, Motoki, Köln, and shown at FILE São Paulo 2023 | Hipersônica.",
+      "video": "https://vimeo.com/793492866",
+      "thumb": "images/performances/imaginary-landscape-island-version.jpg",
+      "link": "https://file.org.br/hypersonica_2023/ting-chun-liu/"
     },
     {
       "title": "Browse",
