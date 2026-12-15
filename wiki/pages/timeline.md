@@ -13,6 +13,11 @@ updated: 2026-12-15
 
 Year-by-year list of works, teaching, education, awards, talks, publications, exhibitions and performances, generated from the website data.
 
+## 2027 (planned)
+
+- Lectures, Talks & Workshops: Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff (20 February 2027)
+- Lectures, Talks & Workshops: Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM”, Qianxun Chen, Digital Media, Leuphana University Lüneburg, at Hamburg Media School (5 June 2027)
+
 ## 2026
 
 - Work: [Steering Through the Inner Residue](works/steering-through-the-inner-residue.md) — Video Installation

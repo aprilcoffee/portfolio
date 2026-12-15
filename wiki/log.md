@@ -211,3 +211,10 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 - timeline.md, exhibitions-and-performances.md: FILE line (São Paulo only), 2022 Motoki, 2023 KHM Hofkonzerte
 - people/chaya-shen.md: "partner" removed
 - topics/audio-visual-performance.md, timeline.md: Island version, Motoki 2022, KHM Hofkonzerte 2023; worker RULES: "partner" removed
+
+## [2026-12-15] ingest | data/site.json changes 1–15 December 2026
+- talks-and-writing.md: new "Upcoming" list (17 Dec 2026 Speaking the Token Language; 20 Feb 2027 KI-Winterakademie Dortmund w/ Kjell Wistoff; 5 Jun 2027 Hamburg Media School)
+- timeline.md: 2027 (planned)
+- topics/workshops.md: next Conditions for Emotions date; Readable Images and Visible Archive
+- works/self-cannibalizing-ai.md: work page now redirects to the talk recordings
+- checked, no change needed: new work leads (Interpolation, Steering, Latent Heat, 51 Ways, Just Jailbreak) and Latent Heat setup were already covered; About text only moved to first person
