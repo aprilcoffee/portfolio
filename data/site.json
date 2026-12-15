@@ -822,8 +822,12 @@
           ],
           "links": [
             {
-              "url": "https://vimeo.com/1255445638",
+              "url": "https://vimeo.com/793492866",
               "label": "Video"
+            },
+            {
+              "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/",
+              "label": "FILE 2023"
             }
           ]
         }
@@ -1853,7 +1857,7 @@
           {
             "year": "2023",
             "text": "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo",
-            "url": "https://file.org.br/file_sp_2023/file-sao-paulo-2023-interactive-singularities/"
+            "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/"
           },
           {
             "year": "2023",

@@ -7,7 +7,7 @@ sources:
   - https://liutingchun.com/about/
   - https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu
   - https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/
-updated: 2026-10-20
+updated: 2026-12-15
 ---
 # Timeline
 
@@ -73,7 +73,7 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 - Exhibitions: Ephemeral Connections, Glasmoog, Cologne
 - Exhibitions: Ghosts at the Feast, Weltkunstzimmer, Düsseldorf
 - Exhibitions: Kölner Kongress ’23, Deutschlandfunk, Cologne
-- Exhibitions: FILE: Electronic Language International Festival, São Paulo / Rio de Janeiro
+- Exhibitions: FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo ([link](https://file.org.br/hypersonica_2023/ting-chun-liu/))
 - Performances: Blaues Rauschen Festival ’23, Folkwang-Musikschule
 - Exhibitions: soundings Xtra, Aula, Cologne
 

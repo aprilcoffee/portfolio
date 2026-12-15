@@ -205,3 +205,8 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-11-30] edit | bio (artist)
 - overview.md: bio now says he investigates the media specificity of AI; the feedback-driven interventions phrase is dropped
+
+## [2026-12-15] edit | Imaginary Landscape versions, FILE 2023, performances (artist)
+- works/imaginary-landscape.md: main AI version and the earlier Island version (2022); FILE São Paulo 2023 | Hipersônica with the FILE page
+- timeline.md, exhibitions-and-performances.md: FILE line (São Paulo only), 2022 Motoki, 2023 KHM Hofkonzerte
+- people/chaya-shen.md: "partner" removed
