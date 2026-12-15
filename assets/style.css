@@ -467,8 +467,8 @@ button.embed.lite:hover img { opacity: 1; }
   #performances { padding: 1.75rem 1.25rem 2.25rem; }
   #performances .perf { grid-template-columns: 1fr; }
 }
-.page-head .jump a { font-family: var(--mono); font-size: var(--fs-meta); color: var(--mut); border-bottom: 1px solid var(--line); }
-.page-head .jump a:hover { color: var(--ink); border-color: var(--ink); }
+.page-head .jump a { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; line-height: 1.4; }
+.page-head .jump a:hover { background: var(--ink); color: #fff; }
 .perf.talks { grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); }
 .perf.talks h3 { font-size: 1.0625rem; }
 .perf.talks p { font-size: 0.875rem; line-height: 1.5; }
