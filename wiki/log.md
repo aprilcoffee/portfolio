@@ -221,3 +221,6 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-12-15] edit | Latent Heat Generation documentation video (artist)
 - works/latent-heat-generation.md: video https://vimeo.com/1255518485
+
+## [2026-12-16] update | workshop renamed Speaking the Token Language
+- topics/workshops.md: 51 Ways to Spell the Image Giraffe workshop renamed Speaking the Token Language; new description (tokenization in LLMs and image models, vocabularies of open language models, strange tokens). URL unchanged.
