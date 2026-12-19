@@ -224,3 +224,6 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-12-16] update | workshop renamed Speaking the Token Language
 - topics/workshops.md: 51 Ways to Spell the Image Giraffe workshop renamed Speaking the Token Language; new description (tokenization in LLMs and image models, vocabularies of open language models, strange tokens). URL unchanged.
+
+## [2026-12-19] update | workshop URL now /workshops/speaking-the-token-language/
+- topics/workshops.md, works/51-ways-to-spell-the-image-giraffe.md, works/sixteen-tokens-for-a-cave.md: the Speaking the Token Language workshop page moved from /workshops/51-ways-to-spell-the-image-giraffe/ (old URL redirects).

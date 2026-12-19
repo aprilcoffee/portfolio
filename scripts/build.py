@@ -748,7 +748,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
            locale_alt="".join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[l] for l in (alts or {}) if l != lang),
            fb=('<meta property="fb:app_id" content="%s">\n' % esc(S["fb_app_id"])) if S.get("fb_app_id") else "",
            ga=ga, ld=ld_tag, home=url(LP[lang]), imp=url("impressum/"), dsg=url("datenschutz/"), nav=nav, foot_nav=foot_nav, more=u["more"], switch=switch,
-           menu=u["menu"], language=u["language"], privacy=u["privacy"], email=esc(S["email"]), links=links,
+           menu=u["menu"], language=u["language"], privacy=u["privacy"], email=esc(S.get("email_alt") or S["email"]), links=links,
            year=datetime.date.today().year, full=" full" if full else "", body=body,
            # German pages: a one-time notice that parts of the translation were made with AI (assets/site.js shows it)
            mt='<div class="mt-note" id="mtNote" role="status" hidden><p>%s<span lang="en">%s</span></p><button type="button">%s</button></div>' % (
@@ -799,7 +799,7 @@ def work_alt(w, lang, k=0, n=0):
 def work_card(w, lang, kw=False):
     """A work in a list; on the works page with its keywords and its size (works[].size: large, wide)."""
     c = cover_of(w)
-    line = tr(w, "kw", lang) if kw else ""
+    line = tr(w, "kw", lang)
     size = " " + w["size"] if kw and w.get("size") in ("large", "wide") else ""
     return ('<a class="card%s" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s%s</span>'
             '<span class="mono">%s</span>%s%s</div></a>') % (
@@ -942,18 +942,6 @@ for L in LANGS:
     CUR[0] = L
     u, P = UI[L], LP[L]
 
-    # home: generative field + statement, then a few recent works
-    page(P, "", share_text("about", L, tr(S, "description", L)),  # home shares the same text and title as About (site.share_about, site.share_title)
-         '<section class="home-hero"><div class="field" data-effect="field" data-words="%s" aria-hidden="true"></div>'
-         '<h1 class="sr-only">%s %s</h1>%s%s</section>'
-         '<section class="home-selected" aria-label="%s"><div class="grid">%s</div>'
-         '<a class="more" href="%s">%s</a></section>' % (
-             esc(json.dumps(hidden_links(P), ensure_ascii=False)),
-             esc(S["name"]), esc(S.get("name_zh", "")), ask_box(L), home_text(L),
-             esc(u["selected"]),
-             "".join(work_card(w, L) for w in works[:3]), url(P + "works/"), esc(u["all_works"] % len(works))),
-         ld=person(L), full=True, lang=L, alts=each(""), og_title=tr(S, "share_title", L) or None)
-
     SHORT_HOST = {"thephotographersgallery.org.uk": "The Photographers’ Gallery"}
     # each performance record and talk recording opens on Vimeo / YouTube / the host's site in a new tab
     def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch", pid="", plain=""):
@@ -969,7 +957,8 @@ for L in LANGS:
             # an event page next to the recording (a link can't sit inside the card's own link)
             '<a class="perf-more mono" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (esc(more), esc(u["event"])) if more else "") + "</div>"
 
-    perfs = [p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")]
+    perfs = sorted((p for p in D.get("performances", []) if not p.get("hidden") and p.get("video")),
+                   key=lambda p: (p.get("year") or "")[:4], reverse=True)
     perf_html = "".join(watch_card(p["video"], p.get("thumb") or cover_of({"video": p.get("video")}), tr(p, "title", L),
                                    p.get("year", ""), tr(p, "note", L), more=p.get("link", ""),
                                    pid=p.get("slug", ""), plain=p.get("title_plain", "")) for p in perfs)
@@ -1169,6 +1158,12 @@ for L in LANGS:
     soon = sorted((it for it in lec["items"] if is_soon(it)), key=lambda it: it["date"] if it["date"][:1].isdigit() else "9999")
     past = [it for it in lec["items"] if not is_soon(it)][:6]
 
+    def day_month(d, lang):
+        m, day = int(d[5:7]), int(d[8:10])
+        if lang == "en":
+            return "%d %s" % (day, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[m - 1])
+        return "%d月%d日" % (m, day) if lang == "zh" else "%s.%s" % (d[8:10], d[5:7])
+
     def ev_rows(items, dated):
         out = ""
         for it in items:
@@ -1179,7 +1174,7 @@ for L in LANGS:
             when = ((("%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if L == "de" else d) if iso else u["tba"]) if dated and d else it.get("year", ""))
             kind = u["kinds"].get(it.get("kind") or "")
             # upcoming dates set large as day.month, the year small underneath (a poster's date line)
-            big = '<b>%s.%s</b><small>%s</small>' % (d[8:10], d[5:7], d[:4]) if dated and d and iso else esc(when)
+            big = '<b>%s</b><small>%s</small>' % (day_month(d, L), d[:4]) if dated and d and iso else esc(when)
             out += '<div class="cv-row"%s><span class="mono when">%s</span><span>%s%s</span></div>' % (
                 ' lang="en"' if same else "", big, '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
                 a(it["url"], esc(text)) if it.get("url") else esc(text))
@@ -1190,6 +1185,25 @@ for L in LANGS:
         esc(u["upcoming"]), ev_rows(soon, True))) if soon else ""
     past_html = ('<section class="sub-sec ev" id="past"><header class="sub-head"><h2>%s</h2></header><div class="ev-list">%s</div>%s</section>' % (
         esc(u["recent"]), ev_rows(past, False), cv_link)) if past else ""
+
+    # home: the next few dates (or the latest ones), small, under the field and the chat
+    news, news_h = (soon[:3], u["upcoming"]) if soon else (past[:2], u["recent"])
+    home_news = ('<section class="home-news" aria-labelledby="home-news-h"><h2 id="home-news-h" class="mono">%s</h2>'
+                 '<div class="ev-list">%s</div><a class="more" href="%s">%s →</a></section>' % (
+                     esc(news_h), ev_rows(news, bool(soon)), url(P + "workshops/" + ("#upcoming" if soon else "#past")),
+                     esc(u["nav"]["workshops"]))) if news else ""
+
+    # home: generative field + statement, then a few recent works
+    page(P, "", share_text("about", L, tr(S, "description", L)),  # home shares the same text and title as About (site.share_about, site.share_title)
+         '<section class="home-hero"><div class="field" data-effect="field" data-words="%s" aria-hidden="true"></div>'
+         '<h1 class="sr-only">%s %s</h1>%s%s</section>%s'
+         '<section class="home-selected" aria-label="%s"><div class="grid">%s</div>'
+         '<a class="more" href="%s">%s</a></section>' % (
+             esc(json.dumps(hidden_links(P), ensure_ascii=False)),
+             esc(S["name"]), esc(S.get("name_zh", "")), ask_box(L), home_text(L), home_news,
+             esc(u["selected"]),
+             "".join(work_card(w, L) for w in works[:3]), url(P + "works/"), esc(u["all_works"] % len(works))),
+         ld=person(L), full=True, lang=L, alts=each(""), og_title=tr(S, "share_title", L) or None)
 
     # the artist's own texts, also from the CV ("Publications & Writing"), so they are entered once
     pubs = next((s_ for s_ in D["about"]["sections"] if s_["title"].startswith("Publications")), {"items": []})["items"]
@@ -1272,6 +1286,7 @@ for L in LANGS:
     redirect(P + "press/", P + "workshops/#talks")
     redirect(P + "workshops/condition-for-emotions/", P + "workshops/conditions-for-emotions/")  # renamed 2026-10
     redirect(P + "workshops/paranoia-de-prompting/", P + "workshops/stereotype-encoding/")  # renamed 2026-10
+    redirect(P + "workshops/51-ways-to-spell-the-image-giraffe/", P + "workshops/speaking-the-token-language/")  # renamed 2026-12
 
     groups, order = {}, []
     for p in posts:

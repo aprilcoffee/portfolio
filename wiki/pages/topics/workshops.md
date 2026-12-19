@@ -31,7 +31,7 @@ Next: 5 June 2027, a guest workshop in the seminar “As We May Speak: From NLP 
 
 ## Speaking the Token Language (2026, with Leon-Etienne Kühr)
 
-Formerly titled 51 Ways to Spell the Image Giraffe (renamed December 2026; the page URL /workshops/51-ways-to-spell-the-image-giraffe/ is unchanged).
+Formerly titled 51 Ways to Spell the Image Giraffe (renamed December 2026; the page moved to /workshops/speaking-the-token-language/, the old URL redirects).
 
 In one line (the artist's wording on the website, October 2026): "What does an image generator actually read? We learn what a token dictionary consists of and how an image generator understands language, and use tokens to build images that no prompt can produce."
 

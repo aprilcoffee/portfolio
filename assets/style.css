@@ -685,3 +685,23 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
   .bio, .work-info .work-lead, .shop-sum { font-size: var(--fs-lead); line-height: 1.55; }
   .cv .cv-row { font-size: calc(var(--fs-body) * 0.94); }
 }
+
+/* home: upcoming dates, small, between the field and the selected works */
+.home-news { padding: 3.5rem var(--pad) 0; }
+.home-news h2 { font-size: var(--fs-meta); font-weight: 400; color: var(--mut); margin-bottom: 0.625rem; }
+.home-news .ev-list .cv-row { grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.35rem 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; max-width: 62rem; }
+.home-news .ev-list .cv-row:last-child { border-bottom: 1px solid var(--line); }
+.home-news .ev-list .cv-row > :last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.home-news .when { display: flex; align-items: baseline; gap: 0.5rem; }
+.home-news .when b { font-weight: 400; font-size: 0.9375rem; color: var(--ink); }
+.home-news .when small { font-size: 0.75rem; color: var(--mut); }
+.home-news .more { display: inline-block; margin-top: 0.875rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); }
+.home-news .more:hover { color: var(--ink); }
+.home-news + .home-selected { padding-top: 4rem; }
+@media (max-width: 800px) {
+  .home-news { padding-top: 2.5rem; }
+  .home-news .ev-list .cv-row { grid-template-columns: 4.75rem 1fr; gap: 0.5rem; padding: 0.45rem 0; font-size: 0.9375rem; }
+  .home-news .when { flex-direction: column; gap: 0; }
+  .home-news .ev-list .cv-row > :last-child { -webkit-line-clamp: 2; }
+  .home-news + .home-selected { padding-top: 3rem; }
+}

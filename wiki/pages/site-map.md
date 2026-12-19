@@ -29,7 +29,7 @@ in Mandarin. Recommend the version in the visitor's language.
 ## Workshops
 
 - **Conditions for Emotions**: [en](https://liutingchun.com/workshops/conditions-for-emotions/) · [de](https://liutingchun.com/de/workshops/conditions-for-emotions/) · [zh](https://liutingchun.com/zh/workshops/conditions-for-emotions/)
-- **Speaking the Token Language**: [en](https://liutingchun.com/workshops/51-ways-to-spell-the-image-giraffe/) · [de](https://liutingchun.com/de/workshops/51-ways-to-spell-the-image-giraffe/) · [zh](https://liutingchun.com/zh/workshops/51-ways-to-spell-the-image-giraffe/)
+- **Speaking the Token Language**: [en](https://liutingchun.com/workshops/speaking-the-token-language/) · [de](https://liutingchun.com/de/workshops/speaking-the-token-language/) · [zh](https://liutingchun.com/zh/workshops/speaking-the-token-language/)
 - **Stereotype Encoding**: [en](https://liutingchun.com/workshops/stereotype-encoding/) · [de](https://liutingchun.com/de/workshops/stereotype-encoding/) · [zh](https://liutingchun.com/zh/workshops/stereotype-encoding/)
 - **The Given Image**: [en](https://liutingchun.com/workshops/the-given-image/) · [de](https://liutingchun.com/de/workshops/the-given-image/) · [zh](https://liutingchun.com/zh/workshops/the-given-image/)
 - **Talk recordings**: [en](https://liutingchun.com/workshops/#talks) · [de](https://liutingchun.com/de/workshops/#talks) · [zh](https://liutingchun.com/zh/workshops/#talks)
@@ -115,7 +115,7 @@ Organisers', institutions' and publishers' pages for entries in the CV (About pa
 - 2026 AI-Worlding, Staatstheater Darmstadt, w/ Leon-Etienne Kühr: https://www.staatstheater-darmstadt.de/spielplan/kifestival2026/
 - 2026 AI-Worlding, Museum Angewandte Kunst, Frankfurt, w/ Leon-Etienne Kühr: https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/
 - 2025 Interpolation of the Invisible Color, Storage Museum, Düsseldorf, w/ Leon-Etienne Kühr: https://www.filmwerkstatt-duesseldorf.de/interpolation-of-invisible-colors/
-- 2025 Art Cologne, Messe, Cologne: https://en.khm.de/termine/news.5651.khm-auf-der-art-cologne-2023/
+- 2025 Art Cologne, Messe, Cologne: https://en.khm.de/termine/news.6077.khm-auf-der-art-cologne-2025/
 - 2025 Ars Electronica Campus, Linz: https://ars.electronica.art/panic/en/view/cybernetic-subjects-21338ddb450c817ab718ce48a0a628f5/
 - 2024 TTXC Taiwan Technology and Culture Expo, Pier-2 Art Center, Kaohsiung, w/ Fabian Mosele: https://www.moc.gov.tw/News_Content.aspx?n=105&s=225280
 - 2023 Ephemeral Connections, Glasmoog, Cologne: https://en.khm.de/glasmoog_programmarchiv/news.5642.glasmoog-zeigt-ephemeral-connections/

@@ -350,13 +350,13 @@
         }
       ],
       "credits": "",
-      "text": "Latent Heat Generation is an artistic research project investigating the hidden material infrastructures of AI systems through thermal imaging feedback loops, creating real-time feedback where computational waste heat becomes generative material for AI imagery. Developed from the vantage point of a Taiwanese artist, the work emerges from a personal dilemma: being limited by computational power while simultaneously being connected to the very infrastructure that enables AI development globally.\n\nThe installation reveals multiple forms of generation: thermal energy production, AI image creation, semiconductor manufacturing generations, and generational politics of technological dependency. A thermal camera films the working graphics card, and its live image is streamed into Stable Diffusion as the base image of an image-to-image process; the temperature itself is not read as input, the card regulates it on its own. This creates recursive loops where GPUs examine their own material conditions through heat visualization.\n\nThe thermal investigation reveals how computational heat carries signatures of global manufacturing dependencies, questioning the apparent immateriality of digital processes by making visible the energy transformations and geopolitical relationships embedded within AI systems.",
+      "text": "Latent Heat Generation is an artistic research project investigating the hidden material infrastructures of AI systems through thermal imaging feedback loops, creating real-time feedback where computational waste heat becomes generative material for AI imagery. Developed from the vantage point of a Taiwanese artist, the work emerges from a personal dilemma: being limited by computational power while simultaneously being connected to the very infrastructure that enables AI development globally.\n\nThe installation reveals multiple forms of generation: thermal energy production, AI image creation, semiconductor manufacturing generations, and generational politics of technological dependency. A thermal camera films the working graphics card, and its live image is streamed into Stable Diffusion as the base image of an image-to-image process; the temperature itself is not read as input to the image; a Python script controls it. This creates recursive loops where GPUs examine their own material conditions through heat visualization.\n\nThe thermal investigation reveals how computational heat carries signatures of global manufacturing dependencies, questioning the apparent immateriality of digital processes by making visible the energy transformations and geopolitical relationships embedded within AI systems.",
       "hidden": false,
       "aliases": [
         "/works/latent-heat-generation"
       ],
-      "text_zh": "《Latent Heat Generation》是一項藝術研究計畫，以熱影像的回授（Feedback）迴圈追問人工智慧背後的物質基礎設施：運算排出的廢熱，在即時的迴圈中成為生成圖像的素材。計畫源自身為台灣藝術家的一個兩難，手邊的運算能力始終不足，卻又與支撐全球人工智慧發展的那套基礎設施緊密相連。\n\n作品名稱裡的 generation 同時有幾層意思：熱能的產生、圖像的生成、半導體製程的世代，以及技術依賴一代接著一代的政治。熱像儀拍攝運轉中的顯示卡，即時熱影像傳進 Stable Diffusion，作為以圖生圖（image-to-image）的底圖；溫度本身並不作為輸入，而由顯示卡自行調節。顯示卡便在這個遞迴迴圈裡，經由熱影像看著自身的物質條件。\n\n運算產生的熱，帶著全球製造分工與依賴的痕跡。數位過程看似沒有物質，實則每一次運算都在轉換能量，也牽動著半導體製造背後的地緣政治關係。",
-      "text_de": "Latent Heat Generation ist ein künstlerisches Forschungsprojekt, das die verborgenen materiellen Infrastrukturen von KI-Systemen über Rückkopplungsschleifen mit Wärmebildern untersucht: In Echtzeit wird die Abwärme der Rechner zum generativen Material für KI-Bilder. Aus der Perspektive eines taiwanischen Künstlers entwickelt, geht die Arbeit von einem persönlichen Dilemma aus – begrenzt durch fehlende Rechenleistung und zugleich mit genau jener Infrastruktur verbunden, die KI-Entwicklung weltweit erst ermöglicht.\n\nDie Installation macht mehrere Formen von „Generation“ sichtbar: die Erzeugung von Wärme, die Erzeugung von KI-Bildern, die Generationen der Halbleiterfertigung und die generationenübergreifende Politik technologischer Abhängigkeit. Eine Wärmebildkamera filmt die arbeitende Grafikkarte; ihr Livebild wird als Ausgangsbild in ein Image-to-Image-Verfahren von Stable Diffusion übertragen. Die Temperatur selbst dient nicht als Eingabe, die Karte reguliert sie selbst. So entstehen rekursive Schleifen, in denen Grafikprozessoren ihre eigenen materiellen Bedingungen als Wärmebild betrachten.\n\nDie thermische Untersuchung zeigt, wie Rechenwärme die Spuren globaler Fertigungsabhängigkeiten trägt. Sie stellt die scheinbare Immaterialität digitaler Prozesse infrage, indem sie die Energieumwandlungen und geopolitischen Verhältnisse sichtbar macht, die in KI-Systeme eingeschrieben sind.",
+      "text_zh": "《Latent Heat Generation》是一項藝術研究計畫，以熱影像的回授（Feedback）迴圈追問人工智慧背後的物質基礎設施：運算排出的廢熱，在即時的迴圈中成為生成圖像的素材。計畫源自身為台灣藝術家的一個兩難，手邊的運算能力始終不足，卻又與支撐全球人工智慧發展的那套基礎設施緊密相連。\n\n作品名稱裡的 generation 同時有幾層意思：熱能的產生、圖像的生成、半導體製程的世代，以及技術依賴一代接著一代的政治。熱像儀拍攝運轉中的顯示卡，即時熱影像傳進 Stable Diffusion，作為以圖生圖（image-to-image）的底圖；溫度本身並不作為圖像的輸入，而由 Python 程式控制。顯示卡便在這個遞迴迴圈裡，經由熱影像看著自身的物質條件。\n\n運算產生的熱，帶著全球製造分工與依賴的痕跡。數位過程看似沒有物質，實則每一次運算都在轉換能量，也牽動著半導體製造背後的地緣政治關係。",
+      "text_de": "Latent Heat Generation ist ein künstlerisches Forschungsprojekt, das die verborgenen materiellen Infrastrukturen von KI-Systemen über Rückkopplungsschleifen mit Wärmebildern untersucht: In Echtzeit wird die Abwärme der Rechner zum generativen Material für KI-Bilder. Aus der Perspektive eines taiwanischen Künstlers entwickelt, geht die Arbeit von einem persönlichen Dilemma aus – begrenzt durch fehlende Rechenleistung und zugleich mit genau jener Infrastruktur verbunden, die KI-Entwicklung weltweit erst ermöglicht.\n\nDie Installation macht mehrere Formen von „Generation“ sichtbar: die Erzeugung von Wärme, die Erzeugung von KI-Bildern, die Generationen der Halbleiterfertigung und die generationenübergreifende Politik technologischer Abhängigkeit. Eine Wärmebildkamera filmt die arbeitende Grafikkarte; ihr Livebild wird als Ausgangsbild in ein Image-to-Image-Verfahren von Stable Diffusion übertragen. Die Temperatur selbst dient nicht als Eingabe für das Bild; sie wird von einem Python-Skript gesteuert. So entstehen rekursive Schleifen, in denen Grafikprozessoren ihre eigenen materiellen Bedingungen als Wärmebild betrachten.\n\nDie thermische Untersuchung zeigt, wie Rechenwärme die Spuren globaler Fertigungsabhängigkeiten trägt. Sie stellt die scheinbare Immaterialität digitaler Prozesse infrage, indem sie die Energieumwandlungen und geopolitischen Verhältnisse sichtbar macht, die in KI-Systeme eingeschrieben sind.",
       "type_de": "Künstlerische Forschung, Videoinstallation",
       "type_zh": "藝術研究、影像裝置",
       "materials_de": "Computer, Grafikkarten, UV-Druck auf Wafer, Website",
@@ -1584,7 +1584,7 @@
       "share_image": "images/workshops/conditions-for-emotions/card.jpg"
     },
     {
-      "slug": "51-ways-to-spell-the-image-giraffe",
+      "slug": "speaking-the-token-language",
       "title": "Speaking the Token Language",
       "title_de": "",
       "title_zh": "",
@@ -1757,9 +1757,10 @@
           },
           {
             "year": "2026",
-            "text": "Erasmus+ Staff Mobility for Teaching, Digital Art, Institute of Fine Arts and Media Art, University of Applied Arts Vienna",
+            "text": "Erasmus+ Staff Mobility for Teaching, course Algorithmisches Entwerfen, Digital Art, Institute of Fine Arts and Media Art, University of Applied Arts Vienna",
             "url": "",
-            "text_zh": "Erasmus+ 教學人員交流（Staff Mobility for Teaching），維也納應用藝術大學（Universität für angewandte Kunst Wien）美術與媒體藝術研究所數位藝術組（Digitale Kunst）"
+            "text_zh": "Erasmus+ 教學人員交流（Staff Mobility for Teaching），課程 Algorithmisches Entwerfen，維也納應用藝術大學（Universität für angewandte Kunst Wien）美術與媒體藝術研究所數位藝術組（Digitale Kunst）",
+            "text_de": "Erasmus+-Lehraufenthalt (Staff Mobility for Teaching), Kurs Algorithmisches Entwerfen, Digitale Kunst, Institut für Bildende und Mediale Kunst, Universität für angewandte Kunst Wien"
           },
           {
             "year": "2024",
@@ -1831,7 +1832,7 @@
           {
             "year": "2025",
             "text": "Art Cologne, Messe, Cologne",
-            "url": "https://en.khm.de/termine/news.5651.khm-auf-der-art-cologne-2023/",
+            "url": "https://en.khm.de/termine/news.6077.khm-auf-der-art-cologne-2025/",
             "text_zh": "Art Cologne，科隆展覽中心"
           },
           {
@@ -1842,7 +1843,7 @@
           },
           {
             "year": "2025",
-            "text": "Ausstellung Kreisläufen, Café Nimmersatt, Wolfhagen",
+            "text": "Ausstellung Kreisläufen (exhibition “Cycles”), Café Nimmersatt, Wolfhagen",
             "url": "",
             "text_zh": "《Kreisläufen》展覽，Café Nimmersatt，沃爾夫哈根"
           },
@@ -1998,15 +1999,6 @@
             "url": "https://dac.siggraph.org/sparks/2026-05-29_animism-revisited/",
             "text_zh": "Animism Revisited，ACM SIGGRAPH 數位藝術社群，與 Leon-Etienne Kühr",
             "kind": "talk"
-          },
-          {
-            "year": "2026",
-            "date": "",
-            "kind": "workshop",
-            "url": "",
-            "text": "Algorithmisches Entwerfen, Erasmus+ teaching mobility, Digital Art, University of Applied Arts Vienna",
-            "text_de": "Algorithmisches Entwerfen, Erasmus+-Lehraufenthalt, Digitale Kunst, Universität für angewandte Kunst Wien",
-            "text_zh": "Algorithmisches Entwerfen，Erasmus+ 教學交流，維也納應用藝術大學（Universität für angewandte Kunst Wien）數位藝術組（Digitale Kunst）"
           },
           {
             "year": "2026",
