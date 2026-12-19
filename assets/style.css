@@ -606,6 +606,9 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 /* About (2026-12): a column on the left that stays in place while the page scrolls (title, bio, email,
    the list of CV sections); the longer text and the whole CV in one column on the right */
 .about-side > .page-title { margin-bottom: 1.25rem; }
+.bio-head { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 0.4rem; font-size: 0.8125rem; color: var(--mut); }
+.bio-copy { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+.bio-copy:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .about-side .contact { grid-template-columns: 4.5rem 1fr; }
 .about-side .contact-note { margin-left: 4.5rem; }
 .about-side .cv-nav { margin: 2rem 0 2.5rem; }

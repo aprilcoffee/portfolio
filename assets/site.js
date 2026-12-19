@@ -34,6 +34,19 @@
     }
   }
 
+  // About: copy the short bio (the button stays hidden where the clipboard API is missing)
+  var copy = document.querySelector('.bio-copy'), bio = document.getElementById('bio');
+  if (copy && bio && navigator.clipboard) {
+    var label = copy.textContent;
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(bio.textContent.trim()).then(function () {
+        copy.textContent = copy.dataset.done;
+        setTimeout(function () { copy.textContent = label; }, 2000);
+      });
+    });
+  }
+
   // Google Analytics: which videos people open (talk recordings and performance records open in a new
   // tab, players on work pages start in place). gtag exists unless the visitor turned analytics off.
   function videoEvent(title, href, section) {

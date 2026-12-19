@@ -505,7 +505,7 @@ UI = {
         "menu": "Menu", "more": "More", "language": "Language", "privacy": "Privacy",
         "selected": "Selected works", "all_works": "All works (%d) →",
         "works_desc": "Selected works by %s, %s–%s: installations, performances, internet art and artistic research on AI.",
-        "Email": "Email", "contact_note": "Workshops, talks and collaborations: please get in touch by email.", "work_by": "%s by %s, %s.",
+        "Email": "Email", "bio_label": "Short bio", "bio_copy": "Copy", "bio_copied": "Copied", "contact_note": "Workshops, talks and collaborations: please get in touch by email.", "work_by": "%s by %s, %s.",
         "tags": {"works": "Critical AI, generative art, artistic research, cybernetics, internet art, audio-visual performance",
                  "about": "Critical AI, generative art, artistic research, cybernetics, internet art, audio-visual performance",
                  "workshops": "local AI, embedding practice, AI bias, workshops, talks, talk recordings, writing"},
@@ -541,7 +541,7 @@ UI = {
         "menu": "Menü", "more": "Mehr", "language": "Sprache", "privacy": "Datenschutz",
         "selected": "Ausgewählte Arbeiten", "all_works": "Alle Arbeiten (%d) →",
         "works_desc": "Ausgewählte Arbeiten von %s, %s–%s: Installationen, Performances, Netzkunst und künstlerische Forschung zu KI.",
-        "Email": "E-Mail", "contact_note": "Workshops, Vorträge und Kooperationen: Anfragen bitte per E-Mail.", "work_by": "%s von %s, %s.",
+        "Email": "E-Mail", "bio_label": "Kurzbiografie", "bio_copy": "Kopieren", "bio_copied": "Kopiert", "contact_note": "Workshops, Vorträge und Kooperationen: Anfragen bitte per E-Mail.", "work_by": "%s von %s, %s.",
         "tags": {"works": "Kritische KI, generative Kunst, künstlerische Forschung, Kybernetik, Netzkunst, audiovisuelle Performance",
                  "about": "Kritische KI, generative Kunst, künstlerische Forschung, Kybernetik, Netzkunst, audiovisuelle Performance",
                  "workshops": "lokale KI, Embedding-Praxis, KI-Bias, Workshops, Vorträge, Vortragsaufzeichnungen, Texte"},
@@ -577,7 +577,7 @@ UI = {
         "menu": "選單", "more": "更多", "language": "語言", "privacy": "隱私權",
         "selected": "精選作品", "all_works": "全部作品（%d）→",
         "works_desc": "%s的精選作品，%s–%s：裝置、表演、網路藝術，以及關於人工智慧的藝術研究。",
-        "Email": "信箱", "contact_note": "工作坊、講座與合作邀約，歡迎來信。", "work_by": "%s，%s，%s。",
+        "Email": "信箱", "bio_label": "簡介", "bio_copy": "複製", "bio_copied": "已複製", "contact_note": "工作坊、講座與合作邀約，歡迎來信。", "work_by": "%s，%s，%s。",
         "tags": {"works": "批判性人工智慧、生成藝術、藝術研究、模控論、網路藝術、音像演出",
                  "about": "批判性人工智慧、生成藝術、藝術研究、模控論、網路藝術、音像演出",
                  "workshops": "本地端人工智慧、嵌入向量實作、人工智慧偏見、工作坊、講座、講座錄影、書寫"},
@@ -1125,11 +1125,14 @@ for L in LANGS:
          # on phones and tablets ("Read more"; assets/site.js opens it on wide screens)
          # wide screens: a column on the left that stays in place (title, bio, email, the list of CV sections),
          # the longer text and the whole CV in one column on the right
-         '<div class="about-grid"><aside class="about-side"><h1 class="page-title">%s</h1><p class="bio">%s</p>'
+         '<div class="about-grid"><aside class="about-side"><h1 class="page-title">%s</h1>'
+         # labelled so the switch to the first-person text below reads as intended: this one is for quoting
+         '<p class="bio-head mono"><span>%s</span><button type="button" class="bio-copy" data-done="%s" hidden>%s</button></p>'
+         '<p class="bio" id="bio">%s</p>'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
          '<p class="contact-note">%s</p></div>%s</aside>'
          '<div class="about-main">%s%s</div></div>' % (
-             esc(u["about"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
+             esc(u["about"]), esc(u["bio_label"]), esc(u["bio_copied"]), esc(u["bio_copy"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
              '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
                  esc(u["about_more"]), "" if L == "en" or D["about"].get("text_" + L) else ' lang="en"', prose(more)) if more else "",
              cv),
