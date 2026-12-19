@@ -832,7 +832,9 @@
             }
           ]
         }
-      ]
+      ],
+      "type_zh": "音像演出、人工智慧音像演出",
+      "kw_zh": "音像演出、人工智慧音像演出"
     },
     {
       "slug": "beneath",
@@ -1474,7 +1476,8 @@
       "year": "2023",
       "note": "Noise performance at KHM Hofkonzerte 2023, Köln, 22 July 2023.",
       "video": "https://vimeo.com/1255452070",
-      "thumb": "images/performances/loud-noise.jpg"
+      "thumb": "images/performances/loud-noise.jpg",
+      "note_zh": "KHM Hofkonzerte 2023 的噪音演出，科隆，2023 年 7 月 22 日。"
     },
     {
       "title": "Imaginary Landscape (Island version)",
@@ -1483,7 +1486,8 @@
       "note": "An earlier version of Imaginary Landscape. Performed on 9 December 2022 at the group exhibition The Sublime & The Subliminal, Motoki, Köln, and shown at FILE São Paulo 2023 | Hipersônica.",
       "video": "https://vimeo.com/793492866",
       "thumb": "images/performances/imaginary-landscape-island-version.jpg",
-      "link": "https://file.org.br/hypersonica_2023/ting-chun-liu/"
+      "link": "https://file.org.br/hypersonica_2023/ting-chun-liu/",
+      "note_zh": "《Imaginary Landscape》較早的版本。2022 年 12 月 9 日於科隆 Motoki 的聯展「The Sublime & The Subliminal」演出，並於 2023 年 FILE 聖保羅電子語言國際藝術節的 Hipersônica 單元放映。"
     },
     {
       "title": "Browse",
@@ -1791,7 +1795,7 @@
             "year": "2025",
             "text": "Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as Generative Image Making",
             "url": "https://www.fiff.de/weizenbaum-preise/studienpreis/",
-            "text_zh": "Weizenbaum 學位論文獎（Weizenbaum-Studienpreis），FIfF e.V.（資訊工作者和平與社會責任論壇）。研究所論文：Heat as Generative Image Making"
+            "text_zh": "Weizenbaum 學位論文獎（Weizenbaum-Studienpreis），FIfF e.V.（資訊工作者和平與社會責任論壇）。研究所論文：Heat as (Generative) Image Making"
           }
         ],
         "title_de": "Auszeichnungen & Fellowships",
@@ -1869,7 +1873,8 @@
           {
             "year": "2023",
             "text": "FILE São Paulo 2023 | Hipersônica, Electronic Language International Festival, São Paulo",
-            "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/"
+            "url": "https://file.org.br/hypersonica_2023/ting-chun-liu/",
+            "text_zh": "FILE São Paulo 2023 | Hipersônica，電子語言國際藝術節（Electronic Language International Festival），聖保羅"
           },
           {
             "year": "2023",
@@ -2305,11 +2310,13 @@
           },
           {
             "year": "2023",
-            "text": "KHM Hofkonzerte, Köln"
+            "text": "KHM Hofkonzerte, Köln",
+            "text_zh": "KHM Hofkonzerte，科隆"
           },
           {
             "year": "2022",
-            "text": "The Sublime & The Subliminal, Motoki, Köln"
+            "text": "The Sublime & The Subliminal, Motoki, Köln",
+            "text_zh": "The Sublime & The Subliminal，Motoki，科隆"
           },
           {
             "year": "2019",
