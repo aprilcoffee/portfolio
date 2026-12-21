@@ -12,7 +12,7 @@ https://liutingchun.com 的原始碼：從 Wix 搬出來的個人網站，由 Gi
 
 網站是三語：英文在根目錄，德文在 `de/`，繁體中文在 `zh/`（部落格文章不翻譯，只有一份在 `blog/<slug>/`）。舊的 `writing/…` 網址會自動轉到 `blog/…`。翻譯放在哪裡見下面〈翻譯〉。
 
-> **用 AI agent 改網站之前，先讓它讀 [`AGENTS.md`](AGENTS.md)**：檔案地圖、翻譯規則、不能動的東西都在那裡（`CLAUDE.md` 會自動指過去）。
+> **用 AI agent 改網站之前，先讓它讀 [`AGENTS.md`](AGENTS.md)**：檔案地圖、翻譯規則、不能動的東西都在那裡。
 
 ```
 （repo 根目錄）
@@ -24,7 +24,7 @@ https://liutingchun.com 的原始碼：從 Wix 搬出來的個人網站，由 Gi
 ├── assets/style.css, site.js, effects.js, chat.js, analytics.js
 ├── preview.html         後台的草稿預覽（瀏覽器裡跑 build.py）
 ├── admin/               極簡後台
-├── wiki/                LLM Wiki：給首頁對話框用的知識庫（見 wiki/CLAUDE.md）
+├── wiki/                LLM Wiki：給首頁對話框用的知識庫（見 wiki/AGENTS.md）
 ├── worker/              首頁問答的 Cloudflare Worker
 └── scripts/build.py, build-knowledge.py, wiki-sitemap.py, wiki-lint.py, download-images.sh, check-videos.py
 ```

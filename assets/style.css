@@ -175,14 +175,16 @@ html:lang(zh) .home-statement { font-family: var(--note); font-weight: 400; lett
 .ask-link:hover { background: rgb(22, 140, 190); color: #fff; }
 .ask-link:hover::before, .ask-link:hover::after { color: #fff; }
 @keyframes ask-type { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-.ask-form { display: flex; align-items: baseline; gap: 0.5rem; border-top: 1px dashed var(--dim); border-bottom: 1px dashed var(--dim); padding: 0.375rem 0; }
+.ask-form { display: flex; align-items: flex-start; gap: 0.5rem; border-top: 1px dashed var(--dim); border-bottom: 1px dashed var(--dim); padding: 0.375rem 0; }
 .ask-prompt { color: rgb(22, 140, 190); }
-.ask-form input {
+.ask-prompt, .ask-form button { padding-top: 0.25rem; }
+.ask-form textarea {
   flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0.25rem 0;
   font: inherit; color: var(--ink); caret-color: rgb(22, 140, 190);
+  display: block; height: calc(1.6em + 0.5rem); resize: none; overflow: hidden;
 }
-.ask-form input::placeholder { color: var(--mut); }
-.ask-form button { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; }
+.ask-form textarea::placeholder { color: var(--mut); }
+.ask-form button { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0.25rem 0 0; }
 .ask-form button::before { content: "[ "; color: var(--dim); }
 .ask-form button::after { content: " ]"; color: var(--dim); }
 .ask-form button:disabled { color: var(--dim); cursor: default; }
@@ -397,7 +399,8 @@ button.embed.lite:hover img { opacity: 1; }
   .home-statement { margin: auto var(--pad) 2rem; font-size: 1.0625rem; }
   .home-selected { padding: 4rem var(--pad) 5rem; }
   .ask { margin-top: 1.5rem; padding: 1rem 0.875rem 0.75rem; font-size: 1rem; }
-  .ask-form input { font-size: 16px; }  /* 16px or more, or iOS zooms in when the field is focused */
+  .ask-form textarea { font-size: 16px; }  /* 16px or more, or iOS zooms in when the field is focused */
+  .ask-form textarea:placeholder-shown { height: calc(3.2em + 0.5rem); }  /* room for a long example question on two lines */
   .grid { grid-template-columns: 1fr; gap: 2.75rem; }
   .grid.friends { grid-template-columns: repeat(2, 1fr); }
   .plates .cols { columns: 1; }

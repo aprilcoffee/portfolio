@@ -2,7 +2,7 @@
 """Bundle the LLM wiki (wiki/index.md + wiki/pages/**) into worker/src/knowledge.js,
 the knowledge base the homepage chat answers from.
 
-The output is deterministic (sorted paths, no timestamps) so the Claude prompt cache
+The output is deterministic (sorted paths, no timestamps) so the prompt cache
 keeps hitting until the wiki itself changes. Wrangler runs this before every deploy."""
 import glob, json, os, runpy
 

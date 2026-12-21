@@ -11,7 +11,7 @@ Drop new material here (one file per source, any of .md, .txt, .pdf), for exampl
 - talk abstracts or transcripts, thesis summaries
 - an `about-me.md` with things you want visitors to know (process, influences, FAQ answers)
 
-Then ask for an **ingest** (see `../CLAUDE.md`).
+Then ask for an **ingest** (see `../AGENTS.md`).
 
 `private/` is ignored by the wiki: notes there are never used in pages or by the chat.
 Everything else in this repository is public.

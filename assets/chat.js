@@ -13,7 +13,7 @@
   var msgs = JSON.parse(box.getAttribute('data-msgs') || '{}');
   var log = box.querySelector('.ask-log');
   var form = box.querySelector('.ask-form');
-  var input = form.querySelector('input');
+  var input = form.querySelector('textarea');
   var btn = form.querySelector('button');
   // The empty box offers a few example questions in turn (in its placeholder), so it is clear
   // what can be asked. They pause while the visitor is typing or an answer is coming.
@@ -253,10 +253,25 @@
     });
   }
 
+  // a textarea, so long example questions wrap on phones; it grows with what is typed and
+  // Enter still sends (not while an input method is composing, e.g. Chinese)
+  function fit() {
+    input.style.height = '';
+    if (input.value) input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  }
+  input.addEventListener('input', fit);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(btn); else btn.click();
+    }
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = input.value;
     input.value = '';
+    fit();
     if (q.trim()) track('chat_question', { language: document.documentElement.lang });  // only that a question was asked, never its text
     ask(q);
   });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Health check for the LLM wiki in wiki/ (see wiki/CLAUDE.md).
+"""Health check for the LLM wiki in wiki/ (see wiki/AGENTS.md).
 
     python3 scripts/wiki-lint.py            # report problems
     python3 scripts/wiki-lint.py --index    # also rewrite wiki/index.md

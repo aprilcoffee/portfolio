@@ -902,8 +902,8 @@ def ask_box(lang):
             '<h2 id="ask-h" class="ask-h">%s</h2>'
             '<div class="ask-log" aria-live="polite"></div>'
             '<form class="ask-form"><span class="ask-prompt" aria-hidden="true">&gt;</span>'
-            '<input name="q" type="text" maxlength="600" autocomplete="off" required '
-            'placeholder="%s" aria-label="%s" data-ex="%s"><button type="submit">%s</button></form>'
+            '<textarea name="q" rows="1" maxlength="600" autocomplete="off" required '
+            'placeholder="%s" aria-label="%s" data-ex="%s"></textarea><button type="submit">%s</button></form>'
             '<p class="ask-note">%s</p>'
             '<script src="%s" defer></script></section>') % (
         enc, ts, esc(json.dumps(msgs, ensure_ascii=False)), esc(u["ask"]),
