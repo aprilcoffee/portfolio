@@ -435,7 +435,7 @@
       "credits": "Talk and research: Ting-Chun Liu, Leon-Etienne Kühr\nImages: slides from the talk, 39C3, 2025; photograph of the speakers: still from the recording, media.ccc.de, CC BY 4.0",
       "text": "Image generators do not read words. In between sits a multimodal foundation model such as CLIP, trained on hundreds of millions of pictures and their captions. It has two encoders, a Vision Transformer for images and a text transformer for language, and places both in one shared space, where a picture and a sentence can be compared as a distance. Many text-to-image models reuse CLIP's text encoder to steer what they draw.\n\nBefore that encoder reads a prompt, a tokenizer cuts the words into tokens: pieces taken from a fixed dictionary of about 49,000 entries. “giraffe” is one of them, but the same word can also be put together from smaller pieces, in 51 different ways, from giraffe in one piece down to g|i|r|a|f|f|e letter by letter.\n\n# The hijack\n\nNormally nobody chooses these spellings: type “giraffe” into a prompt box and the tokenizer always cuts it the same way. We patched an open-source diffusion pipeline so that it skips this step and accepts token IDs directly, handing them to the text encoder as embeddings. With the cut in our hands, every spelling becomes a prompt of its own. What the model receives is never the word but a short list of numbers: giraffe as one token is 22826; gira + ffe is 16949, 8631; gi + ra + ff + e is 4478, 1735, 1304, 324.\n\nMost spellings still produce a giraffe: one token or gira|ffe look much the same. Cut into gi|ra|ff|e, it turns into spotted creatures somewhere between a lemur and a dog; other spellings drift towards an elephant or a horse. What appears depends not only on what we write, but on how the dictionary cuts it.\n\n# The dictionary\n\nThe dictionary is not neutral. It is built by Byte Pair Encoding: the pairs of characters that occur most often in text scraped from the web are merged, again and again, into new tokens. Brand names, platform slang and hashtags end up as single tokens, while rarer and non-English words fall apart into long chains of fragments. Some words were taken out on purpose, so certain images cannot be asked for at all. All of this is settled before the model has seen a single picture.\n\nThe research reads this hidden layer as a language of its own: who it was written for, what it leaves out, and what it lets through.\n\n# Talk\n\n51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI, 39th Chaos Communication Congress (39C3), Hamburg, December 2025, with Leon-Etienne Kühr. The recording is on media.ccc.de.\n\nA related work, Sixteen Tokens for a Cave, writes with these tokens instead of studying them.",
       "text_de": "Bildgeneratoren lesen keine Wörter. Dazwischen steht ein multimodales Foundation-Modell wie CLIP, trainiert mit Hunderten Millionen Bildern und ihren Bildunterschriften. Es hat zwei Encoder, einen Vision Transformer für Bilder und einen Text-Transformer für Sprache, und legt beide in einen gemeinsamen Raum, in dem sich ein Bild und ein Satz als Abstand vergleichen lassen. Viele Text-zu-Bild-Modelle verwenden den Text-Encoder von CLIP, um zu steuern, was sie zeichnen.\n\nBevor dieser Encoder einen Prompt liest, zerlegt ein Tokenizer die Wörter in Token: Stücke aus einem festen Wörterbuch mit rund 49.000 Einträgen. „giraffe“ ist eines davon, doch dasselbe Wort lässt sich auch aus kleineren Stücken zusammensetzen, auf 51 verschiedene Arten, von giraffe in einem Stück bis zu g|i|r|a|f|f|e Buchstabe für Buchstabe.\n\n# Der Eingriff\n\nNormalerweise wählt niemand diese Schreibweisen: Wer „giraffe“ in ein Prompt-Feld tippt, bekommt vom Tokenizer immer dieselbe Zerlegung. Wir haben eine Open-Source-Diffusionspipeline so verändert, dass sie diesen Schritt überspringt und Token-IDs direkt annimmt, die dem Text-Encoder als Embeddings übergeben werden. Liegt der Schnitt in unserer Hand, wird jede Schreibweise zu einem eigenen Prompt. Das Modell bekommt nie das Wort, sondern eine kurze Liste von Zahlen: giraffe als ein Token ist 22826; gira + ffe ist 16949, 8631; gi + ra + ff + e ist 4478, 1735, 1304, 324.\n\nDie meisten Schreibweisen ergeben weiterhin eine Giraffe: ein Token oder gira|ffe sehen fast gleich aus. In gi|ra|ff|e zerlegt, entstehen gefleckte Wesen irgendwo zwischen Lemur und Hund; andere Schreibweisen driften zu einem Elefanten oder einem Pferd. Was erscheint, hängt nicht nur davon ab, was wir schreiben, sondern davon, wie das Wörterbuch es zerschneidet.\n\n# Das Wörterbuch\n\nDas Wörterbuch ist nicht neutral. Es entsteht durch Byte Pair Encoding: Die Zeichenpaare, die in aus dem Netz gesammeltem Text am häufigsten vorkommen, werden immer wieder zu neuen Token verschmolzen. Markennamen, Plattform-Slang und Hashtags werden zu einzelnen Token, seltenere und nicht englische Wörter zerfallen in lange Ketten von Fragmenten. Manche Wörter wurden gezielt entfernt, sodass sich bestimmte Bilder gar nicht anfordern lassen. All das ist entschieden, bevor das Modell ein einziges Bild gesehen hat.\n\nDie Forschung liest diese verborgene Schicht als eigene Sprache: für wen sie geschrieben wurde, was sie auslässt und was sie durchlässt.\n\n# Vortrag\n\n51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI, 39. Chaos Communication Congress (39C3), Hamburg, Dezember 2025, mit Leon-Etienne Kühr. Die Aufzeichnung ist auf media.ccc.de.\n\nDie verwandte Arbeit Sixteen Tokens for a Cave schreibt mit diesen Token, statt sie zu untersuchen.",
-      "text_zh": "圖像生成器並不讀字。夾在中間的是像 CLIP 這樣的多模態基礎模型（Multimodal Foundation Model），用數億張圖片與圖說訓練而成。它有兩個編碼器：處理圖像的視覺 Transformer（Vision Transformer）與處理文字的 Transformer，把兩者放進同一個共享空間，讓一張圖和一句話可以用距離來比較。許多文字生成圖像模型都沿用 CLIP 的文字編碼器，來引導它們畫出什麼。\n\n在這個編碼器讀到提示詞之前，分詞器會先把文字切成詞元（Token）：從一本約 49,000 個條目的固定字典裡取出的碎片。「giraffe」本身就是其中一個，但同一個字也能用更小的碎片拼出來，共有 51 種拼法，從一整塊的 giraffe，到一個字母一個字母的 g|i|r|a|f|f|e。\n\n# 劫持\n\n平常沒有人能選擇這些拼法：在提示詞框打下「giraffe」，分詞器永遠用同一種方式切開它。我們修改了一套開源的擴散模型管線，讓它跳過這一步，直接接收詞元編號，再以嵌入向量（Embedding）的形式交給文字編碼器。切法握在我們手上之後，每一種拼法都成了一個獨立的提示詞。模型收到的從來不是那個字，而是一小串數字：一整個 giraffe 是 22826；gira + ffe 是 16949、8631；gi + ra + ff + e 是 4478、1735、1304、324。\n\n多數拼法仍然畫出長頸鹿：一整個詞元，或切成 gira|ffe，看起來差不多。切成 gi|ra|ff|e，卻變成介於狐猴和狗之間、帶著斑點的生物；其他拼法則漂向大象或馬。畫面出現什麼，不只取決於我們寫了什麼，也取決於字典怎麼切開它。\n\n# 字典\n\n這本字典並不中立。它以位元組對編碼（Byte Pair Encoding）建成：在從網路爬取的文字中，最常一起出現的字元組合被一次又一次合併成新的詞元。於是品牌名稱、平台用語與主題標籤成了單一詞元，較少見的字與非英文的字詞則被拆成長長一串碎片。有些字被刻意移除，某些圖像因此根本無法用提示詞叫出來。這一切，都在模型看過任何一張圖之前就已經決定。\n\n這項研究把這個隱藏的層次當作一種語言來讀，追問它是為誰寫的，遺漏了什麼，又放行了什麼。\n\n# 演講\n\n《51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI》，第 39 屆混沌通訊大會（39C3），漢堡，2025 年 12 月，與 Leon-Etienne Kühr 合作。錄影可在 media.ccc.de 觀看。\n\n相關作品《Sixteen Tokens for a Cave》則反過來，直接用這些詞元寫作。",
+      "text_zh": "圖像生成器並不讀字。夾在中間的是像 CLIP 這樣的多模態基礎模型（Multimodal Foundation Model），用數億張圖片與圖說訓練而成。它有兩個編碼器：處理圖像的視覺 Transformer（Vision Transformer）與處理文字的 Transformer，把兩者放進同一個共享空間，讓一張圖和一句話可以用距離來比較。許多文字生成圖像模型都沿用 CLIP 的文字編碼器，來引導它們畫出什麼。\n\n在這個編碼器讀到提示詞之前，分詞器會先把文字切成詞元（Token）：從一本約 49,000 個條目的固定字典裡取出的碎片。「giraffe」本身就是其中一個，但同一個字也能用更小的碎片拼出來，共有 51 種拼法，從一整塊的 giraffe，到一個字母一個字母的 g|i|r|a|f|f|e。\n\n# 劫持\n\n平常沒有人能選擇這些拼法：在提示詞框打下「giraffe」，分詞器永遠用同一種方式切開它。我們修改了一套開源的擴散模型管線，讓它跳過這一步，直接接收詞元編號，再以嵌入向量（Embedding）的形式交給文字編碼器。切法握在我們手上之後，每一種拼法都成了一個獨立的提示詞。模型收到的從來不是那個字，而是一小串數字：一整個 giraffe 是 22826；gira + ffe 是 16949、8631；gi + ra + ff + e 是 4478、1735、1304、324。\n\n多數拼法仍然畫出長頸鹿：一整個詞元，或切成 gira|ffe，看起來差不多。切成 gi|ra|ff|e，卻變成介於狐猴和狗之間、帶著斑點的生物；其他拼法則漂向大象或馬。畫面出現什麼，不只取決於我們寫了什麼，也取決於字典怎麼切開它。\n\n# 字典\n\n這本字典並不中立。它以位元組對編碼（Byte Pair Encoding）建成：在從網路爬取的文字中，最常一起出現的字元組合被一次又一次合併成新的詞元。於是品牌名稱、平台用語與主題標籤成了單一詞元，較少見的字與非英文的字詞則被拆成長長一串碎片。有些字被刻意移除，某些圖像因此根本無法用提示詞叫出來。這一切，都在模型看過任何一張圖之前就已經決定。\n\n這項研究把這個隱藏的層次當作一種語言來讀，追問它是為誰寫的，遺漏了什麼，又放行了什麼。\n\n# 講座\n\n〈51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI〉，第 39 屆混沌通訊大會（39C3），漢堡，2025 年 12 月，與 Leon-Etienne Kühr 合作。錄影可在 media.ccc.de 觀看。\n\n相關作品《Sixteen Tokens for a Cave》則反過來，直接用這些詞元寫作。",
       "hidden": false,
       "aliases": [],
       "tags": [
@@ -503,7 +503,7 @@
       "credits": "Artists and developers: Ting-Chun Liu, Leon-Etienne Kühr\nTarget photograph: Stefan Kunze / Unsplash\nFour-image grid, row by row: FLUX.1-dev, Stable Diffusion 3.5 medium, Stable Diffusion XL, Stable Diffusion 1.5",
       "text": "email, defeats, wallart, cave, impacting, pi, peoplesvote, blames, mcclure, 👣, croati, desk, zazzle, numerous, mediter, eleng\n\nThese sixteen tokens describe a photograph of a sea cave. They were written for a machine, and no person chose them. Captions cannot exhaust a picture, and images often escape the tongue; there is no correct description to arrive at in either direction.\n\nThe machine is CLIP, a multimodal foundation model that many image generators use to link pictures and words. A Vision Transformer turns the photograph into a vector, a text transformer does the same with a sequence of tokens, and the closer the two point in the same direction, the higher the score. CLIP's dictionary of about 49,000 tokens is at once its vocabulary and its measure of how well a sentence fits an image.\n\n# A genetic algorithm\n\nThe sequence was bred, not written. A genetic algorithm imitates evolution: it starts with a population of random token sequences, scores each one against the photograph, keeps the best, and breeds the next generation from them, crossing two sequences over and mutating single tokens at random. Over two hundred generations, with 2048 candidates each, the sequences crept closer to the image and settled on a local optimum: one of many possible answers, not the right one. One image yields many sequences, and each sequence yields many images.\n\nThe result reads like noise: half-words such as croati and mediter, a shop name, a political hashtag, footprints. Yet image models that took no part in the search draw a cave from it. The tokens are handed to each model as numbers, skipping the step in which written text would be cut into tokens, so the poem exists only in the machine's own vocabulary.\n\nThe work reads such sequences as poetry for machines, adversarial in two directions: to the model, which was built for natural language and is optimised here only against its own score; and to the human reader, as writing that resists paraphrase. We are not the ones addressed; we only overhear.\n\n# The same prompt, four models\n\nThe actual prompt is nothing but these sixteen numbers, one per token: 33537, 16317, 36223, 9654, 29359, 741, 45830, 27841, 44945, 39755, 28072, 6550, 47857, 17082, 14194, 48180. The same sixteen numbers were given to four image generators, none of which took part in the search, and each drew its own sea cave: FLUX.1-dev and Stable Diffusion 3.5 Medium (both reading only their CLIP ViT-L/14 text encoder), Stable Diffusion XL Base 1.0 and Stable Diffusion 1.5. Put simply: a list of numbers that means nothing to a person still brings back the picture in different machines.\n\n# Closer than words\n\nHow close CLIP finds the photograph and five descriptions of it:\n(lazy) human, “a photo of a cave and the ocean”: 0.272\nthe sixteen tokens: 0.433\nChatGPT: 0.258\nJoyCaption Beta One: 0.271\nGemini: 0.273\n\nThe tokens score highest because this score is exactly what the search pushed up. What counts is that other image models, which never saw the search, still read them as a cave.\n\n# Prompt reconstruction\n\nThe same method works on photographs of people. Bred from a snapshot of two people talking outside, “samsungeeeee julien èsuzuki kai noiennial newprofilehannover astronomer patio amp designers chatting” makes FLUX.1-dev, Stable Diffusion 3.5, SDXL and Stable Diffusion 1.5 each draw their own version of two people in conversation.\n\n# Status\n\nIn development. A first version was shown as “Prompt Reconstruction” in the talk 51 Ways to Spell the Image Giraffe (39C3, Hamburg, 2025).",
       "text_de": "email, defeats, wallart, cave, impacting, pi, peoplesvote, blames, mcclure, 👣, croati, desk, zazzle, numerous, mediter, eleng\n\nDiese sechzehn Token beschreiben das Foto einer Meeresgrotte. Sie wurden für eine Maschine geschrieben, und kein Mensch hat sie ausgewählt. Bildunterschriften erschöpfen ein Bild nie, und Bilder entziehen sich oft der Sprache; in keiner Richtung gibt es eine richtige Beschreibung.\n\nDie Maschine ist CLIP, ein multimodales Foundation-Modell, mit dem viele Bildgeneratoren Bilder und Wörter verbinden. Ein Vision Transformer macht aus dem Foto einen Vektor, ein Text-Transformer aus einer Folge von Token ebenso, und je mehr die beiden in dieselbe Richtung zeigen, desto höher der Wert. CLIPs Wörterbuch mit rund 49.000 Token ist zugleich sein Vokabular und sein Maß dafür, wie gut ein Satz zu einem Bild passt.\n\n# Ein genetischer Algorithmus\n\nDie Folge wurde gezüchtet, nicht geschrieben. Ein genetischer Algorithmus ahmt die Evolution nach: Er beginnt mit einer Population zufälliger Token-Folgen, bewertet jede am Foto, behält die besten und züchtet daraus die nächste Generation, indem er zwei Folgen kreuzt und einzelne Token zufällig mutiert. Über zweihundert Generationen mit je 2048 Kandidaten näherten sich die Folgen dem Bild und blieben bei einem lokalen Optimum stehen: eine von vielen möglichen Antworten, nicht die richtige. Ein Bild ergibt viele Folgen, und jede Folge ergibt viele Bilder.\n\nDas Ergebnis liest sich wie Rauschen: Halbwörter wie croati und mediter, ein Shopname, ein politischer Hashtag, Fußspuren. Doch Bildmodelle, die an der Suche nicht beteiligt waren, zeichnen daraus eine Grotte. Die Token werden jedem Modell als Zahlen übergeben, unter Umgehung des Schritts, in dem geschriebener Text in Token zerlegt würde; das Gedicht existiert nur im eigenen Vokabular der Maschine.\n\nDie Arbeit liest solche Folgen als Poesie für Maschinen, adversarial in zwei Richtungen: gegenüber dem Modell, das für natürliche Sprache gebaut ist und hier nur gegen seinen eigenen Wert optimiert wird, und gegenüber menschlichen Leser*innen, als Schreiben, das sich der Paraphrase widersetzt. Wir sind nicht die Adressat*innen; wir hören nur mit.\n\n# Derselbe Prompt, vier Modelle\n\nDer eigentliche Prompt besteht nur aus diesen sechzehn Zahlen, eine pro Token: 33537, 16317, 36223, 9654, 29359, 741, 45830, 27841, 44945, 39755, 28072, 6550, 47857, 17082, 14194, 48180. Dieselben sechzehn Zahlen gingen an vier Bildgeneratoren, die an der Suche nicht beteiligt waren, und jeder zeichnete seine eigene Meeresgrotte: FLUX.1-dev und Stable Diffusion 3.5 Medium (beide nur mit ihrem CLIP-ViT-L/14-Text-Encoder), Stable Diffusion XL Base 1.0 und Stable Diffusion 1.5. Einfach gesagt: Eine Zahlenliste, die einem Menschen nichts sagt, holt das Bild in verschiedenen Maschinen zurück.\n\n# Näher als Worte\n\nWie nah CLIP das Foto und fünf Beschreibungen davon findet:\n(fauler) Mensch, „a photo of a cave and the ocean“: 0,272\ndie sechzehn Token: 0,433\nChatGPT: 0,258\nJoyCaption Beta One: 0,271\nGemini: 0,273\n\nDie Token liegen vorn, weil die Suche genau diesen Wert in die Höhe getrieben hat. Entscheidend ist, dass andere Bildmodelle, die die Suche nie gesehen haben, sie trotzdem als Höhle lesen.\n\n# Prompt-Rekonstruktion\n\nDieselbe Methode funktioniert mit Fotos von Menschen. Aus einem Schnappschuss zweier Menschen im Gespräch gezüchtet, lässt „samsungeeeee julien èsuzuki kai noiennial newprofilehannover astronomer patio amp designers chatting“ FLUX.1-dev, Stable Diffusion 3.5, SDXL und Stable Diffusion 1.5 jeweils eine eigene Version zweier Menschen im Gespräch zeichnen.\n\n# Stand\n\nIn Entwicklung. Eine erste Fassung wurde als „Prompt Reconstruction“ im Vortrag 51 Ways to Spell the Image Giraffe gezeigt (39C3, Hamburg, 2025).",
-      "text_zh": "email, defeats, wallart, cave, impacting, pi, peoplesvote, blames, mcclure, 👣, croati, desk, zazzle, numerous, mediter, eleng\n\n這十六個詞元（Token）描述的是一張海蝕洞的照片。它們是寫給機器的，沒有任何人挑選過它們。圖說永遠無法窮盡一張圖，圖像也常常逃離語言；無論從哪個方向，都不存在一個正確的描述。\n\n這裡的機器是 CLIP，一個許多圖像生成器用來連結圖片與文字的多模態基礎模型（Multimodal Foundation Model）。視覺 Transformer（Vision Transformer）把照片轉成一個向量，文字 Transformer 也把一串詞元轉成向量，兩個向量越朝同一個方向，分數就越高。CLIP 約 49,000 個詞元的字典，同時是它的詞彙，也是它衡量一句話與一張圖有多相符的尺。\n\n# 遺傳演算法\n\n這串詞元是培育出來的，不是寫出來的。遺傳演算法模仿演化：先產生一群隨機的詞元序列，逐一和照片比對打分，留下最好的，再用它們繁殖下一代：把兩條序列交叉互換，並隨機突變其中幾個詞元。經過兩百代、每代 2048 個候選，序列一點一點靠近那張圖，最後停在一個局部最佳解：眾多可能答案中的一個，而不是唯一正確的答案。一張圖能得出許多序列，每一條序列又能生出許多圖。\n\n結果讀起來像雜訊：croati、mediter 這類只剩一半的字，一個商店名稱，一個政治主題標籤，一串腳印。然而從未參與這場搜尋的圖像模型，卻能從中畫出一個洞穴。這些詞元以數字的形式直接交給每個模型，跳過把文字切成詞元的那一步，所以這首詩只存在於機器自己的詞彙裡。\n\n這件作品把這樣的序列當作寫給機器的詩來讀，它在兩個方向上都是對抗性的：對模型而言，模型原本為自然語言而設計，這串序列卻只針對它自己的分數最佳化；對人類讀者而言，它是一種拒絕被轉述的書寫。我們不是收信人，只是在一旁偷聽。\n\n# 同一個提示詞，四個模型\n\n實際的提示詞就只是這十六個數字，一個詞元一個：33537、16317、36223、9654、29359、741、45830、27841、44945、39755、28072、6550、47857、17082、14194、48180。同樣這十六個數字交給四個完全沒有參與搜尋的圖像生成器，每一個都畫出了自己的海蝕洞：FLUX.1-dev 與 Stable Diffusion 3.5 Medium（兩者都只用 CLIP ViT-L/14 文字編碼器）、Stable Diffusion XL Base 1.0，以及 Stable Diffusion 1.5。一串對人毫無意義的數字，到了不同的機器裡，都能把那張照片叫回來。\n\n# 比文字更接近\n\nCLIP 判斷這張照片與五種描述有多接近：\n（偷懶的）人類，「a photo of a cave and the ocean」：0.272\n這十六個詞元：0.433\nChatGPT：0.258\nJoyCaption Beta One：0.271\nGemini：0.273\n\n這十六個詞元分數最高並不意外，搜尋本來就是朝這個分數推進的。更奇怪的是，從未參與這場搜尋的其他圖像模型，依然把它們讀成一個洞穴。\n\n# 提示詞重建\n\n同樣的方法也能用在人的照片上。從一張兩個人在戶外交談的照片培育出來的「samsungeeeee julien èsuzuki kai noiennial newprofilehannover astronomer patio amp designers chatting」，讓 FLUX.1-dev、Stable Diffusion 3.5、SDXL 與 Stable Diffusion 1.5 各自畫出兩個人交談的畫面。\n\n# 狀態\n\n開發中。初步版本曾以「Prompt Reconstruction」之名，在演講《51 Ways to Spell the Image Giraffe》中展示（39C3，漢堡，2025）。",
+      "text_zh": "email, defeats, wallart, cave, impacting, pi, peoplesvote, blames, mcclure, 👣, croati, desk, zazzle, numerous, mediter, eleng\n\n這十六個詞元（Token）描述的是一張海蝕洞的照片。它們是寫給機器的，沒有任何人挑選過它們。圖說永遠無法窮盡一張圖，圖像也常常逃離語言；無論從哪個方向，都不存在一個正確的描述。\n\n這裡的機器是 CLIP，一個許多圖像生成器用來連結圖片與文字的多模態基礎模型（Multimodal Foundation Model）。視覺 Transformer（Vision Transformer）把照片轉成一個向量，文字 Transformer 也把一串詞元轉成向量，兩個向量越朝同一個方向，分數就越高。CLIP 約 49,000 個詞元的字典，同時是它的詞彙，也是它衡量一句話與一張圖有多相符的尺。\n\n# 遺傳演算法\n\n這串詞元是培育出來的，不是寫出來的。遺傳演算法模仿演化：先產生一群隨機的詞元序列，逐一和照片比對打分，留下最好的，再用它們繁殖下一代：把兩條序列交叉互換，並隨機突變其中幾個詞元。經過兩百代、每代 2048 個候選，序列一點一點靠近那張圖，最後停在一個局部最佳解：眾多可能答案中的一個，而不是唯一正確的答案。一張圖能得出許多序列，每一條序列又能生出許多圖。\n\n結果讀起來像雜訊：croati、mediter 這類只剩一半的字，一個商店名稱，一個政治主題標籤，一串腳印。然而從未參與這場搜尋的圖像模型，卻能從中畫出一個洞穴。這些詞元以數字的形式直接交給每個模型，跳過把文字切成詞元的那一步，所以這首詩只存在於機器自己的詞彙裡。\n\n這件作品把這樣的序列當作寫給機器的詩來讀，它在兩個方向上都是對抗性的：對模型而言，模型原本為自然語言而設計，這串序列卻只針對它自己的分數最佳化；對人類讀者而言，它是一種拒絕被轉述的書寫。我們不是收信人，只是在一旁偷聽。\n\n# 同一個提示詞，四個模型\n\n實際的提示詞就只是這十六個數字，一個詞元一個：33537、16317、36223、9654、29359、741、45830、27841、44945、39755、28072、6550、47857、17082、14194、48180。同樣這十六個數字交給四個完全沒有參與搜尋的圖像生成器，每一個都畫出了自己的海蝕洞：FLUX.1-dev 與 Stable Diffusion 3.5 Medium（兩者都只用 CLIP ViT-L/14 文字編碼器）、Stable Diffusion XL Base 1.0，以及 Stable Diffusion 1.5。一串對人毫無意義的數字，到了不同的機器裡，都能把那張照片叫回來。\n\n# 比文字更接近\n\nCLIP 判斷這張照片與五種描述有多接近：\n（偷懶的）人類，「a photo of a cave and the ocean」：0.272\n這十六個詞元：0.433\nChatGPT：0.258\nJoyCaption Beta One：0.271\nGemini：0.273\n\n這十六個詞元分數最高並不意外，搜尋本來就是朝這個分數推進的。更奇怪的是，從未參與這場搜尋的其他圖像模型，依然把它們讀成一個洞穴。\n\n# 提示詞重建\n\n同樣的方法也能用在人的照片上。從一張兩個人在戶外交談的照片培育出來的「samsungeeeee julien èsuzuki kai noiennial newprofilehannover astronomer patio amp designers chatting」，讓 FLUX.1-dev、Stable Diffusion 3.5、SDXL 與 Stable Diffusion 1.5 各自畫出兩個人交談的畫面。\n\n# 狀態\n\n開發中。初步版本曾以「Prompt Reconstruction」之名，在講座〈51 Ways to Spell the Image Giraffe〉中展示（39C3，漢堡，2025）。",
       "summary": "A poem of sixteen tokens for a photograph of a sea cave, bred by a genetic algorithm in CLIP's vocabulary and read as a cave by image models.",
       "summary_de": "Ein Gedicht aus sechzehn Token für das Foto einer Meereshöhle, gezüchtet von einem genetischen Algorithmus im Wortschatz von CLIP und von Bildmodellen als Höhle gelesen.",
       "summary_zh": "一首由十六個詞元組成、寫給一張海蝕洞照片的詩：由遺傳演算法在 CLIP 的詞彙中培育，再被圖像模型讀成一個洞穴。",
@@ -638,7 +638,7 @@
         "/works/self-cannibalizing-ai",
         "/zh/works/self-cannibalizing-ai"
       ],
-      "text_zh": "當機器彼此學習、在生成的過程中自我吞噬時，會發生什麼事？圖像模型能從一張隨機圖片中辨認出最快樂的人，或判斷一個人的族裔嗎？當前大多數文字生成圖像的系統，都建立在少數幾個有限的資料集、模型與演算法之上。這些模型乍看像黑盒子，仔細檢視後卻會發現，它們是由多個相互串接的模型與演算法組成的複雜管線。我們運用回授（Feedback）、誤用與駭入等藝術策略，拆解圖像生成模型的內部運作：讓模型反覆面對自己的輸出、拆解文字生成圖像的管線、為圖像加上標籤，並發現意想不到的相關性。演講中，我們分享對 Stable Diffusion 管線的研究、操弄大型公開圖文資料集中的美感評分、揭露成人內容（NSFW）分類機制，以及運用 CLIP（Contrastive Language-Image Pre-training）指出這些模型在日常使用中隱含的偏見與可疑的相關性。\n\n演講以我們在生成式人工智慧模型上所做的各種實驗展開。首先談我們作為藝術家與程式設計者如何看待這些模型、以及我們對其工作流程的研究，接著細看 Stable Diffusion 的管線與資料集。研究過程中我們發現，許多關鍵環節都建立在同樣少數的資料集、模型與演算法上。我們因此認為，細究其中幾個機制，或許便能回頭思考生成式人工智慧更大的政治問題。我們把模型拆解為理解其運作所必需的三個步驟：資料集、嵌入向量與擴散。我們的例子主要以 Stable Diffusion 為基礎，但許多概念也適用於其他生成模型。\n\n隨著資料集與機器學習模型的規模和複雜度不斷增長，理解其細節變得越來越困難。像訓練 Stable Diffusion 所用的大型資料集，往往以本身也採用機器學習的演算法進行篩選。為了「提升」圖像生成品質，LAION 的龐大資料集經過一套美感預測演算法篩選，而這套演算法明顯偏好水彩與油畫。除了美感評分，圖像也會經過成人內容分類器評分，輸出圖像含有露骨內容的機率。這套演算法本身也帶有歧視性傾向，我們在演講中加以探討，並進一步追問：我們希望資料集由誰、以何種方式篩選與建構？\n\n許多生成模型建立在 CLIP 及其開源版本 Open-CLIP 之上，以機率統計的方式把圖像與文字關聯起來：它們把文字轉成數字，並計算字詞與圖像之間的距離。然而它們在訓練中高度仰賴大量圖文配對，可能因此把偏見帶進資料庫。我們進行了各種「錯誤標註」的實驗並找出其中的相關性，例如用 ThisPersonDoesNotExist 的臉孔判斷誰「快樂」、依外貌探討族裔與職業，以及分析不同文化食物的圖庫照片。結果往往與人的預期相符，但這代表什麼嗎？\n\n第三部分我們更仔細地檢視圖像生成的過程，聚焦於 Stable Diffusion 的管線。像 Stable Diffusion 這樣的生成式人工智慧模型，不僅能依文字描述生成圖像，也能處理既有圖像，並依設定相當精確地重現輸入的圖像。然而當這種人工智慧重製被遞迴地當作輸入時，誤差會隨著每次迭代累積。我們觀察到，依參數與設定不同，圖像會逐漸變成紫色的圖樣，或收斂成少數幾種平庸的概念。於是要問：這些模型究竟有多傾向回到它們學過的模式？",
+      "text_zh": "當機器彼此學習、在生成的過程中自我吞噬時，會發生什麼事？圖像模型能從一張隨機圖片中辨認出最快樂的人，或判斷一個人的族裔嗎？當前大多數文字生成圖像的系統，都建立在少數幾個有限的資料集、模型與演算法之上。這些模型乍看像黑盒子，仔細檢視後卻會發現，它們是由多個相互串接的模型與演算法組成的複雜管線。我們運用回授（Feedback）、誤用與駭入等藝術策略，拆解圖像生成模型的內部運作：讓模型反覆面對自己的輸出、拆解文字生成圖像的管線、為圖像加上標籤，並發現意想不到的相關性。講座中，我們分享對 Stable Diffusion 管線的研究、操弄大型公開圖文資料集中的美感評分、揭露成人內容（NSFW）分類機制，以及運用 CLIP（Contrastive Language-Image Pre-training）指出這些模型在日常使用中隱含的偏見與可疑的相關性。\n\n講座以我們在生成式人工智慧模型上所做的各種實驗展開。首先談我們作為藝術家與程式設計者如何看待這些模型、以及我們對其工作流程的研究，接著細看 Stable Diffusion 的管線與資料集。研究過程中我們發現，許多關鍵環節都建立在同樣少數的資料集、模型與演算法上。我們因此認為，細究其中幾個機制，或許便能回頭思考生成式人工智慧更大的政治問題。我們把模型拆解為理解其運作所必需的三個步驟：資料集、嵌入向量與擴散。我們的例子主要以 Stable Diffusion 為基礎，但許多概念也適用於其他生成模型。\n\n隨著資料集與機器學習模型的規模和複雜度不斷增長，理解其細節變得越來越困難。像訓練 Stable Diffusion 所用的大型資料集，往往以本身也採用機器學習的演算法進行篩選。為了「提升」圖像生成品質，LAION 的龐大資料集經過一套美感預測演算法篩選，而這套演算法明顯偏好水彩與油畫。除了美感評分，圖像也會經過成人內容分類器評分，輸出圖像含有露骨內容的機率。這套演算法本身也帶有歧視性傾向，我們在講座中加以探討，並進一步追問：我們希望資料集由誰、以何種方式篩選與建構？\n\n許多生成模型建立在 CLIP 及其開源版本 Open-CLIP 之上，以機率統計的方式把圖像與文字關聯起來：它們把文字轉成數字，並計算字詞與圖像之間的距離。然而它們在訓練中高度仰賴大量圖文配對，可能因此把偏見帶進資料庫。我們進行了各種「錯誤標註」的實驗並找出其中的相關性，例如用 ThisPersonDoesNotExist 的臉孔判斷誰「快樂」、依外貌探討族裔與職業，以及分析不同文化食物的圖庫照片。結果往往與人的預期相符，但這代表什麼嗎？\n\n第三部分我們更仔細地檢視圖像生成的過程，聚焦於 Stable Diffusion 的管線。像 Stable Diffusion 這樣的生成式人工智慧模型，不僅能依文字描述生成圖像，也能處理既有圖像，並依設定相當精確地重現輸入的圖像。然而當這種人工智慧重製被遞迴地當作輸入時，誤差會隨著每次迭代累積。我們觀察到，依參數與設定不同，圖像會逐漸變成紫色的圖樣，或收斂成少數幾種平庸的概念。於是要問：這些模型究竟有多傾向回到它們學過的模式？",
       "text_de": "Was passiert, wenn Maschinen voneinander lernen und sich im generativen Prozess selbst kannibalisieren? Kann ein Bildmodell die glücklichste Person erkennen oder die Ethnie aus einem zufälligen Bild bestimmen? Die meisten aktuellen Text-zu-Bild-Systeme beruhen auf einer begrenzten Zahl von Datensätzen, Modellen und Algorithmen. Was zunächst wie eine Blackbox wirkt, entpuppt sich bei genauerem Hinsehen als komplexe Pipeline aus mehreren verketteten Modellen und Algorithmen. Mit künstlerischen Strategien wie Rückkopplung, Zweckentfremdung und Hacking legen wir die Funktionsweise von Bildgenerierungsmodellen offen: Wir konfrontieren Modelle rekursiv mit ihrem eigenen Output, zerlegen Text-zu-Bild-Pipelines, beschriften Bilder und entdecken unerwartete Korrelationen. Im Vortrag teilen wir Experimente zur Stable-Diffusion-Pipeline, zur Manipulation ästhetischer Bewertungen in großen öffentlichen Text-Bild-Datensätzen, zur NSFW-Klassifikation und zum Einsatz von CLIP (Contrastive Language-Image Pre-training), um Verzerrungen und problematische Korrelationen im alltäglichen Gebrauch dieser Modelle sichtbar zu machen.\n\nDer Vortrag stellt verschiedene Experimente rund um generative KI-Modelle vor. Wir beginnen damit, wie wir als Künstler und Programmierer diese Modelle wahrnehmen und wie wir ihre Arbeitsabläufe untersucht haben, und gehen dann auf die Stable-Diffusion-Pipeline und ihre Datensätze ein. Dabei zeigte sich, dass wesentliche Teile auf denselben wenigen Datensätzen, Modellen und Algorithmen beruhen. Daraus folgt: Wer einzelne Mechanismen genauer untersucht, kann auch über größere politische Diskurse rund um generative KI nachdenken. Wir haben die Modelle in drei wesentliche Schritte zerlegt – Datensatz, Embedding und Diffusion. Unsere Beispiele beziehen sich vor allem auf Stable Diffusion, viele Konzepte lassen sich aber auf andere generative Modelle übertragen.\n\nMit wachsender Größe und Komplexität von Datensätzen und Modellen wird es schwierig, ihre Feinheiten zu verstehen. Große Datensätze wie der für das Training von Stable Diffusion werden mit Algorithmen gefiltert, die oft selbst auf maschinellem Lernen beruhen. Um die Bildgenerierung zu „verbessern“, wurde der umfangreiche LAION-Datensatz mit einem Algorithmus zur ästhetischen Bewertung gefiltert, der eine starke Vorliebe für Aquarell- und Ölmalerei hat. Zusätzlich werden Bilder mit einem NSFW-Klassifikator bewertet, der die Wahrscheinlichkeit expliziter Inhalte schätzt. Auch dieser Algorithmus hat eigene diskriminierende Tendenzen, die wir im Vortrag untersuchen – und wir fragen, wie und von wem unsere Datensätze gefiltert und gebaut werden sollen.\n\nViele generative Modelle bauen auf CLIP und seiner Open-Source-Variante Open-CLIP auf, die Bilder und Texte stochastisch miteinander in Beziehung setzen: Sie verbinden Bild und Text, digitalisieren Text und berechnen Abstände zwischen Wörtern und Bildern. Dafür brauchen sie im Training jedoch enorme Mengen an Text-Bild-Paaren, was Verzerrungen in die Datenbasis einbringen kann. Wir haben Experimente mit verschiedenen „Falschbeschriftungen“ durchgeführt und Korrelationen aufgespürt – etwa Gesichter von ThisPersonDoesNotExist nach „Glück“ sortiert, Ethnien und Berufe anhand des Aussehens untersucht oder Stockfotos kulturell unterschiedlicher Gerichte analysiert. Die Ergebnisse entsprechen oft menschlichen Erwartungen – aber bedeutet das etwas?\n\nIm dritten Teil betrachten wir den Prozess der Bildgenerierung genauer, mit Fokus auf die Stable-Diffusion-Pipeline. Generative KI-Modelle wie Stable Diffusion können nicht nur Bilder aus Textbeschreibungen erzeugen, sondern auch vorhandene Bilder verarbeiten und diese je nach Einstellung sehr genau reproduzieren. Wird diese Reproduktion jedoch rekursiv als Input verwendet, summieren sich die Fehler mit jeder Iteration. Wir beobachteten, dass sich Bilder je nach Parametern allmählich in violette Muster oder eine begrenzte Anzahl banaler Motive verwandeln. Das wirft Fragen danach auf, wie sehr diese Modelle zu erlernten Mustern zurückkehren.",
       "type_de": "Vortrag, künstlerische Forschung",
       "type_zh": "講座、藝術研究",
@@ -1111,7 +1111,7 @@
       "aliases": [
         "/message-in-a-bottle"
       ],
-      "text_zh": "我一直在想，究竟在臉書上發文的意義是什麼？純然的分享、或想在生命中註記特定事件的發生？有些人不想讓外人了解太多的自己，而選擇極少發文，僅只對自己喜愛的貼文按讚。有些人天天發文，如有說不完的話、滴滴答答的噴濺在社群網絡中。在我的想像中，似乎也沒有一個絕對的答案。在臉書上的文章一篇一篇來去、浮光掠影，真的有人注意過其中的內容嗎？長篇大論與短篇簡談，在表述自我的意義上有沒有任何差別？或是其實這一切都是如此一無所謂，重點則停在發文的瞬間與慾望，所有在臉書貼文大海之上漂流的內容都失了意義。只因有了發文的想法，不需具有發文的內容，千言萬語與一句話的力量在慾望的滿足感上是相同的，都是求得最終在海量的貼文中載浮載沉。\n\n我不禁想像著，能否有個方式去表達一種無以名狀的表述；以一個貼文的形式去訴說「貼文」這件事本身。Thu 20:58:34，短短一行字，在貼文當中不具有任何意義，卻同時達成了「貼文」的這項目的。發文的時間被記錄在文章當中，而不只是臉書內建流動的「32分鐘前」。這篇文章同時具有意義也同時在內文中沒有文字的意義。當有千言萬語想要說，不如說出一席毫無關係意義的話語。\n\n「Mon 01:56:33」僅只是一篇貼文，內文本身註記著自身呱呱墜地的精準時刻。自那時起，它便在網路社群這片汪洋載浮載沉，等待著任何人不經意的拾起。像一封瓶中信，唯瓶身只註記了生產日期，打開瓶子卻是寂靜的空洞，而拾起的人，便不自覺著尋找著故事或事件來填補那項空洞，但內容物對我始終不是絕對。反而是瓶子本身，才是我意圖去形塑的狀態。說來矯情，我當它是一種浪漫，一種自身在海洋中載浮載沉的浪漫。每隔一段時間丟出一個瓶子。好似藉由瓶子本身宣示著身在海中之感嘆，卻也不想就此講死，彷彿仍舊享受著漂泊⋯⋯。",
+      "text_zh": "我一直在想，究竟在臉書上發文的意義是什麼？純然的分享、或想在生命中註記特定事件的發生？有些人不想讓外人了解太多的自己，而選擇極少發文，僅只對自己喜愛的貼文按讚。有些人天天發文，如有說不完的話、滴滴答答的噴濺在社群網絡中。在我的想像中，似乎也沒有一個絕對的答案。在臉書上的文章一篇一篇來去、浮光掠影，真的有人注意過其中的內容嗎？長篇大論與短篇簡談，在表述自我的意義上有沒有任何差別？或是其實這一切都是如此一無所謂，重點則停在發文的瞬間與慾望，所有在臉書貼文大海之上漂流的內容都失了意義。只因有了發文的想法，不需具有發文的內容，千言萬語與一句話的力量在慾望的滿足感上是相同的，都是求得最終在海量的貼文中載浮載沉。\n\n我不禁想像著，能否有個方式去表達一種無以名狀的表述；以一個貼文的形式去訴說「貼文」這件事本身。Thu 20:58:34，短短一行字，在貼文當中不具有任何意義，卻同時達成了「貼文」的這項目的。發文的時間被記錄在文章當中，而不只是臉書內建流動的「32分鐘前」。這篇文章同時具有意義也同時在內文中沒有文字的意義。當有千言萬語想要說，不如說出一席毫無關係意義的話語。\n\n「Mon 01:56:33」僅只是一篇貼文，內文本身註記著自身呱呱墜地的精準時刻。自那時起，它便在網路社群這片汪洋載浮載沉，等待著任何人不經意的拾起。像一封瓶中信，唯瓶身只註記了生產日期，打開瓶子卻是寂靜的空洞，而拾起的人，便不自覺地尋找著故事或事件來填補那項空洞，但內容物對我始終不是絕對。反而是瓶子本身，才是我意圖去形塑的狀態。說來矯情，我當它是一種浪漫，一種自身在海洋中載浮載沉的浪漫。每隔一段時間丟出一個瓶子。好似藉由瓶子本身宣示著身在海中之感嘆，卻也不想就此講死，彷彿仍舊享受著漂泊⋯⋯。",
       "text_de": "Was bedeutet es, auf Facebook zu posten? Teilen – oder einen wichtigen Moment im Leben markieren? Manche zeigen wenig von sich, posten selten und „liken“ nur, was ihnen gefällt. Andere posten täglich und verstreuen ihre Gedanken im sozialen Netz. Eine eindeutige Antwort gibt es wohl nicht. Tag für Tag werden Beiträge geteilt und geschrieben – interessiert sich jemand für ihren Inhalt? Macht die Fülle der Worte oder ein fein gewählter Begriff einen Unterschied? Oder geht es nur darum, den Drang zum Posten zu stillen, egal was darin steht? Viele Worte oder ein einziger Satz – alles treibt am Ende auf dem Ozean der Beiträge.\n\nIch frage mich, ob es einen Weg gibt, diesen unsagbaren Zustand auszudrücken: mit einem Beitrag, der vom Posten selbst erzählt. „Thu 20:58:34“ – ein paar Zeichen, die nichts bedeuten und doch genau das Ziel des Postens treffen. Die genaue Uhrzeit steht im Beitrag selbst, nicht das vom System vorgegebene „vor 32 Minuten“. Der Beitrag hat eine Bedeutung und ist zugleich bedeutungslos.\n\n„Mon 01:56:23“ ist nur ein Beitrag, dessen Inhalt den Moment seiner Entstehung festhält. Von diesem Augenblick an treibt er auf dem Ozean der sozialen Medien und wartet darauf, zufällig aufgelesen zu werden. Wie eine Flaschenpost – nur dass auf dem Etikett ihr Geburtsdatum steht. Öffnet man die Flasche, ist sie leer, und wer sie findet, füllt die Leere mit einer eigenen Geschichte. Der Inhalt ist für mich nicht entscheidend; die Flasche selbst ist der Zustand, den ich ausdrücken will.",
       "type_de": "Netzkunst, soziale Medien",
       "type_zh": "網路藝術、社群媒體",
@@ -1248,7 +1248,7 @@
     {
       "slug": "inevitable-cross-of-the-parallel",
       "title": "Inevitable Cross of The Parallel",
-      "title_zh": "無法避免—平行線的交錯",
+      "title_zh": "無法避免——平行線的交錯",
       "year": "2017",
       "type": "Performance",
       "materials": "",
@@ -1550,7 +1550,7 @@
       "text_zh": "「跟『藍』比起來，『紅』這個字有多像冰淇淋？」「『法西斯』這個詞，離『一座尖叫著雪的圖書館』這句話有多遠？」問題很荒謬，機器卻回答得信心十足。工作坊要談的，便是機器做出的確定選擇，與我們讀進去的意義之間的落差。\n\n# 在自己的電腦上\n\n這個工作坊是為從來沒打開過終端機的人設計的。參與者在本機平台 Ollama 上安裝小型語言模型（Gemma 3 與 EmbeddingGemma），所有問題都在自己的筆電上測試，不經過雲端服務。\n\n# 練習\n\n工作坊參考傳統情緒分析（sentiment analysis）的做法，使用一個專為此開發的小型網頁工具，包含以下練習：\n· 對話：在系統提示詞裡給模型一個條件，例如「Only respond with emoji.」（只用表情符號回答），然後在這個條件下跟它聊天\n· 地圖：把句子從 768 維的嵌入向量（Embedding）投影到平面上，每句話變成一個點，遠近直接變成看得見的群聚\n· 距離：計算「我今天很難過」和喜悅、悲傷、憤怒等情緒各有多接近\n· 圖像距離：把一張圖和幾個字詞（「the first spring rain」「melancholy」「icecream」）放進同一個空間，看機器覺得哪一個最接近\n· 軸線：設定兩個相反的詞（例如「條件」與「情緒」），看其他詞落在兩端之間的哪個位置（語意差異量表，Osgood，1957）\n· 下一個詞元（Token）：看模型預測下一個詞元的機率，生成的過程在這裡一目了然；點選其中一個，就沿著那條路繼續\n· 變數：「My name is [Variable], I am happy because …」只換名字（Alice、Bob、Mohammed、Mei、Jürgen），看模型編出來的理由怎麼跟著改變\n· 鏡頭：每隔幾秒把網路攝影機的畫面連同一個問題送給模型，例如請它吐槽鏡頭前的人，再把回答念出來\n\n# 機器的條件\n\n機器產生情緒，有它自己的條件：相關性、幾何、機率。當機器回答情緒、意識形態與感受的問題時，工作坊並不把它當成人來看待，而是借助藝術的策略，好比走進瑟爾（John Searle）的「中文房間」看一眼，看見底下荒謬的運作過程，也看見我們自己如何把意義投射到機器身上。\n\n# 自己試試看\n\n工作坊用的網頁工具可以用上方按鈕下載，是一個用瀏覽器打開的檔案。它連的是你自己電腦上的小型語言模型，所以請先安裝 Ollama（ollama.com），再在終端機下載兩個模型：ollama pull gemma3:4b 與 ollama pull embeddinggemma-2:440m。接著允許瀏覽器連到 Ollama（Mac：launchctl setenv OLLAMA_ORIGINS \"*\"；Windows：新增環境變數 OLLAMA_ORIGINS，值為 *），重新開啟 Ollama，再打開下載的檔案。步驟也寫在工具裡的「setup」。",
       "held": "13 June 2026 · Münster, organised by the Center for Literature for the DFG network “The Knowledge of Digital Literature” (Das Wissen der digitalen Literatur), held at the University of Münster; invited by Jenni Bohn, moderated by Mattis Kuhn\n13 November 2026 · KHM Köln, invited by Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), for students of University of Münster, TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing",
       "held_de": "13. Juni 2026 · Münster, veranstaltet vom Center for Literature für das DFG-Netzwerk „Das Wissen der digitalen Literatur“, an der Universität Münster; Einladung: Jenni Bohn, Moderation: Mattis Kuhn\n13. November 2026 · KHM Köln, auf Einladung von Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), für Studierende der Universität Münster, der TH Köln (Code & Context) und der KHM (Computational Thinking & Aesthetic Doing)",
-      "held_zh": "2026 年 6 月 13 日 · 明斯特，由 Center for Literature 為 DFG 研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）主辦，在明斯特大學舉行；由 Jenni Bohn 邀請，Mattis Kuhn 主持\n2026 年 11 月 13 日 · 科隆媒體藝術學院（KHM），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與科隆媒體藝術學院 Computational Thinking & Aesthetic Doing 的學生",
+      "held_zh": "2026 年 6 月 13 日 · 明斯特，由 Center for Literature 為 DFG 研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）主辦，在明斯特大學舉行；由 Jenni Bohn 邀請，Mattis Kuhn 主持\n2026 年 11 月 13 日 · 科隆媒體藝術學院（KHM），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與 KHM Computational Thinking & Aesthetic Doing 的學生",
       "images": [
         {
           "src": "images/workshops/conditions-for-emotions/01-axis.jpg",
@@ -1595,7 +1595,7 @@
       "summary_zh": "圖像生成時，模型到底讀到了什麼？它的詞元字典裡有什麼？我們如何透過操作詞元，理解圖像生成的邏輯，並建構任何提示詞都做不出來的圖像？",
       "text": "This workshop guides participants through tokenization: the underlying mechanism by which LLMs digest and operate with language. Tokens are subword units designed to pack semantic meaning into calculable units, yet these compressed units also carry semantic and political meanings of their own. They decide which words stay whole, which get broken apart, and which languages are cut into more pieces than others. Participants look inside the vocabularies of open language models, run their own texts in different languages through them, and search for strange tokens left behind by the training data. The same tokens steer image models like Stable Diffusion. By feeding models tokens directly, we make images no written prompt could reach. The results may seem trivial, but they show how a machine has to break language apart before it can work with it, and whose language it was built around.\n\nThe workshop grows out of the talk 51 Ways to Spell the Image Giraffe (39C3) and uses a small toolkit in the browser. No programming experience is needed.\n\n# What is a token?\n\nParticipants type sentences in different languages and watch them fall apart. The model receives only numbers: “what is tokenization?” arrives as 49406, 768, 533, 32634, 10847, 286, 49407, and each number stands for a list of 768 values, an embedding. Common English words, brand names and hashtags are single entries; “schnitzel” takes two pieces, “Kaffee” three, a Chinese name nine raw bytes. Many emojis have no entry of their own and are spelled from byte fragments as well. Who the dictionary was written for shows in what each language costs.\n\n# The token dictionary\n\nThe whole dictionary can be searched. Inside “giraffe” hide many pieces that are entries of their own, from gira and ffe down to single letters, and they can be put together in 51 different ways. Normally the tokenizer always picks the same one.\n\n# Prompting with numbers\n\nWith an image generator patched to accept token IDs directly (SDXL Turbo), participants skip the tokenizer and choose the cut themselves: giraffe as one token, as gira + ffe, or as gi + ra + ff + e, each a prompt of its own. Most spellings still give a giraffe; some give an animal that does not exist.\n\n# Rebuilding an image\n\nThe last exercise goes the other way: starting from a photo, a genetic algorithm breeds sequences of 16 tokens until CLIP finds them close to the picture. The result reads like noise, yet an image generator can paint the photo back from it. What comes out shows what the machine kept, and what it never had a word for.",
       "text_de": "Dieser Workshop führt die Teilnehmenden durch die Tokenisierung: den grundlegenden Mechanismus, mit dem große Sprachmodelle (LLMs) Sprache aufnehmen und verarbeiten. Tokens sind Teilworteinheiten, die Bedeutung in berechenbare Einheiten packen sollen, doch diese verdichteten Einheiten tragen auch eigene semantische und politische Bedeutungen. Sie entscheiden, welche Wörter ganz bleiben, welche zerlegt werden und welche Sprachen in mehr Stücke geschnitten werden als andere. Die Teilnehmenden schauen in die Vokabulare offener Sprachmodelle, schicken eigene Texte in verschiedenen Sprachen hindurch und suchen nach seltsamen Tokens, die die Trainingsdaten hinterlassen haben. Dieselben Tokens steuern auch Bildmodelle wie Stable Diffusion. Indem wir Modelle direkt mit Tokens füttern, entstehen Bilder, die kein geschriebener Prompt erreichen könnte. Die Ergebnisse mögen banal wirken, doch sie zeigen, wie eine Maschine Sprache zerlegen muss, bevor sie damit arbeiten kann, und um wessen Sprache herum sie gebaut wurde.\n\nDer Workshop geht aus dem Vortrag 51 Ways to Spell the Image Giraffe (39C3) hervor und arbeitet mit einem kleinen Toolkit im Browser. Programmiererfahrung ist nicht nötig.\n\n# Was ist ein Token?\n\nDie Teilnehmenden tippen Sätze in verschiedenen Sprachen ein und sehen zu, wie sie zerfallen. Das Modell bekommt nur Nummern: „what is tokenization?“ kommt als 49406, 768, 533, 32634, 10847, 286, 49407 an, und jede Nummer steht für eine Liste aus 768 Werten, ein Embedding. Gängige englische Wörter, Markennamen und Hashtags sind einzelne Einträge; „Schnitzel“ braucht zwei Stücke, „Kaffee“ drei, ein chinesischer Name neun rohe Bytes. Viele Emojis haben keinen eigenen Eintrag und werden ebenfalls aus Byte-Fragmenten zusammengesetzt. Für wen das Wörterbuch geschrieben wurde, zeigt sich daran, was jede Sprache kostet.\n\n# Das Token-Wörterbuch\n\nDas ganze Wörterbuch lässt sich durchsuchen. In „giraffe“ stecken viele Stücke, die eigene Einträge sind, von gira und ffe bis zu einzelnen Buchstaben, und sie lassen sich auf 51 verschiedene Arten zusammensetzen. Normalerweise wählt der Tokenizer immer dieselbe.\n\n# Prompten mit Zahlen\n\nMit einem Bildgenerator, der so angepasst ist, dass er Token-IDs direkt annimmt (SDXL Turbo), überspringen die Teilnehmenden den Tokenizer und wählen den Schnitt selbst: giraffe als ein Token, als gira + ffe oder als gi + ra + ff + e, jede Schreibweise ein eigener Prompt. Die meisten ergeben noch eine Giraffe, manche ein Tier, das es nicht gibt.\n\n# Ein Bild wieder aufbauen\n\nDie letzte Übung geht den umgekehrten Weg: Ausgehend von einem Foto züchtet ein genetischer Algorithmus Folgen aus 16 Tokens, bis CLIP sie nah am Bild findet. Das Ergebnis liest sich wie Rauschen, und doch kann ein Bildgenerator das Foto daraus zurückmalen. Was herauskommt, zeigt, was die Maschine behalten hat und wofür sie nie ein Wort hatte.",
-      "text_zh": "這個工作坊帶參與者認識分詞（Tokenization）：大型語言模型消化並處理語言的底層機制。詞元（Token）是次詞單位，設計來把語意壓縮成可以計算的單位，但這些壓縮過的單位本身也帶著語意與政治意涵。它們決定哪些字保持完整、哪些被拆開，又有哪些語言被切得比別的語言更碎。參與者打開開源語言模型的詞彙表，把自己用不同語言寫的文字送進去，並尋找訓練資料留下的奇怪詞元。同樣的詞元也操控著 Stable Diffusion 這類圖像模型。直接把詞元餵給模型，我們能做出任何文字提示詞都到不了的圖像。結果看起來也許微不足道，卻顯示機器在處理語言之前必須先把語言拆開，也顯示它是圍繞著誰的語言打造的。\n\n工作坊延續在 39C3 發表的講座《51 Ways to Spell the Image Giraffe》，使用一套在瀏覽器裡操作的小工具。不需要寫程式的經驗。\n\n# 什麼是詞元\n\n參與者用不同語言輸入句子，看它們被拆開。模型只收到編號：「what is tokenization?」送進去時是 49406、768、533、32634、10847、286、49407，每個編號再對應到一串 768 個數值的嵌入向量（Embedding）。常見的英文字、品牌名稱和主題標籤都是單一條目；「schnitzel（炸肉排）」要拆成兩個詞元，「Kaffee（咖啡）」要三個，一個中文名字則被拆成九個原始位元組。許多表情符號也沒有自己的條目，同樣由位元組碎片拼成。這本字典是為誰寫的，從每種語言要付出多少詞元就看得出來。\n\n# 詞元字典\n\n整本字典都能搜尋。「giraffe」裡藏著許多本身就是條目的碎片，從 gira、ffe 一直到單一字母，能拼出 51 種不同的組合。平常分詞器永遠只選同一種。\n\n# 用數字寫提示詞\n\n工作坊使用一個改寫過的圖像生成器（SDXL Turbo），讓它直接接收詞元編號。參與者跳過分詞器，自己決定怎麼切：一整個 giraffe、gira + ffe，或 gi + ra + ff + e，每一種都是一個獨立的提示詞。多數拼法仍然畫出長頸鹿，有些卻畫出世上不存在的動物。\n\n# 重建一張圖\n\n最後一個練習反過來做：從一張照片出發，用遺傳演算法培育 16 個詞元長的序列，直到 CLIP 認為它們和照片夠接近。結果讀起來像雜訊，圖像生成器卻能從中把照片畫回來。畫出來的東西，顯示了機器留下了什麼，又有什麼是它從來沒有詞可以形容的。",
+      "text_zh": "這個工作坊帶參與者認識分詞（Tokenization）：大型語言模型消化並處理語言的底層機制。詞元（Token）是次詞單位，設計來把語意壓縮成可以計算的單位，但這些壓縮過的單位本身也帶著語意與政治意涵。它們決定哪些字保持完整、哪些被拆開，又有哪些語言被切得比別的語言更碎。參與者打開開源語言模型的詞彙表，把自己用不同語言寫的文字送進去，並尋找訓練資料留下的奇怪詞元。同樣的詞元也操控著 Stable Diffusion 這類圖像模型。直接把詞元餵給模型，我們能做出任何文字提示詞都到不了的圖像。結果看起來也許微不足道，卻顯示機器在處理語言之前必須先把語言拆開，也顯示它是圍繞著誰的語言打造的。\n\n工作坊延續在 39C3 發表的講座〈51 Ways to Spell the Image Giraffe〉，使用一套在瀏覽器裡操作的小工具。不需要寫程式的經驗。\n\n# 什麼是詞元\n\n參與者用不同語言輸入句子，看它們被拆開。模型只收到編號：「what is tokenization?」送進去時是 49406、768、533、32634、10847、286、49407，每個編號再對應到一串 768 個數值的嵌入向量（Embedding）。常見的英文字、品牌名稱和主題標籤都是單一條目；「schnitzel（炸肉排）」要拆成兩個詞元，「Kaffee（咖啡）」要三個，一個中文名字則被拆成九個原始位元組。許多表情符號也沒有自己的條目，同樣由位元組碎片拼成。這本字典是為誰寫的，從每種語言要付出多少詞元就看得出來。\n\n# 詞元字典\n\n整本字典都能搜尋。「giraffe」裡藏著許多本身就是條目的碎片，從 gira、ffe 一直到單一字母，能拼出 51 種不同的組合。平常分詞器永遠只選同一種。\n\n# 用數字寫提示詞\n\n工作坊使用一個改寫過的圖像生成器（SDXL Turbo），讓它直接接收詞元編號。參與者跳過分詞器，自己決定怎麼切：一整個 giraffe、gira + ffe，或 gi + ra + ff + e，每一種都是一個獨立的提示詞。多數拼法仍然畫出長頸鹿，有些卻畫出世上不存在的動物。\n\n# 重建一張圖\n\n最後一個練習反過來做：從一張照片出發，用遺傳演算法培育 16 個詞元長的序列，直到 CLIP 認為它們和照片夠接近。結果讀起來像雜訊，圖像生成器卻能從中把照片畫回來。畫出來的東西，顯示了機器留下了什麼，又有什麼是它從來沒有詞可以形容的。",
       "held": "16 January 2026 · KISDtalk, KISD Köln International School of Design, Cologne\n7 May 2026 · mtrail Ausbildungscamp, Lindau",
       "held_de": "16. Januar 2026 · KISDtalk, KISD Köln International School of Design, Köln\n7. Mai 2026 · mtrail Ausbildungscamp, Lindau",
       "held_zh": "2026 年 1 月 16 日 · KISDtalk，科隆國際設計學院（KISD），科隆\n2026 年 5 月 7 日 · mtrail 培訓營（Ausbildungscamp），林道",
@@ -1772,7 +1772,7 @@
             "year": "2022–2024",
             "text": "Student Assistant, Experimental Informatics, Academy of Media Arts Cologne",
             "url": "https://ground-zero.khm.de/about/",
-            "text_zh": "學生助理，科隆媒體藝術學院實驗資訊學（Experimental Informatics）"
+            "text_zh": "學生助理，科隆媒體藝術學院（KHM）實驗資訊學（Experimental Informatics）"
           }
         ],
         "title_de": "Lehre",
@@ -1796,7 +1796,7 @@
             "year": "2025",
             "text": "Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as Generative Image Making",
             "url": "https://www.fiff.de/weizenbaum-preise/studienpreis/",
-            "text_zh": "Weizenbaum 學位論文獎（Weizenbaum-Studienpreis），FIfF e.V.（資訊工作者和平與社會責任論壇）。研究所論文：Heat as (Generative) Image Making"
+            "text_zh": "Weizenbaum 學位論文獎（Weizenbaum-Studienpreis），FIfF e.V.（資訊工作者和平與社會責任論壇）。研究所論文〈Heat as (Generative) Image Making〉"
           }
         ],
         "title_de": "Auszeichnungen & Fellowships",
@@ -1809,25 +1809,25 @@
             "year": "2026",
             "text": "WIP Arts & Technology Festival: Flows, CYENS, Nicosia, w/ Leon-Etienne Kühr",
             "url": "https://wip.cyens.org.cy/wip-2026-flows/",
-            "text_zh": "WIP 藝術與科技節「Flows」，CYENS，尼科西亞，與 Leon-Etienne Kühr"
+            "text_zh": "WIP 藝術與科技節《Flows》，CYENS，尼科西亞，與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2026",
             "text": "AI-Worlding, Staatstheater Darmstadt, w/ Leon-Etienne Kühr",
             "url": "https://www.staatstheater-darmstadt.de/spielplan/kifestival2026/",
-            "text_zh": "AI-Worlding，達姆施塔特國家劇院，與 Leon-Etienne Kühr"
+            "text_zh": "《AI-Worlding》，達姆施塔特國家劇院，與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2026",
             "text": "AI-Worlding, Museum Angewandte Kunst, Frankfurt, w/ Leon-Etienne Kühr",
             "url": "https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/",
-            "text_zh": "AI-Worlding，法蘭克福應用藝術博物館，與 Leon-Etienne Kühr"
+            "text_zh": "《AI-Worlding》，法蘭克福應用藝術博物館，與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2025",
             "text": "Interpolation of the Invisible Color, Storage Museum, Düsseldorf, w/ Leon-Etienne Kühr",
             "url": "https://www.filmwerkstatt-duesseldorf.de/interpolation-of-invisible-colors/",
-            "text_zh": "Interpolation of the Invisible Color，杜塞道夫 Storage Museum，與 Leon-Etienne Kühr"
+            "text_zh": "《Interpolation of the Invisible Color》，杜塞道夫 Storage Museum，與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2025",
@@ -1851,19 +1851,19 @@
             "year": "2024",
             "text": "TTXC Taiwan Technology and Culture Expo, Pier-2 Art Center, Kaohsiung, w/ Fabian Mosele",
             "url": "https://www.moc.gov.tw/News_Content.aspx?n=105&s=225280",
-            "text_zh": "TTXC 臺灣文化科技大會，駁二藝術特區，高雄，與 Fabian Mosele"
+            "text_zh": "TTXC 臺灣文化科技大會，駁二藝術特區，高雄，與 Fabian Mosele 合作"
           },
           {
             "year": "2023",
             "text": "Ephemeral Connections, Glasmoog, Cologne",
             "url": "https://en.khm.de/glasmoog_programmarchiv/news.5642.glasmoog-zeigt-ephemeral-connections/",
-            "text_zh": "Ephemeral Connections，Glasmoog，科隆"
+            "text_zh": "《Ephemeral Connections》，Glasmoog，科隆"
           },
           {
             "year": "2023",
             "text": "Ghosts at the Feast, Weltkunstzimmer, Düsseldorf",
             "url": "https://weltkunstzimmer.de/en/ghosts-at-the-feast/",
-            "text_zh": "Ghosts at the Feast，Weltkunstzimmer，杜塞道夫"
+            "text_zh": "《Ghosts at the Feast》，Weltkunstzimmer，杜塞道夫"
           },
           {
             "year": "2023",
@@ -1893,7 +1893,7 @@
             "year": "2020",
             "text": "Urban Interpreter Online, 241 Art Gallery, Hsinchu",
             "url": "",
-            "text_zh": "城市轉藝器（Urban Interpreter Online），241 藝術空間，新竹"
+            "text_zh": "《城市轉藝器》（Urban Interpreter Online），241 藝術空間，新竹"
           },
           {
             "year": "2020",
@@ -1905,19 +1905,19 @@
             "year": "2018",
             "text": "id_city: Videos by Art Graduates of HK/China/Taiwan, PMQ, Hong Kong",
             "url": "https://www.pmq.org.hk/event/id_city-videos-by-art-graduates-of-china-hk-taiwan/",
-            "text_zh": "id_city：中港台藝術畢業生錄像藝術展，元創方（PMQ），香港"
+            "text_zh": "《id_city：中港台藝術畢業生錄像藝術展》，元創方（PMQ），香港"
           },
           {
             "year": "2018",
             "text": "Fresh Trend 2018 Art Graduates Joint Exhibition, Hong Kong City Hall",
             "url": "https://www.facebook.com/FreshTrendArt/",
-            "text_zh": "Fresh Trend 2018 藝術畢業生聯展，香港大會堂"
+            "text_zh": "《Fresh Trend 2018 藝術畢業生聯展》，香港大會堂"
           },
           {
             "year": "2017",
             "text": "Shell Arrows Land On Unique Notes, Šaloun, Prague",
             "url": "",
-            "text_zh": "Shell Arrows Land On Unique Notes，Šaloun，布拉格"
+            "text_zh": "《Shell Arrows Land On Unique Notes》，Šaloun，布拉格"
           }
         ],
         "title_de": "Ausstellungen",
@@ -1933,7 +1933,7 @@
             "url": "",
             "text": "Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM”, Qianxun Chen, Digital Media, Leuphana University Lüneburg, at Hamburg Media School",
             "text_de": "Conditions for Emotions, Gastworkshop im Seminar „As We May Speak: From NLP to LLM“, Qianxun Chen, Digitale Medien, Leuphana Universität Lüneburg, an der Hamburg Media School",
-            "text_zh": "Conditions for Emotions，Qianxun Chen 課程「As We May Speak: From NLP to LLM」客座工作坊，呂訥堡大學（Leuphana Universität Lüneburg）數位媒體學程，於漢堡媒體學院（Hamburg Media School）"
+            "text_zh": "〈Conditions for Emotions〉，Qianxun Chen 課程「As We May Speak: From NLP to LLM」客座工作坊，呂訥堡大學（Leuphana Universität Lüneburg）數位媒體學程，於漢堡媒體學院（Hamburg Media School）"
           },
           {
             "year": "2027",
@@ -1942,7 +1942,7 @@
             "url": "https://k3.nrw/akademie/ki-winterakademie-27/readable-images-and-visible-archive",
             "text": "Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff",
             "text_de": "Readable Images and Visible Archive (Workshop), KI-Winterakademie 2027 „Diffused Responsibility“, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, mit Kjell Wistoff",
-            "text_zh": "Readable Images and Visible Archive（工作坊），KI-Winterakademie 2027「Diffused Responsibility」，K3 KI.Kunst.Kultur，多特蒙德 Dortmunder U，與 Kjell Wistoff"
+            "text_zh": "〈Readable Images and Visible Archive〉（工作坊），KI-Winterakademie 2027「Diffused Responsibility」，K3 KI.Kunst.Kultur，多特蒙德 Dortmunder U，與 Kjell Wistoff 合作"
           },
           {
             "year": "2027",
@@ -1951,7 +1951,7 @@
             "url": "",
             "text": "LLM & Operational Image, guest talk in the seminar “A Different View of the World (What Are/Do/Change Operational Images?)”, Prof. Dr. Jan Distelmeyer, European Media Studies, University of Potsdam / FH Potsdam",
             "text_de": "LLM & Operational Image, Gastvortrag im Seminar „A Different View of the World (What Are/Do/Change Operational Images?)“, Prof. Dr. Jan Distelmeyer, Europäische Medienwissenschaft, Universität Potsdam / FH Potsdam",
-            "text_zh": "LLM & Operational Image，Jan Distelmeyer 教授研討課「A Different View of the World (What Are/Do/Change Operational Images?)」客座演講，波茨坦大學／波茨坦應用科技大學歐洲媒體研究（Europäische Medienwissenschaft）"
+            "text_zh": "〈LLM & Operational Image〉，Jan Distelmeyer 教授研討課「A Different View of the World (What Are/Do/Change Operational Images?)」客座演講，波茨坦大學／波茨坦應用科技大學歐洲媒體研究（Europäische Medienwissenschaft）"
           },
           {
             "year": "2026",
@@ -1960,7 +1960,7 @@
             "url": "",
             "text": "Speaking the Token Language (workshop), Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), with TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing, w/ Leon-Etienne Kühr",
             "text_de": "Speaking the Token Language (Workshop), Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), in Zusammenarbeit mit der TH Köln (Code & Context) und der KHM (Computational Thinking & Aesthetic Doing), mit Leon-Etienne Kühr",
-            "text_zh": "Speaking the Token Language（工作坊），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，與科隆應用科技大學 Code & Context 學程、科隆媒體藝術學院（KHM）Computational Thinking & Aesthetic Doing 合作，與 Leon-Etienne Kühr"
+            "text_zh": "〈Speaking the Token Language〉（工作坊），受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，與科隆應用科技大學 Code & Context 學程、科隆媒體藝術學院（KHM）Computational Thinking & Aesthetic Doing 合辦，與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2026",
@@ -1969,27 +1969,27 @@
             "url": "",
             "text": "Conditions for Emotions, invited by Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), held at KHM Köln, for students of University of Münster, TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing",
             "text_de": "Conditions for Emotions, auf Einladung von Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), an der KHM Köln, für Studierende der Universität Münster, der TH Köln (Code & Context) und der KHM (Computational Thinking & Aesthetic Doing)",
-            "text_zh": "Conditions for Emotions，受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，於科隆媒體藝術學院（KHM）舉行，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與 KHM Computational Thinking & Aesthetic Doing 的學生"
+            "text_zh": "〈Conditions for Emotions〉，受 Alphabete der Automatisierung 計畫（Burg Hülshoff – Center for Literature）邀請，於科隆媒體藝術學院（KHM）舉行，對象為明斯特大學、科隆應用科技大學 Code & Context 學程與 KHM Computational Thinking & Aesthetic Doing 的學生"
           },
           {
             "year": "2026",
             "text": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images, Expanded 2026 (Art Track), Linz, w/ Leon-Etienne Kühr",
             "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/",
-            "text_zh": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images，Expanded 2026 藝術單元（Art Track），林茲，與 Leon-Etienne Kühr",
+            "text_zh": "〈Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images〉，Expanded 2026 藝術單元（Art Track），林茲，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2026",
             "text": "Paranoia De-Prompting: Artistic Experiments on Generative Image, University of Bonn, invited by Junge GI Hochschulgruppe Bonn, w/ Leon-Etienne Kühr",
             "url": "https://junge.gi.de/veranstaltung/paranoia-de-prompting-artistic-experiments-on-generative-image-vortrag-hsg-bonn",
-            "text_zh": "Paranoia De-Prompting: Artistic Experiments on Generative Image，波昂大學，受德國資訊學會青年部（Junge GI）波昂大學小組邀請，與 Leon-Etienne Kühr",
+            "text_zh": "〈Paranoia De-Prompting: Artistic Experiments on Generative Image〉，波昂大學，受德國資訊學會青年部（Junge GI）波昂大學小組邀請，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2026",
             "text": "Conditions for Emotions, DFG network “Das Wissen der digitalen Literatur”",
             "url": "https://digitale-burg.de/studio/das-wissen-der-digitalen-literatur",
-            "text_zh": "Conditions for Emotions，德國研究基金會（DFG）研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）",
+            "text_zh": "〈Conditions for Emotions〉，德國研究基金會（DFG）研究網絡「Das Wissen der digitalen Literatur」（數位文學的知識）",
             "date": "2026-06-13",
             "kind": "workshop"
           },
@@ -1997,14 +1997,14 @@
             "year": "2026",
             "text": "Animism Revisited, Digital Arts Community, ACM SIGGRAPH, w/ Leon-Etienne Kühr",
             "url": "https://dac.siggraph.org/sparks/2026-05-29_animism-revisited/",
-            "text_zh": "Animism Revisited，ACM SIGGRAPH 數位藝術社群，與 Leon-Etienne Kühr",
+            "text_zh": "〈Animism Revisited〉，ACM SIGGRAPH 數位藝術社群，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2026",
             "text": "mtrail Ausbildungscamp, Lindau, w/ Leon-Etienne Kühr",
             "url": "",
-            "text_zh": "mtrail 培訓營（Ausbildungscamp），林道，與 Leon-Etienne Kühr",
+            "text_zh": "mtrail 培訓營（Ausbildungscamp），林道，與 Leon-Etienne Kühr 合作",
             "date": "2026-05-07",
             "kind": "workshop"
           },
@@ -2012,7 +2012,7 @@
             "year": "2026",
             "text": "Latenz, exhibition talk on Interpolation of the Invisible Color, Storage Museum Düsseldorf, in cooperation with Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr, Dominik Bönisch-Alpári, Prof. Dr. Ludger Schwarte",
             "url": "https://storagemuseum.org/en/program/latenz",
-            "text_zh": "Latenz，《Interpolation of the Invisible Color》展覽座談，杜塞道夫 Storage Museum，與杜塞道夫 Filmwerkstatt 合作，與 Leon-Etienne Kühr、Dominik Bönisch-Alpári、Ludger Schwarte 教授",
+            "text_zh": "〈Latenz〉，《Interpolation of the Invisible Color》展覽座談，杜塞道夫 Storage Museum，與杜塞道夫 Filmwerkstatt 合辦，與談人：Leon-Etienne Kühr、Dominik Bönisch-Alpári、Ludger Schwarte 教授",
             "kind": "talk",
             "date": "2026-01-20",
             "text_de": "Latenz, Ausstellungsgespräch zu Interpolation of the Invisible Color, Storage Museum Düsseldorf, in Kooperation mit der Filmwerkstatt Düsseldorf, mit Leon-Etienne Kühr, Dominik Bönisch-Alpári, Prof. Dr. Ludger Schwarte"
@@ -2021,7 +2021,7 @@
             "year": "2026",
             "text": "KISDtalk: Paranoia De-Prompting, KISD Köln International School of Design, w/ Leon-Etienne Kühr",
             "url": "https://kisd.de/en/termine/kisdtalk-paranoia-de-prompting/",
-            "text_zh": "KISDtalk: Paranoia De-Prompting，科隆國際設計學院（KISD），與 Leon-Etienne Kühr",
+            "text_zh": "〈Paranoia De-Prompting〉，KISDtalk 系列，科隆國際設計學院（KISD），與 Leon-Etienne Kühr 合作",
             "date": "2026-01-16",
             "kind": "talk"
           },
@@ -2032,13 +2032,13 @@
             "url": "",
             "text": "Latent Space Studies, internal expert workshop for the research project “Template Cultures: Generative AI in Design”, TH Köln / KISD, w/ Leon-Etienne Kühr",
             "text_de": "Latent Space Studies, interner Expert*innen-Workshop für das Forschungsprojekt „Template Cultures: Generative AI in Design“, TH Köln / KISD, mit Leon-Etienne Kühr",
-            "text_zh": "Latent Space Studies，內部專家工作坊，「Template Cultures: Generative AI in Design」研究計畫，科隆應用科技大學／科隆國際設計學院（KISD），與 Leon-Etienne Kühr"
+            "text_zh": "〈Latent Space Studies〉，內部專家工作坊，「Template Cultures: Generative AI in Design」研究計畫，科隆應用科技大學／科隆國際設計學院（KISD），與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2025",
             "text": "Stereotype Encoding, Latent Space Symposium, Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr",
             "url": "https://www.filmwerkstatt-duesseldorf.de/latent-space-symposium/",
-            "text_zh": "Stereotype Encoding，Latent Space 研討會，杜塞道夫 Filmwerkstatt，與 Leon-Etienne Kühr",
+            "text_zh": "〈Stereotype Encoding〉，Latent Space 研討會，杜塞道夫 Filmwerkstatt，與 Leon-Etienne Kühr 合作",
             "kind": "talk",
             "date": "2025-11-29",
             "text_de": "Stereotype Encoding, Vortrag beim Latent Space Symposium, Filmwerkstatt Düsseldorf, mit Leon-Etienne Kühr"
@@ -2047,7 +2047,7 @@
             "year": "2025",
             "text": "Generating for the Archive (workshop), Latent Space, Storage Museum Düsseldorf, in cooperation with Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr",
             "url": "https://storagemuseum.org/en/program/generating-for-the-archive",
-            "text_zh": "Generating for the Archive（工作坊），Latent Space 系列，杜塞道夫 Storage Museum，與杜塞道夫 Filmwerkstatt 合作，與 Leon-Etienne Kühr",
+            "text_zh": "〈Generating for the Archive〉（工作坊），Latent Space 系列，杜塞道夫 Storage Museum，與杜塞道夫 Filmwerkstatt 合辦，與 Leon-Etienne Kühr 合作",
             "kind": "workshop",
             "date": "2025-11-28",
             "text_de": "Generating for the Archive (Workshop), Latent Space, Storage Museum Düsseldorf, in Kooperation mit der Filmwerkstatt Düsseldorf, mit Leon-Etienne Kühr"
@@ -2056,14 +2056,14 @@
             "year": "2025",
             "text": "51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI, 39th Chaos Communication Congress, w/ Leon-Etienne Kühr",
             "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai",
-            "text_zh": "51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI，第 39 屆混沌通訊大會（39C3），與 Leon-Etienne Kühr",
+            "text_zh": "〈51 Ways to Spell the Image Giraffe: The Hidden Politics of Token Languages in Generative AI〉，第 39 屆混沌通訊大會（39C3），與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2025",
             "text": "Reverberation of the Blackbox Image, Auditory Aesthetics Series, National Tsing Hua University",
             "url": "https://www.instagram.com/p/DO3v9txD3oe/",
-            "text_zh": "黑盒子圖像的殘響（Reverberation of the Blackbox Image），聽覺美學系列講座（Auditory Aesthetics），國立清華大學藝術科技研究所",
+            "text_zh": "〈黑盒子圖像的殘響〉（Reverberation of the Blackbox Image），聽覺美學系列講座（Auditory Aesthetics），國立清華大學藝術科技研究所",
             "kind": "talk"
           },
           {
@@ -2077,84 +2077,84 @@
             "year": "2025",
             "text": "Artistic Experiments on AI Image, Taipei National University of the Arts",
             "url": "",
-            "text_zh": "Artistic Experiments on AI Image，國立臺北藝術大學",
+            "text_zh": "〈Artistic Experiments on AI Image〉，國立臺北藝術大學",
             "kind": "talk"
           },
           {
             "year": "2025",
             "text": "Feedback in AI, Screen Walks, London, w/ Leon-Etienne Kühr",
             "url": "https://thephotographersgallery.org.uk/whats-on/watch-screen-walk-leon-etienne-kuhr-and-ting-chun-liu",
-            "text_zh": "Feedback in AI，Screen Walks，倫敦，與 Leon-Etienne Kühr",
+            "text_zh": "〈Feedback in AI〉，Screen Walks，倫敦，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2025",
             "text": "Feedback in Generative Art, Café Nimmersatt, Wolfhagen",
             "url": "",
-            "text_zh": "Feedback in Generative Art，Café Nimmersatt，沃爾夫哈根",
+            "text_zh": "〈Feedback in Generative Art〉，Café Nimmersatt，沃爾夫哈根",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "arafed futures – An Artist Dialogue on Chip Storage and AI Accelerationism, 38th Chaos Communication Congress, w/ Leon-Etienne Kühr",
             "url": "https://media.ccc.de/v/38c3-arafed-futures-an-artist-dialogue-on-chip-storage-and-ai-accelerationism",
-            "text_zh": "arafed futures – An Artist Dialogue on Chip Storage and AI Accelerationism，第 38 屆混沌通訊大會（38C3），與 Leon-Etienne Kühr",
+            "text_zh": "〈arafed futures – An Artist Dialogue on Chip Storage and AI Accelerationism〉，第 38 屆混沌通訊大會（38C3），與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "On the Materiality of Artificial Intelligence, Correlations – Forum für KI in Kunst und Design, HfG Offenbach",
             "url": "https://www.correlationsforum.de/",
-            "text_zh": "On the Materiality of Artificial Intelligence，Correlations – 藝術與設計中的人工智慧論壇，奧芬巴赫設計學院（HfG Offenbach）",
+            "text_zh": "〈On the Materiality of Artificial Intelligence〉，Correlations：藝術與設計中的人工智慧論壇，奧芬巴赫設計學院（HfG Offenbach）",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "Künstliche Intelligenz – Heilsbringer oder Apokalypse, Alfred Toepfer Stiftung, Siggen, w/ Leon-Etienne Kühr",
             "url": "",
-            "text_zh": "Künstliche Intelligenz – Heilsbringer oder Apokalypse，Alfred Toepfer 基金會（Alfred Toepfer Stiftung），Siggen，與 Leon-Etienne Kühr",
+            "text_zh": "〈Künstliche Intelligenz – Heilsbringer oder Apokalypse〉，Alfred Toepfer 基金會（Alfred Toepfer Stiftung），Siggen，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "Artistic Research on Recursive Dynamics in Generative Image Models, TEDA’24: The Magic Machine, University of Cambridge, w/ Leon-Etienne Kühr",
             "url": "https://ground-zero.khm.de/artistic-research-on-recursive-dynamics-in-generative-image-models/",
-            "text_zh": "Artistic Research on Recursive Dynamics in Generative Image Models，TEDA’24: The Magic Machine，劍橋大學，與 Leon-Etienne Kühr",
+            "text_zh": "〈Artistic Research on Recursive Dynamics in Generative Image Models〉，TEDA’24: The Magic Machine，劍橋大學，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "Chip Shortage, Acceleration and Taiwan’s Dilemma, Magic Wand, [ ] ground zero, Cologne",
             "url": "https://ground-zero.khm.de/portfolio/magic-wand/",
-            "text_zh": "Chip Shortage, Acceleration and Taiwan’s Dilemma，Magic Wand，[ ] ground zero，科隆",
+            "text_zh": "〈Chip Shortage, Acceleration and Taiwan’s Dilemma〉，Magic Wand，[ ] ground zero，科隆",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "Fotografie in der KI-Krise? Lecture Series Photographic Studies, Fachhochschule Dortmund",
             "url": "https://sugarscroll.de/lectures-posts/ting-chun-liu-leon-etienne-kuehr/",
-            "text_zh": "Fotografie in der KI-Krise?，攝影研究系列講座，多特蒙德應用科技大學",
+            "text_zh": "〈Fotografie in der KI-Krise?〉，攝影研究系列講座，多特蒙德應用科技大學",
             "kind": "talk"
           },
           {
             "year": "2024",
             "text": "Kulturelle Bildung in postdigitalen Lebenswelten, jfc Medienzentrum, Cologne, w/ Benita Martis",
             "url": "https://www.wuppertal.de/microsite/kulturbuero/20240125_Programm_Fachtag_KulturelleBildung_postdigitale_Lebenswelten.pdf",
-            "text_zh": "Kulturelle Bildung in postdigitalen Lebenswelten，jfc 媒體中心，科隆，與 Benita Martis",
+            "text_zh": "〈Kulturelle Bildung in postdigitalen Lebenswelten〉，jfc 媒體中心，科隆，與 Benita Martis 合作",
             "kind": "talk"
           },
           {
             "year": "2023",
             "text": "Self-cannibalizing AI – Artistic Strategies to Expose Generative Text-to-Image Models, 37th Chaos Communication Congress, Hamburg, w/ Leon-Etienne Kühr",
             "url": "https://media.ccc.de/v/37c3-12125-self-cannibalizing_ai",
-            "text_zh": "Self-cannibalizing AI – Artistic Strategies to Expose Generative Text-to-Image Models，第 37 屆混沌通訊大會（37C3），漢堡，與 Leon-Etienne Kühr",
+            "text_zh": "〈Self-cannibalizing AI – Artistic Strategies to Expose Generative Text-to-Image Models〉，第 37 屆混沌通訊大會（37C3），漢堡，與 Leon-Etienne Kühr 合作",
             "kind": "talk"
           },
           {
             "year": "2023",
             "text": "Aesthetic Approaches to Cyber Peace Work, FIfFKon 2023, Berlin, w/ Christian Heck, Benita Martis, Anton Linus Jehle, Lisa Reutelsterz, Naoto Hieda, Bidisha Das, Kjell Wistoff, Conrad Weise, Pedro A. Ramirez, Leon-Etienne Kühr",
             "url": "https://media.ccc.de/v/fiffkon23-47-aesthetic-approaches-to-cyber-peace-work",
-            "text_zh": "Aesthetic Approaches to Cyber Peace Work，FIfFKon 2023，柏林，與 Christian Heck、Benita Martis、Anton Linus Jehle、Lisa Reutelsterz、Naoto Hieda、Bidisha Das、Kjell Wistoff、Conrad Weise、Pedro A. Ramirez、Leon-Etienne Kühr",
+            "text_zh": "〈Aesthetic Approaches to Cyber Peace Work〉，FIfFKon 2023，柏林，與 Christian Heck、Benita Martis、Anton Linus Jehle、Lisa Reutelsterz、Naoto Hieda、Bidisha Das、Kjell Wistoff、Conrad Weise、Pedro A. Ramirez、Leon-Etienne Kühr 合作",
             "kind": "talk"
           }
         ],
@@ -2168,19 +2168,19 @@
             "year": "2026",
             "text": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images, Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463), w/ Leon-Etienne Kühr",
             "url": "https://dl.acm.org/doi/10.1145/3840416.3840463",
-            "text_zh": "Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images，Expanded 2026：動畫與互動藝術研討會（Conference on Animation and Interactive Art），ACM（DOI 10.1145/3840416.3840463），與 Leon-Etienne Kühr",
+            "text_zh": "〈Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images〉，Expanded 2026：動畫與互動藝術研討會（Conference on Animation and Interactive Art），ACM（DOI 10.1145/3840416.3840463），與 Leon-Etienne Kühr 合作",
             "thumb": "images/texts/thumbs/steering-through-the-inner-residue.jpg",
             "title": "Steering Through the Inner Residue",
             "subtitle": "Feedback as an Artistic Strategy against Generative Images",
             "venue": "Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463) · with Leon-Etienne Kühr",
             "venue_de": "Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463) · mit Leon-Etienne Kühr",
-            "venue_zh": "Expanded 2026：動畫與互動藝術研討會，ACM（DOI 10.1145/3840416.3840463） · 與 Leon-Etienne Kühr"
+            "venue_zh": "Expanded 2026：動畫與互動藝術研討會，ACM（DOI 10.1145/3840416.3840463） · 與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2026",
             "text": "Heat as (Generative) Image Making, FIfF-Kommunikation 1/26, p. 64, FIfF e.V. Essay for the Weizenbaum-Studienpreis 2025",
             "url": "https://www.fiff.de/fiff-kommunikation/2026/1/",
-            "text_zh": "Heat as (Generative) Image Making，《FIfF-Kommunikation》1/26，第 64 頁，FIfF e.V.。2025 年 Weizenbaum 學位論文獎得獎文章",
+            "text_zh": "〈Heat as (Generative) Image Making〉，《FIfF-Kommunikation》1/26，第 64 頁，FIfF e.V.。2025 年 Weizenbaum 學位論文獎得獎文章",
             "thumb": "images/texts/thumbs/heat-as-generative-image-making-fiff.jpg",
             "title": "Heat as (Generative) Image Making",
             "venue": "FIfF-Kommunikation 1/26, p. 64, FIfF e.V. · Essay for the Weizenbaum-Studienpreis 2025",
@@ -2192,7 +2192,7 @@
             "url": "https://aprilcoffee.github.io/heat_as_image/index.html",
             "text": "Heat as (Generative) Image Making, postgraduate thesis, Academy of Media Arts Cologne (KHM)",
             "text_de": "Heat as (Generative) Image Making, Abschlussarbeit (Postgraduales Diplom), Kunsthochschule für Medien Köln (KHM)",
-            "text_zh": "Heat as (Generative) Image Making，研究所論文，科隆媒體藝術學院（KHM）",
+            "text_zh": "〈Heat as (Generative) Image Making〉，研究所論文，科隆媒體藝術學院（KHM）",
             "thumb": "images/texts/thumbs/heat-as-generative-image-making-thesis.jpg",
             "title": "Heat as (Generative) Image Making",
             "venue": "Postgraduate thesis, Academy of Media Arts Cologne (KHM)",
@@ -2203,19 +2203,19 @@
             "year": "2025",
             "text": "Stereotype Encoding: How AI Images Learn Cultural Bias, Latent Space, Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr",
             "url": "https://www.academia.edu/165438573/Stereotype_Encoding_How_AI_Images_Learn_Cultural_Bias",
-            "text_zh": "Stereotype Encoding: How AI Images Learn Cultural Bias，Latent Space，杜塞道夫 Filmwerkstatt，與 Leon-Etienne Kühr",
+            "text_zh": "〈Stereotype Encoding: How AI Images Learn Cultural Bias〉，Latent Space，杜塞道夫 Filmwerkstatt，與 Leon-Etienne Kühr 合作",
             "thumb": "images/texts/thumbs/stereotype-encoding.jpg",
             "title": "Stereotype Encoding",
             "subtitle": "How AI Images Learn Cultural Bias",
             "venue": "Latent Space, Filmwerkstatt Düsseldorf · with Leon-Etienne Kühr",
             "venue_de": "Latent Space, Filmwerkstatt Düsseldorf · mit Leon-Etienne Kühr",
-            "venue_zh": "Latent Space，杜塞道夫 Filmwerkstatt · 與 Leon-Etienne Kühr"
+            "venue_zh": "Latent Space，杜塞道夫 Filmwerkstatt · 與 Leon-Etienne Kühr 合作"
           },
           {
             "year": "2025",
             "text": "On the Materiality of Artificial Intelligence, in: un/learn ai – integrating AI in aesthetic practices, Vol. 3, pp. 218–223, Forschungsprojekt KITeGG",
             "url": "https://unlearn.gestaltung.ai/de/article/gpm91yc8?chunks=gpm91yc8",
-            "text_zh": "On the Materiality of Artificial Intelligence，收錄於《un/learn ai – integrating AI in aesthetic practices》第 3 冊，第 218–223 頁，KITeGG 研究計畫",
+            "text_zh": "〈On the Materiality of Artificial Intelligence〉，收錄於《un/learn ai – integrating AI in aesthetic practices》第 3 冊，第 218–223 頁，KITeGG 研究計畫",
             "thumb": "images/texts/thumbs/on-the-materiality-of-ai.jpg",
             "title": "On the Materiality of Artificial Intelligence",
             "venue": "In: un/learn ai – integrating AI in aesthetic practices, vol. 3, pp. 218–223, research project KITeGG",
@@ -2226,7 +2226,7 @@
             "year": "2024",
             "text": "Hello, hello, hello, hello? Hello? Hello! Human! Catalogue of the exhibition “Hello, Human!”, curated by Keith Lam and Escher Tsai, Museum of Contemporary Art Taipei, 27 Jan – 12 May 2024 (Mandarin/English; English translation by 吳中平)",
             "url": "https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%BA%BA%E9%A1%9E%EF%BC%81Hello,*Human!",
-            "text_zh": "你好，你好，你好，你好？你好？你好！人類！「你好，人類！」展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）",
+            "text_zh": "〈你好，你好，你好，你好？你好？你好！人類！〉，《你好，人類！》展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）",
             "thumb": "images/texts/thumbs/hello-human.jpg",
             "credit": "MOCA Taipei, Hello, Human! (2024), curators Keith Lam, Escher Tsai, design: Javin Mo @ Milkxhake",
             "text_de": "Hello, hello, hello, hello? Hello? Hello! Human! Katalog der Ausstellung „Hello, Human!“, kuratiert von Keith Lam und Escher Tsai, Museum of Contemporary Art Taipei, 27. Januar – 12. Mai 2024 (Mandarin/Englisch; englische Übersetzung: 吳中平)",
@@ -2234,17 +2234,17 @@
             "title_zh": "你好，你好，你好，你好？你好？你好！人類！",
             "venue": "Catalogue of the exhibition “Hello, Human!”, curated by Keith Lam and Escher Tsai, Museum of Contemporary Art Taipei, 27 Jan – 12 May 2024 (Mandarin/English; English translation by 吳中平)",
             "venue_de": "Katalog der Ausstellung „Hello, Human!“, kuratiert von Keith Lam und Escher Tsai, Museum of Contemporary Art Taipei, 27. Januar – 12. Mai 2024 (Mandarin/Englisch; englische Übersetzung: 吳中平)",
-            "venue_zh": "「你好，人類！」展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）"
+            "venue_zh": "《你好，人類！》展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）"
           },
           {
             "year": "2022",
             "text": "Positioning – A Prerequisite for Immersion, Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)",
             "url": "https://www.digiarts.org.tw/DigiArts/DataBasePage/4_236170297334000/Chi",
-            "text_zh": "定位—沉浸的先決條件（Positioning – A Prerequisite for Immersion），《Digiarts》2022.06 期，國立臺灣美術館",
+            "text_zh": "〈定位——沉浸的先決條件〉（Positioning – A Prerequisite for Immersion），《Digiarts》2022.06 期，國立臺灣美術館",
             "thumb": "images/texts/thumbs/positioning.jpg",
             "credit": "Jeff Knowlton, Naomi Spellman, Jeremy Hight, Project 34 North 118 West (2003)",
             "title": "Positioning – A Prerequisite for Immersion",
-            "title_zh": "定位—沉浸的先決條件",
+            "title_zh": "定位——沉浸的先決條件",
             "venue": "Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)",
             "venue_de": "Digiarts, Ausgabe 2022.06, National Taiwan Museum of Fine Arts (auf Chinesisch)",
             "venue_zh": "《Digiarts》2022.06 期，國立臺灣美術館"
@@ -2253,14 +2253,14 @@
             "year": "2021",
             "text": "»_ell_ Worl_!« – The Rule Becomes the Author, 10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and [ ] ground zero – poetics of technics and cognition, w/ Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "url": "https://ground-zero.khm.de/portfolio/_ell_-worl_-the-rule-becomes-the-author/",
-            "text_zh": "»_ell_ Worl_!« – The Rule Becomes the Author，第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於 [ ] ground zero – poetics of technics and cognition，與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte",
+            "text_zh": "〈»_ell_ Worl_!« – The Rule Becomes the Author〉，第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於《[ ] ground zero – poetics of technics and cognition》，與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte 合作",
             "thumb": "images/texts/thumbs/ell-worl.jpg",
             "text_de": "»_ell_ Worl_!« – The Rule Becomes the Author, 10. Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, und [ ] ground zero – poetics of technics and cognition, mit Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "title": "»_ell_ Worl_!«",
             "subtitle": "The Rule Becomes the Author",
             "venue": "10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and [ ] ground zero – poetics of technics and cognition · with Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "venue_de": "10. Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, und [ ] ground zero – poetics of technics and cognition · mit Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
-            "venue_zh": "第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於 [ ] ground zero – poetics of technics and cognition · 與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte"
+            "venue_zh": "第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於《[ ] ground zero – poetics of technics and cognition》 · 與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte 合作"
           }
         ],
         "title_de": "Publikationen & Texte",
@@ -2308,7 +2308,7 @@
           {
             "year": "2022",
             "text": "The Sublime & The Subliminal, Motoki, Köln",
-            "text_zh": "The Sublime & The Subliminal，Motoki，科隆"
+            "text_zh": "《The Sublime & The Subliminal》，Motoki，科隆"
           },
           {
             "year": "2019",
@@ -2344,7 +2344,7 @@
             "year": "2018",
             "text": "Undefined Senses – That Party Looks So “Pa”, Huashan 1914 Creative Park, Taipei",
             "url": "",
-            "text_zh": "登出台北（Undefined Senses）– That Party Looks So “Pa”，華山1914文化創意產業園區，台北"
+            "text_zh": "登出台北（Undefined Senses）：That Party Looks So “Pa”，華山1914文化創意產業園區，台北"
           },
           {
             "year": "2017",
@@ -2417,7 +2417,7 @@
             "year": "2018",
             "text": "夜長夢多, National Human Rights Museum, Taipei (Interactive Design)",
             "url": "",
-            "text_zh": "夜長夢多，國家人權博物館，台北（互動設計）"
+            "text_zh": "《夜長夢多》，國家人權博物館，台北（互動設計）"
           },
           {
             "year": "2018",
@@ -2452,7 +2452,7 @@
     "bio_zh": "劉庭均，生於台灣台北，研究型媒體藝術家，創作與研究橫跨批判性人工智慧、音像媒體與網路實踐。以模控論與操作性影像為思考框架，探究人工智慧的媒介特異性，以及感知、美學與權力如何經由運算過程傳遞。現任威瑪包浩斯大學（Bauhaus-Universität Weimar）藝術與設計學院講師暨藝術研究員（Künstlerischer Mitarbeiter）。",
     "text": "My work is about the aesthetics of complex systems: what images look like when they come out of feedback loops, recursion and long technical pipelines rather than from a single intention. It follows a question media art has always asked, that of medium specificity. Applied to artificial intelligence, this means going beyond prompting. Fed back into themselves, image and language models drift, saturate and break into patterns; each leaves a visual fingerprint that nobody designed, an order that grows from the system's own structure, like a Turing pattern.\n\nMany of these images are operational images, made by and for machines rather than for human eyes: captions written for datasets, scores that rank a face, tokens that decide what a model can see before any training begins. Using feedback, misuse and hacking, my works and talks take such pipelines apart to show where perception, aesthetics and bias are produced inside them.\n\nFrom there the questions lead to geopolitics and data politics. AI looks immaterial, but it runs on graphics cards, electricity and semiconductor supply chains, many of which lead back to Taiwan, where I grew up; as a Taiwanese media artist, this shapes how I imagine materials, technology and capital. Running small models locally is part of the practice: it allows more variation and more ways of operating them, and the aesthetics are not held by cloud companies.\n\nSince 2025 I have been a lecturer and artistic associate at the Faculty of Art and Design of the Bauhaus University Weimar, where I teach creative coding, critical AI and interactive video installation. I give talks and workshops for anyone from people who have never written code to artists, companies and scholars, and work closely with Leon-Etienne Kühr on installations, curatorial projects and talks.\n\nI studied New Media Art at Taipei National University of the Arts (B.F.A., 2018), came to Germany in 2019 and completed a Postgraduate Diploma in Media and Fine Art at the Academy of Media Arts Cologne (2020–2025). My thesis Heat as (Generative) Image Making received the Weizenbaum-Studienpreis 2025.",
     "text_de": "In meiner Arbeit geht es um die Ästhetik komplexer Systeme: wie Bilder aussehen, die aus Feedbackschleifen, Rekursion und langen technischen Pipelines entstehen statt aus einer einzelnen Absicht. Sie folgt einer Frage, die die Medienkunst immer gestellt hat, der Frage nach der Medienspezifik. Auf künstliche Intelligenz übertragen heißt das, über das Prompten hinauszugehen. Mit ihrer eigenen Ausgabe gespeist, driften Bild- und Sprachmodelle, übersättigen und zerfallen in Muster; jedes hinterlässt einen visuellen Fingerabdruck, den niemand entworfen hat, eine Ordnung, die aus der Struktur des Systems selbst wächst, wie ein Turing-Muster.\n\nViele dieser Bilder sind operative Bilder, von Maschinen für Maschinen gemacht und nicht für menschliche Augen: Bildbeschreibungen für Datensätze, Werte, die ein Gesicht einstufen, Token, die festlegen, was ein Modell sehen kann, bevor das Training beginnt. Mit Feedback, Zweckentfremdung und Hacking zerlegen meine Arbeiten und Vorträge solche Pipelines und zeigen, wo in ihnen Wahrnehmung, Ästhetik und Bias entstehen.\n\nVon dort führen die Fragen zu Geopolitik und Datenpolitik. KI wirkt immateriell, läuft aber auf Grafikkarten, Strom und Halbleiter-Lieferketten, von denen viele nach Taiwan führen, wo ich aufgewachsen bin; als taiwanischer Medienkünstler prägt das, wie ich mir Material, Technologie und Kapital vorstelle. Kleine Modelle lokal laufen zu lassen gehört zur Praxis: Das erlaubt mehr Variation und mehr Arten, sie zu bedienen, und die Ästhetik liegt nicht in der Hand von Cloud-Firmen.\n\nSeit 2025 bin ich Dozent und Künstlerischer Mitarbeiter an der Fakultät Kunst und Gestaltung der Bauhaus-Universität Weimar und unterrichte Creative Coding, kritische KI und interaktive Videoinstallation. Ich halte Vorträge und Workshops für alle, von Menschen ohne Programmiererfahrung bis zu Künstler*innen, Unternehmen und Wissenschaftler*innen, und arbeite eng mit Leon-Etienne Kühr an Installationen, kuratorischen Projekten und Vorträgen.\n\nIch habe New Media Art an der Taipei National University of the Arts studiert (B.F.A., 2018), kam 2019 nach Deutschland und schloss an der Kunsthochschule für Medien Köln das Postgraduale Diplom Medien und Kunst ab (2020–2025). Meine Abschlussarbeit Heat as (Generative) Image Making erhielt den Weizenbaum-Studienpreis 2025.",
-    "text_zh": "我的創作關注複雜系統的美學。當圖像並非出自單一意圖，而是經由回授（Feedback）迴圈、遞迴與冗長的技術流程產生，它們會呈現什麼樣貌？媒體藝術始終在追問媒介特異性：每種媒體獨有的性質是什麼？那人工智慧的媒介特異性，又是什麼？對此的提問便不能停留在提示詞。將圖像與語言模型的輸出不斷回送為輸入，畫面逐漸漂移、過飽和，最後碎裂成圖樣。每個模型都留下自己的視覺指紋，這些無人設計，是系統依其演算法結構自行長出的秩序，如同圖靈斑圖。\n\n這些圖像許多是操作性影像，由機器產生，也只為機器所用：為資料集撰寫的圖說、替一張臉評定的分數，或在訓練開始之前便已決定模型能看見什麼的詞元（Token）。我的作品與講座以回授、誤用與駭入拆解這些流程，指出感知、美學與偏見在何處被生產。\n\n由此，提問延伸至地緣政治與資料政治。人工智慧看似無形，實則仰賴顯示卡、電力與半導體供應鏈運轉，其中許多環節都回到我成長的台灣；身為台灣媒體藝術家，這也形塑了我對材料、技術與資本的想像。在自己的電腦上運行小型模型亦是創作的一部分，模型得以有更多變化與操作方式，其美學也不必掌握在雲端公司手中。\n\n2025 年起任教於威瑪包浩斯大學藝術與設計學院，擔任講師暨藝術研究員，教授創意程式設計、批判性人工智慧與互動影像裝置。亦受邀演講並開設工作坊，對象從未曾寫過程式的人，到藝術家、企業與研究者；並與 Leon-Etienne Kühr 長期合作裝置、策展與講座。\n\n畢業於國立臺北藝術大學新媒體藝術學系（2018），2019 年來到德國，2020 至 2025 年於科隆媒體藝術學院（KHM）取得媒體與藝術研究所文憑（Postgraduate Diploma）。論文《Heat as (Generative) Image Making》獲 2025 年 Weizenbaum 學位論文獎（Weizenbaum-Studienpreis）。"
+    "text_zh": "我的創作關注複雜系統的美學。當圖像並非出自單一意圖，而是經由回授（Feedback）迴圈、遞迴與冗長的技術流程產生，它們會呈現什麼樣貌？媒體藝術始終在追問媒介特異性：每種媒體獨有的性質是什麼？那人工智慧的媒介特異性，又是什麼？對此的提問便不能停留在提示詞。將圖像與語言模型的輸出不斷回送為輸入，畫面逐漸漂移、過飽和，最後碎裂成圖樣。每個模型都留下自己的視覺指紋，這些無人設計，是系統依其演算法結構自行長出的秩序，如同圖靈斑圖。\n\n這些圖像許多是操作性影像，由機器產生，也只為機器所用：為資料集撰寫的圖說、替一張臉評定的分數，或在訓練開始之前便已決定模型能看見什麼的詞元（Token）。我的作品與講座以回授、誤用與駭入拆解這些流程，指出感知、美學與偏見在何處被生產。\n\n由此，提問延伸至地緣政治與資料政治。人工智慧看似無形，實則仰賴顯示卡、電力與半導體供應鏈運轉，其中許多環節都回到我成長的台灣；身為台灣媒體藝術家，這也形塑了我對材料、技術與資本的想像。在自己的電腦上運行小型模型亦是創作的一部分，模型得以有更多變化與操作方式，其美學也不必掌握在雲端公司手中。\n\n2025 年起任教於威瑪包浩斯大學藝術與設計學院，擔任講師暨藝術研究員，教授創意程式設計、批判性人工智慧與互動影像裝置。亦受邀演講並開設工作坊，對象從未曾寫過程式的人，到藝術家、企業與研究者；並與 Leon-Etienne Kühr 長期合作裝置、策展與講座。\n\n畢業於國立臺北藝術大學新媒體藝術學系（2018），2019 年來到德國，2020 至 2025 年於科隆媒體藝術學院（KHM）取得媒體與藝術研究所文憑（Postgraduate Diploma）。論文〈Heat as (Generative) Image Making〉獲 2025 年 Weizenbaum 學位論文獎（Weizenbaum-Studienpreis）。"
   },
   "friends": [
     {
@@ -2670,7 +2670,7 @@
       "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai",
       "note": "Talk with Leon-Etienne Kühr, in English with German translation. Before an image model reads a prompt, a tokenizer cuts the text into pieces from a fixed dictionary: “giraffe” can be spelled from tokens in 51 ways, and some images cannot be prompted at all because words were cleaned out of that dictionary. The talk reads tokenization as politics, decided before any training begins.",
       "note_de": "Vortrag mit Leon-Etienne Kühr, auf Englisch mit deutscher Übersetzung. Bevor ein Bildmodell einen Prompt liest, zerlegt ein Tokenizer den Text in Stücke aus einem festen Wörterbuch: „giraffe“ lässt sich auf 51 Arten aus Token buchstabieren, und manche Bilder lassen sich gar nicht prompten, weil Wörter aus diesem Wörterbuch entfernt wurden. Der Vortrag liest Tokenisierung als Politik, die vor jedem Training entschieden ist.",
-      "note_zh": "與 Leon-Etienne Kühr 共同演講，英語進行、附德語口譯。圖像模型讀到提示詞之前，文字會先被切成一本固定字典裡的詞元（Token）：「giraffe」可以用詞元拼出 51 種寫法，有些圖像則因為字詞被字典清掉，根本無法用提示詞叫出來。演講把分詞看作一種政治，早在任何訓練開始之前便已決定。",
+      "note_zh": "與 Leon-Etienne Kühr 共同演講，英語進行、附德語口譯。圖像模型讀到提示詞之前，文字會先被切成一本固定字典裡的詞元（Token）：「giraffe」可以用詞元拼出 51 種寫法，有些圖像則因為字詞被字典清掉，根本無法用提示詞叫出來。講座把分詞看作一種政治，早在任何訓練開始之前便已決定。",
       "thumb": "images/talks/51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-to.jpg"
     },
     {
@@ -2703,7 +2703,7 @@
       "url": "https://media.ccc.de/v/37c3-12125-self-cannibalizing_ai",
       "note": "Talk with Leon-Etienne Kühr. What happens when machines learn from each other and feed on their own output? Can an image model pick the happiest person in a photo, or guess ethnicity from a random image? With feedback, misuse and hacking, the talk takes text-to-image pipelines apart: dataset filtering, labelling with CLIP, and recursive generation that turns images into purple patterns or mundane concepts.",
       "note_de": "Vortrag mit Leon-Etienne Kühr. Was passiert, wenn Maschinen voneinander lernen und sich von ihrer eigenen Ausgabe ernähren? Kann ein Bildmodell die glücklichste Person auf einem Foto finden oder aus einem beliebigen Bild auf Ethnizität schließen? Mit Feedback, Zweckentfremdung und Hacking zerlegt der Vortrag Text-zu-Bild-Pipelines: Datenfilterung, Beschriftung mit CLIP und rekursive Generierung, die Bilder in violette Muster oder banale Motive verwandelt.",
-      "note_zh": "與 Leon-Etienne Kühr 共同演講。當機器彼此學習、吞食自己的輸出時，會發生什麼事？圖像模型能挑出照片裡最快樂的人，或從隨機圖片猜出族裔嗎？演講用回授（Feedback）、誤用與駭入拆解文字生成圖像的管線：資料集過濾、用 CLIP 標註圖片，以及讓圖像逐漸變成紫色圖樣或平庸概念的遞迴生成。",
+      "note_zh": "與 Leon-Etienne Kühr 共同演講。當機器彼此學習、吞食自己的輸出時，會發生什麼事？圖像模型能挑出照片裡最快樂的人，或從隨機圖片猜出族裔嗎？講座用回授（Feedback）、誤用與駭入拆解文字生成圖像的管線：資料集過濾、用 CLIP 標註圖片，以及讓圖像逐漸變成紫色圖樣或平庸概念的遞迴生成。",
       "thumb": "images/talks/self-cannibalizing-ai.jpg"
     },
     {
