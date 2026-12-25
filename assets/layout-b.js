@@ -1,7 +1,7 @@
 /* Layout b: only acts when document.documentElement.dataset.layout === "b".
-   "Readout": headings that decode from characters, a thermal image filter, a plain works index built from
-   the cards, and re-composed work and workshops pages. No charts, gauges, counters or readouts (2026-12, the
-   artist: no strange info graphics). No libraries, no requests, no new words: everything shown is taken from
+   "Readout": the page title decodes from characters (once per visit), a thermal image filter, a plain works
+   index built from the cards, link rows, and re-composed work and workshops pages. No charts, gauges, counters
+   or readouts (2026-12, the artist: no strange info graphics); at most one thing moves at a time. No libraries, no requests, no new words: everything shown is taken from
    the page itself. Runs before site.js (both deferred). */
 (function () {
   var root = document.documentElement;
@@ -34,7 +34,7 @@
   measure();
   window.addEventListener("resize", measure, { passive: true });
 
-  /* ---- headings decode from characters when they come into view ---- */
+  /* ---- the page title decodes from characters, only on the first page of a visit ---- */
   var GLYPHS = "\u2593\u2592\u2591#%&@$01<>/\\_=+*:;";
   function decode(h) {
     var nodes = [], w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
@@ -58,22 +58,6 @@
       else { nodes.forEach(function (n, j) { n.nodeValue = orig[j]; }); h.removeAttribute("aria-label"); }
     }
     requestAnimationFrame(frame);
-  }
-
-  /* ---- images drawn line by line as they come into view ---- */
-  function reveal(list) {
-    if (still || !("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.remove("b-wait");
-        e.target.classList.add("b-in");
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    list.forEach(function (x) {
-      if (x.getBoundingClientRect().top > window.innerHeight) { x.classList.add("b-wait"); io.observe(x); }
-    });
   }
 
   /* ===================== page compositions ===================== */
@@ -115,6 +99,21 @@
     if (lead) head.appendChild(lead);
     while (info.firstChild) text.appendChild(info.firstChild);
     if (meta) aside.appendChild(meta);
+    if (meta) $$(":scope > dd", meta).forEach(function (dd) {
+      var links = $$("a[href^='http']", dd);
+      if (!links.length || dd.textContent.replace(/[\s·]/g, "") !== links.map(function (a) { return a.textContent; }).join("").replace(/\s/g, "")) return;
+      var box = el("div", "b-go-list"), dt = dd.previousElementSibling;
+      links.forEach(function (a) {
+        var u = el("span", "u");
+        try { var x = new URL(a.href); u.textContent = x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch (e) {}
+        a.classList.add("b-go");
+        a.appendChild(u);
+        box.appendChild(a);
+      });
+      text.appendChild(box);
+      if (dt && dt.tagName === "DT") meta.removeChild(dt);
+      meta.removeChild(dd);
+    });
 
     var screen = null, first = plates.firstElementChild;
     if (first) { screen = el("div", "plates b-screen"); screen.appendChild(first); }
@@ -147,12 +146,11 @@
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
   })();
 
-  /* decode and reveal (after the re-compositions, so they see the final DOM) */
-  if (!still && "IntersectionObserver" in window) {
-    var dio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { decode(e.target); dio.unobserve(e.target); } });
-    });
-    $$(".page-title, .b-head h1, .work-info h1, .post-info h1, .sub-head h2, .cv .cv-sec h2, .b-text .version h2").forEach(function (h) { dio.observe(h); });
+  /* decode the page title (after the re-compositions, so it sees the final DOM), once per visit */
+  var seen = false;
+  try { seen = sessionStorage.getItem("b-decoded") === "1"; sessionStorage.setItem("b-decoded", "1"); } catch (e) { seen = true; }
+  if (!still && !seen) {
+    var h = $(".page-title, .b-head h1, .work-info h1, .post-info h1");
+    if (h) decode(h);
   }
-  reveal($$(".card .thumb, .plates > figure, .plates > .prow, .plates .cols figure, .perf-card .thumb"));
 })();
