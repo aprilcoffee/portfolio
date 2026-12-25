@@ -179,6 +179,11 @@
     es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
     var first = null;
     for (var id in links) { if (seen[id]) { first = id; break; } }
+    if (!first && cur) {
+      // scrolled back above the CV: no section is being read
+      var top = document.getElementById(Object.keys(links)[0]);
+      if (top && top.getBoundingClientRect().top > window.innerHeight * 0.2) { links[cur].classList.remove("on"); cur = null; }
+    }
     if (first && first !== cur) {
       if (cur) links[cur].classList.remove("on");
       links[first].classList.add("on");

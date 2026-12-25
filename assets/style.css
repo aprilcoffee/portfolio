@@ -343,9 +343,9 @@ button.embed.lite:hover img { opacity: 1; }
 .grid.mosaic .card.large .cap .t { font-size: 1.5rem; }
 .grid.mosaic .card.large .cap .zh { font-size: 1.125rem; }
 .grid.mosaic .card.wide .cap .t { font-size: 1.25rem; }
-/* wide screens (2026-12, smaller cards): three columns; a large card is a two-column banner one row high,
+/* wide screens and tablets (2026-12, smaller cards): three columns; a large card is a two-column banner one row high,
    wide and normal cards are one cell (3:2), so the images stay about a third of the page wide */
-@media (min-width: 1025px) {
+@media (min-width: 801px) {
   .grid.mosaic { grid-template-columns: repeat(3, 1fr); gap: 2.25rem var(--gap); }
   .grid.mosaic .card.wide { grid-column: auto; display: block; }
   .grid.mosaic .card.wide .thumb { aspect-ratio: 3 / 2; position: static; }
@@ -356,7 +356,6 @@ button.embed.lite:hover img { opacity: 1; }
   .grid.mosaic .card.large .cap .t { font-size: 1.25rem; }
   .grid.mosaic .card.large .cap .zh { font-size: 1rem; }
 }
-@media (max-width: 1024px) { .grid.mosaic { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 800px) {
   .grid.mosaic { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
   .grid.mosaic .card.large { grid-row: auto; }
