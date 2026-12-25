@@ -39,7 +39,9 @@
   window.gtag('js', new Date());
   // the page language (en, de, zh-Hant) as content group: GA → Reports → Engagement → Pages and screens → Content group
   var lang = document.documentElement.lang || 'en';
-  window.gtag('config', id, { content_group: lang, page_language: lang });
+  // which of the three layouts this visitor sees (build.py LAYOUT_PICK): register layout_variant as a custom dimension
+  var layout = document.documentElement.getAttribute('data-layout') || 'base';
+  window.gtag('config', id, { content_group: lang, page_language: lang, layout_variant: layout });
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);

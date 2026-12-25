@@ -13,9 +13,18 @@
 
   var side = document.getElementById('side');
   var btn = document.getElementById('menuBtn');
-  btn.addEventListener('click', function () {
-    var open = side.classList.toggle('open');
+  var setMenu = function (open) {
+    side.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.setAttribute('aria-controls', 'nav');
+  btn.addEventListener('click', function () { setMenu(!side.classList.contains('open')); });
+  // phones: Escape or a tap outside the header closes the menu
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && side.classList.contains('open')) { setMenu(false); btn.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (side.classList.contains('open') && !side.contains(e.target)) setMenu(false);
   });
 
   // German and Chinese pages: the first time, say that the site is written in English and parts were translated with AI
@@ -92,9 +101,10 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.tabIndex = -1;
-    box.innerHTML = '<button type="button" class="zoom-x" aria-label="Close">×</button>' +
-      (pics.length > 1 ? '<button type="button" class="zoom-prev" aria-label="Previous">‹</button>' +
-        '<button type="button" class="zoom-next" aria-label="Next">›</button>' : '');
+    var zl = { zh: ['關閉', '上一張', '下一張'], de: ['Schließen', 'Zurück', 'Weiter'] }[(document.documentElement.lang || 'en').slice(0, 2)] || ['Close', 'Previous', 'Next'];
+    box.innerHTML = '<button type="button" class="zoom-x" aria-label="' + zl[0] + '">×</button>' +
+      (pics.length > 1 ? '<button type="button" class="zoom-prev" aria-label="' + zl[1] + '">‹</button>' +
+        '<button type="button" class="zoom-next" aria-label="' + zl[2] + '">›</button>' : '');
     box.appendChild(big);
     document.body.appendChild(box);
     var show = function (i) {
@@ -167,22 +177,31 @@
   if (wide.addEventListener) wide.addEventListener("change", apply);
 })();
 
-// About: the list of CV sections on the left marks the section being read
+// About: the list of CV sections on the left marks the section being read: the last one whose top has passed
+// 30% of the window, the last one at the bottom of the page, none above the CV
 (function () {
   var nav = document.querySelector(".about-side .cv-nav");
-  if (!nav || !window.IntersectionObserver) return;
-  var links = {}, cur = null;
-  Array.prototype.forEach.call(nav.querySelectorAll("a[href^='#']"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
-  var seen = {};
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-    var first = null;
-    for (var id in links) { if (seen[id]) { first = id; break; } }
-    if (first && first !== cur) {
-      if (cur) links[cur].classList.remove("on");
-      links[first].classList.add("on");
-      cur = first;
+  if (!nav) return;
+  var items = [];
+  Array.prototype.forEach.call(nav.querySelectorAll("a[href^='#']"), function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) items.push([a, el]);
+  });
+  if (!items.length) return;
+  var cur = null, queued = false;
+  var mark = function () {
+    queued = false;
+    var line = window.innerHeight * 0.3, on = null;
+    items.forEach(function (it) { if (it[1].getBoundingClientRect().top <= line) on = it[0]; });
+    if (on && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = items[items.length - 1][0];
+    if (on !== cur) {
+      if (cur) cur.classList.remove("on");
+      if (on) on.classList.add("on");
+      cur = on;
     }
-  }, { rootMargin: "-20% 0px -60% 0px" });
-  for (var id in links) { var el = document.getElementById(id); if (el) io.observe(el); }
+  };
+  var ask = function () { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  mark();
 })();

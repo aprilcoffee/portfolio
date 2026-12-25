@@ -182,11 +182,15 @@
       "links": [
         {
           "label": "Selected artists",
-          "url": "https://storagemuseum.org/en/program/6-ausstellung"
+          "url": "https://storagemuseum.org/en/program/6-ausstellung",
+          "label_zh": "參展藝術家",
+          "label_de": "Ausgewählte Künstler*innen"
         },
         {
           "label": "Storage Museum archive",
-          "url": "https://storagemuseum.org/en/database"
+          "url": "https://storagemuseum.org/en/database",
+          "label_zh": "Storage Museum 典藏資料庫",
+          "label_de": "Archiv des Storage Museum"
         }
       ],
       "credits": "6th exhibition of the Storage Museum, 15 November 2025 – 31 January 2026\nIn cooperation with Filmwerkstatt Düsseldorf\nWith works by Nura Afnan-Samandari, Madlin Bentlage, Manuel Boden, Franciis Frings, Anna Francesca Fuhrich, Eric Hubbes, Jung Yun Jang, Katharina Keller, Alisa Kulesh, Janis Löhrer, Natalya Matyashek, Valenta Philipp, Barbara Schwehn, Majd Suliman, Sophie Isabel Urban, Jani Vrangaki, Heike Michaela Walter",
@@ -195,7 +199,7 @@
       "aliases": [
         "/works/interpolation-of-the-invisible-color"
       ],
-      "text_zh": "馬塞爾・杜象曾把藝術作品的標題形容為一種看不見的顏色（Welchman, 1997），繞過眼睛、直接對心智說話的顏料。如此一來，美感經驗便從視覺移向了脈絡。作品的標籤、藝術家給的敘述、展覽的歷史，都是這種看不見的顏料，影響著我們如何閱讀、評價，甚至忽略眼前所見之物。\n\n計畫進行時，杜塞道夫的 Storage Museum 收藏了 479 件作品，分置於 10 座層架上，並以圖像、標題、藝術家姓名、尺寸與館員筆記等資料數位化保存。這樣的排列帶有偶然，也是館員專業與勞動的檔案，濃縮在這 10 座層架之中。我們以嵌入向量（Embedding）作為策展的技術方法。這項人工智慧技術把資訊轉換成電腦可以比較的數字，ChatGPT、Google 搜尋與圖像生成器背後用的也是同樣的方法，讓機器得以衡量相似度、在不同類型的資料間找出模式。為了保護典藏資料，整個過程都在本機運行，不使用任何雲端服務。\n\n# 給參展藝術家與觀眾的一段話\n\n你即將看到的，是人的判斷與機器邏輯之間的一次合作，也是換一個角度觀看 Storage Museum 典藏的機會。\n\n美術館目前收藏 479 件作品，分置於 10 座層架上，擺放的方式交織著邏輯與直覺。有些依據可以測量的標準，例如尺寸、重量、入藏日期與材質；有些則來自身體的經驗，例如搬動時物件有多脆弱、該如何包裝、多常被拿出來展出。這樣的排列帶著偶然，是館員專業與勞動的檔案，濃縮在這 10 座層架之中。\n\n這個秩序並不隨意。它來自細心的搬運、無數細小的決定，以及與這些物件共事的人們累積下來的知識。因此我們要感謝 Storage Museum 的團隊：Sabrina Podemski、Natascha Maier、Tobias Hohn、Melissa Heller、Chiara von Wille、Stella Osen 與 Madita Wischer。沒有他們，這一切只會停留在計算；是他們讓典藏與想法成為一檔展覽。\n\n技術上，我們使用了嵌入向量。這是一種基礎的人工智慧技術，把文字與圖像等資訊轉換成電腦可以比較的數字。嵌入模型事先以網路上大量的圖像與文字配對訓練而成，ChatGPT、Google 搜尋與圖像生成器背後用的也是同樣的方法，讓機器能衡量相似度、在不同類型的資料之間找出模式，甚至據此做出預測。每件作品以其圖像、標題、藝術家姓名、尺寸與館員筆記來代表，在一張地圖上得到座標，相似的物件彼此靠近。由此便能看出，哪些作品最靠近所屬層架的中心，哪些在這個虛擬空間裡與鄰居疏遠。為了保護典藏資料，整個過程都在本機運行，不使用任何雲端服務。\n\n然而人工智慧做的事其實很單純，它找出數學上的相關，在同時出現的事物之間畫線。但相關不等於因果，模式也不構成意義。資料再詳盡，也無法完整再現實體物件，或人與這些物件共處的身體經驗。人工智慧終究只是工具，取代不了藝術實踐與策展的專業。演算法提供了一種漫遊典藏、遇見意外鄰居的方式，它能指出哪些東西看起來相關，卻說不出為什麼，也說不出那代表什麼。\n\n能把意義投射到這片星叢上的，是人。請建立你自己的連結，相信自己的詮釋，帶著身為人的理解與感受，去經驗眼前的一切。\n\n什麼是重要的，只有你能決定。\n\nTing & Leon",
+      "text_zh": "馬塞爾·杜象曾把藝術作品的標題形容為一種看不見的顏色（Welchman, 1997），繞過眼睛、直接對心智說話的顏料。如此一來，美感經驗便從視覺移向了脈絡。作品的標籤、藝術家給的敘述、展覽的歷史，都是這種看不見的顏料，影響著我們如何閱讀、評價，甚至忽略眼前所見之物。\n\n計畫進行時，杜塞道夫的 Storage Museum 收藏了 479 件作品，分置於 10 座層架上，並以圖像、標題、藝術家姓名、尺寸與館員筆記等資料數位化保存。這樣的排列帶有偶然，也是館員專業與勞動的檔案，濃縮在這 10 座層架之中。我們以嵌入向量（Embedding）作為策展的技術方法。這項人工智慧技術把資訊轉換成電腦可以比較的數字，ChatGPT、Google 搜尋與圖像生成器背後用的也是同樣的方法，讓機器得以衡量相似度、在不同類型的資料間找出模式。為了保護典藏資料，整個過程都在本機運行，不使用任何雲端服務。\n\n# 給參展藝術家與觀眾的一段話\n\n你即將看到的，是人的判斷與機器邏輯之間的一次合作，也是換一個角度觀看 Storage Museum 典藏的機會。\n\n美術館目前收藏 479 件作品，分置於 10 座層架上，擺放的方式交織著邏輯與直覺。有些依據可以測量的標準，例如尺寸、重量、入藏日期與材質；有些則來自身體的經驗，例如搬動時物件有多脆弱、該如何包裝、多常被拿出來展出。這樣的排列帶著偶然，是館員專業與勞動的檔案，濃縮在這 10 座層架之中。\n\n這個秩序並不隨意。它來自細心的搬運、無數細小的決定，以及與這些物件共事的人們累積下來的知識。因此我們要感謝 Storage Museum 的團隊：Sabrina Podemski、Natascha Maier、Tobias Hohn、Melissa Heller、Chiara von Wille、Stella Osen 與 Madita Wischer。沒有他們，這一切只會停留在計算；是他們讓典藏與想法成為一檔展覽。\n\n技術上，我們使用了嵌入向量。這是一種基礎的人工智慧技術，把文字與圖像等資訊轉換成電腦可以比較的數字。嵌入模型事先以網路上大量的圖像與文字配對訓練而成，ChatGPT、Google 搜尋與圖像生成器背後用的也是同樣的方法，讓機器能衡量相似度、在不同類型的資料之間找出模式，甚至據此做出預測。每件作品以其圖像、標題、藝術家姓名、尺寸與館員筆記來代表，在一張地圖上得到座標，相似的物件彼此靠近。由此便能看出，哪些作品最靠近所屬層架的中心，哪些在這個虛擬空間裡與鄰居疏遠。為了保護典藏資料，整個過程都在本機運行，不使用任何雲端服務。\n\n然而人工智慧做的事其實很單純，它找出數學上的相關，在同時出現的事物之間畫線。但相關不等於因果，模式也不構成意義。資料再詳盡，也無法完整再現實體物件，或人與這些物件共處的身體經驗。人工智慧終究只是工具，取代不了藝術實踐與策展的專業。演算法提供了一種漫遊典藏、遇見意外鄰居的方式，它能指出哪些東西看起來相關，卻說不出為什麼，也說不出那代表什麼。\n\n能把意義投射到這片星叢上的，是人。請建立你自己的連結，相信自己的詮釋，帶著身為人的理解與感受，去經驗眼前的一切。\n\n什麼是重要的，只有你能決定。\n\nTing & Leon",
       "text_de": "Marcel Duchamp beschrieb den Titel eines Kunstwerks als unsichtbare Farbe (Welchman, 1997) – Pigmente, die das Auge umgehen und direkt zum Verstand sprechen. Damit verschiebt sich die ästhetische Erfahrung vom Sichtbaren hin zum Kontext. Das Etikett eines Werks, die Erzählung der Künstlerin oder des Künstlers, die Ausstellungsgeschichte – all das verlängert dieses unsichtbare Pigment. Es prägt, wie wir lesen, bewerten oder auch übergehen, was uns vor Augen steht.\n\nDas Storage Museum in Düsseldorf umfasste zur Zeit des Projekts 479 Werke, verteilt auf 10 Regale und digital erfasst als Daten aus Bild, Titel, Name der Künstlerin oder des Künstlers, Maßen und Notizen des Teams. Diese Ordnung ist zufällig gewachsen und bildet ein Archiv des Wissens und der Arbeit des Teams, verdichtet auf 10 Regale. Als technischen Zugang zur Kuratierung nutzten wir Embeddings – eine KI-Technik, die Informationen in Zahlen übersetzt, die ein Computer vergleichen kann. Dieselbe Methode steckt hinter Werkzeugen wie ChatGPT, der Google-Suche oder KI-Bildgeneratoren und erlaubt es Maschinen, Ähnlichkeiten zu messen und Muster über verschiedene Datentypen hinweg zu finden. Der gesamte Prozess lief lokal, ohne Cloud-Dienste, damit die Daten der Sammlung geschützt blieben.\n\n# Eine Notiz für teilnehmende Künstler*innen und Besucher*innen\n\nWas ihr gleich sehen werdet, ist eine Zusammenarbeit zwischen menschlicher Entscheidungsfindung und maschineller Logik – eine Einladung, die Sammlungen des Storage Museums durch eine andere Perspektive zu erkunden.\n\nDas Museum verwahrt derzeit 479 Werke, die physisch über 10 Regale verteilt sind und nach einer Mischung aus Logik und Intuition zugeordnet wurden. Manche Kriterien sind messbar: Größe, Gewicht, Eingangsdatum und Materialität. Andere entstehen aus verkörperten Wissen: wie fragil ein Objekt beim Transport ist, wie es verpackt ist, wie oft es ausgestellt wird. Diese Anordnung ist organisch gewachsen und dient als Archiv der Expertise und Arbeit des Teams, verdichtet in 10 Regalen.\n\nDiese Ordnung ist nicht willkürlich. Sie spiegelt sorgfältigen Umgang, unzählige kleine Entscheidungen und das angesammelte Wissen der Menschen wider, die mit diesen Objekten arbeiten. Daher möchten wir dem Team des Storage Museums danken: Sabrina Podemski, Natascha Maier, Tobias Hohn, Melissa Heller, Chiara von Wille, Stella Osen und Madita Wischer. Ohne ihr Mitwirken wäre alles nur eine Berechnung geblieben. Sie erwecken die Sammlung und die Idee zur Ausstellung zum Leben.\n\nFür den technischen Ansatz haben wir Embeddings verwendet, eine grundlegende KI Technik, die Informationen wie Text und Bilder in Zahlen umwandelt, die Computer vergleichen können. Das Embedding-Modell ist mit einer riesigen Menge an Online-Bildern und Text Kombinationen vortrainiert. Dies ist dieselbe Methode, die Tools wie ChatGPT, Google-Suche und KI-Bildgeneratoren ermöglicht. Sie erlaubt Maschinen, Ähnlichkeiten zu messen und Muster über verschiedene Datentypen hinweg zu finden und möglicherweise Vorhersagen daraus zu treffen. Jedes Kunstwerk (repräsentiert durch sein Bild, Titel, Künstlername, Größe und Notizen des Teams) erhält Koordinaten auf einer Karte, wo ähnliche Objekte näher beieinander landen. Wir konnten dann sehen, welche Werke am nächsten zum Zentrum ihres Regals liegen und welche in diesem virtuellen Raum isoliert von ihren Nachbarn erscheinen. Dieser Prozess lief vollständig lokal ab, ohne Cloud-Services, um die Daten der Sammlung geschützt zu halten.\n\nAllerdings ist KI einfach gestrickt. Sie findet mathematische Korrelationen, zieht Linien zwischen Dingen, die zusammen erscheinen. Aber Korrelation ist nicht Kausalität, und Muster ersetzen nicht Bedeutung. Daten, so detailliert sie auch sein mögen, können niemals die physischen Objekte oder die verkörperten Erfahrungen der Arbeit mit ihnen vollständig abbilden. KI ist ein Werkzeug, kein Ersatz für künstlerische Praxis und kuratorische Expertise. Der Algorithmus bietet einen Weg, durch die Sammlung zu wandern, unerwartete Nachbarn zu entdecken, und schlägt vor: Diese Dinge scheinen verwandt zu sein – aber er kann nicht sagen, warum oder was das bedeutet.\n\nEs sind Menschen, die die Fähigkeit besitzen, Bedeutung in die Konstellation zu projizieren. Wir laden euch ein, eure eigenen Verbindungen zu schaffen, euren eigenen Interpretationen zu vertrauen und eure menschliche Sinnstiftung in die Erfahrungen einzubringen, die ihr macht.\n\nNur ihr könnt entscheiden, was wichtig ist.\n\nTing & Leon",
       "type_de": "Kuratorisches Projekt, interaktive Installation",
       "type_zh": "策展計畫、互動裝置",
@@ -264,11 +268,15 @@
       "links": [
         {
           "label": "Paper (ACM Digital Library)",
-          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463"
+          "url": "https://dl.acm.org/doi/10.1145/3840416.3840463",
+          "label_zh": "論文（ACM Digital Library）",
+          "label_de": "Paper (ACM Digital Library)"
         },
         {
           "label": "Talk, Expanded 2026, Linz",
-          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/"
+          "url": "https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/",
+          "label_zh": "講座，Expanded 2026，林茲",
+          "label_de": "Vortrag, Expanded 2026, Linz"
         }
       ],
       "credits": "Artists and Developers: Ting-Chun Liu, Leon-Etienne Kühr\nPhoto Documentation: Jakob Dieckmann, Günzel/Rademacher, Ting-Chun Liu\nVideo Documentation: Ting-Chun Liu, Leon-Etienne Kühr\nDeveloped at: Experimental Informatics, Academy of Media Arts Cologne (KHM); realized with the AI Lab, Offenbach University of Art and Design (HfG Offenbach)\nFunding and computing: hessian.AI; KITeGG (funded by the German Federal Ministry of Education and Research, BMBF)\nExhibitions: AI-Worlding, Museum Angewandte Kunst, Frankfurt (2026); AI-Worlding, Staatstheater Darmstadt (2026); WIP Arts & Technology Festival: Flows, CYENS, Nicosia (2026)\nThe presentation in Nicosia was supported by the National Culture and Arts Foundation (NCAF, Taiwan)",
@@ -277,7 +285,7 @@
       "aliases": [
         "/works/steer-through-the-inner-residue"
       ],
-      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的圖樣。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積的，與其說是一張圖像，不如說是一段過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
+      "text_zh": "當一個系統面對自己的輸出時，會發生什麼事？這件作品不給任何提示詞，把擴散模型生成的圖像直接送回模型作為輸入，讓圖像生成的過程只追隨它自己留下的軌跡。\n\n談到人工智慧藝術，大家常爭論作者是誰：是下提示詞的人，還是機器？這件作品完全不用提示詞，轉而追問人工智慧生圖的媒介特異性是什麼。就像 Alvin Lucier 的《I Am Sitting in a Room》（1969）把同一段話一錄再錄，直到房間的共鳴取代了說話聲，回授（Feedback）也讓系統自身的傾向一層層累積。\n\n色彩漂向過飽和，形體碎成圖樣，不同的起始圖像最後落進同樣的母題。每個模型都留下自己的視覺指紋，這種美學無人設計，是系統依著自身的演算法結構長出來的，如同圖靈斑圖。隨時間累積的，與其說是一張圖像，不如說是一段過程。\n\n論文：[Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463)，劉庭均與 Leon-Etienne Kühr，Expanded 2026（ACM）。",
       "text_de": "Was passiert, wenn ein System mit seinem eigenen Output konfrontiert wird? Die Arbeit speist Bilder, die Diffusionsmodelle erzeugt haben, ohne jeden Prompt wieder als Input in die Modelle ein, sodass der Bildprozess nur noch seinen eigenen Spuren folgt.\n\nIn Debatten über KI-Kunst geht es oft um die Frage, wer der Autor ist: die Person, die den Prompt schreibt, oder die Maschine? Diese Arbeit kommt ganz ohne Prompt aus und fragt stattdessen, worin die Medienspezifik der KI-Bildgenerierung bestehen könnte. Wie in Alvin Luciers I Am Sitting in a Room (1969), wo ein Satz immer wieder neu aufgenommen wird, bis die Resonanz des Raums an die Stelle der Sprache tritt, lässt die Rückkopplung die Eigenheiten des Systems sich anhäufen.\n\nFarben driften in übersättigte Töne, Formen zerfallen in Muster, und verschiedene Ausgangsbilder enden in denselben Motiven. Jedes Modell hinterlässt seinen eigenen visuellen Fingerabdruck: eine Ästhetik, die niemand entworfen hat und die aus der algorithmischen Struktur des Systems selbst wächst, wie ein Turing-Muster. Was sich mit der Zeit ansammelt, ist kein Bild, sondern ein Prozess.\n\nAufsatz: [Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images](https://dl.acm.org/doi/10.1145/3840416.3840463), Ting-Chun Liu und Leon-Etienne Kühr, Expanded 2026 (ACM).",
       "type_de": "KI-Videoinstallation",
       "type_zh": "人工智慧影像裝置",
@@ -346,7 +354,9 @@
       "links": [
         {
           "label": "Research notes",
-          "url": "https://aprilcoffee.github.io/heat_as_image/index.html"
+          "url": "https://aprilcoffee.github.io/heat_as_image/index.html",
+          "label_zh": "研究筆記",
+          "label_de": "Forschungsnotizen"
         }
       ],
       "credits": "",
@@ -429,7 +439,9 @@
       "links": [
         {
           "label": "Talk recording, 39C3 (media.ccc.de)",
-          "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai"
+          "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai",
+          "label_zh": "講座錄影，39C3（media.ccc.de）",
+          "label_de": "Vortragsaufzeichnung, 39C3 (media.ccc.de)"
         }
       ],
       "credits": "Talk and research: Ting-Chun Liu, Leon-Etienne Kühr\nImages: slides from the talk, 39C3, 2025; photograph of the speakers: still from the recording, media.ccc.de, CC BY 4.0",
@@ -468,7 +480,7 @@
       "materials_zh": "CLIP 分詞器、Stable Diffusion",
       "lead": "Image models do not read words but tokens from a fixed dictionary, and in CLIP's dictionary “giraffe” can be spelled in 51 ways. Given to the model one by one, most spellings still draw a giraffe, while some drift towards an elephant or a horse. A talk and research project on the politics of language hidden in that dictionary.",
       "lead_de": "Bildmodelle lesen keine Wörter, sondern Tokens aus einem festen Wörterbuch, und in CLIPs Wörterbuch lässt sich „giraffe“ auf 51 Arten buchstabieren. Einzeln an das Modell gegeben, zeichnen die meisten Schreibweisen noch eine Giraffe, manche driften zu einem Elefanten oder einem Pferd. Ein Vortrag und Forschungsprojekt über die Sprachpolitik, die in diesem Wörterbuch steckt.",
-      "lead_zh": "圖像模型讀進去的，是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，giraffe 有 51 種拼法。逐一送進模型，大多數仍畫出長頸鹿，有些卻漂向大象或馬。這既是講座，也是一項研究，談這本字典裡藏著的語言政治。"
+      "lead_zh": "圖像模型讀進去的，是一本固定字典裡的詞元（Token）；在 CLIP 的字典裡，「giraffe」有 51 種拼法。逐一送進模型，大多數仍畫出長頸鹿，有些卻漂向大象或馬。這既是講座，也是一項研究，談這本字典裡藏著的語言政治。"
     },
     {
       "slug": "sixteen-tokens-for-a-cave",
@@ -497,7 +509,9 @@
       "links": [
         {
           "label": "Preliminary work in the 39C3 talk, 28:37–32:20 (media.ccc.de)",
-          "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai"
+          "url": "https://media.ccc.de/v/39c3-51-ways-to-spell-the-image-giraffe-the-hidden-politics-of-token-languages-in-generative-ai",
+          "label_zh": "39C3 講座中的初步版本，28:37–32:20（media.ccc.de）",
+          "label_de": "Vorarbeit im 39C3-Vortrag, 28:37–32:20 (media.ccc.de)"
         }
       ],
       "credits": "Artists and developers: Ting-Chun Liu, Leon-Etienne Kühr\nTarget photograph: Stefan Kunze / Unsplash\nFour-image grid, row by row: FLUX.1-dev, Stable Diffusion 3.5 medium, Stable Diffusion XL, Stable Diffusion 1.5",
@@ -560,7 +574,9 @@
       "links": [
         {
           "label": "Kuai Kuai culture",
-          "url": "https://en.wikipedia.org/wiki/Kuai_Kuai_culture"
+          "url": "https://en.wikipedia.org/wiki/Kuai_Kuai_culture",
+          "label_zh": "乖乖文化（維基百科）",
+          "label_de": "Kuai-Kuai-Kultur"
         },
         {
           "label": "Fabian Mosele: Just Jailbreak",
@@ -568,7 +584,9 @@
         },
         {
           "label": "TTXC 2024 (Ministry of Culture)",
-          "url": "https://www.moc.gov.tw/News_Content.aspx?n=105&s=225280"
+          "url": "https://www.moc.gov.tw/News_Content.aspx?n=105&s=225280",
+          "label_zh": "TTXC 2024（文化部）",
+          "label_de": "TTXC 2024 (Kulturministerium Taiwan)"
         }
       ],
       "credits": "Photo: Kito Li",
@@ -834,7 +852,9 @@
         }
       ],
       "type_zh": "音像演出、人工智慧音像演出",
-      "kw_zh": "音像演出、人工智慧音像演出"
+      "kw_zh": "音像演出、人工智慧音像演出",
+      "credits_zh": "表演者：劉庭均",
+      "credits_de": "Performance: Ting-Chun Liu"
     },
     {
       "slug": "beneath",
@@ -906,7 +926,9 @@
       "links": [
         {
           "label": "Open the work (mobile browser)",
-          "url": "https://aprilcoffee.github.io/sun/"
+          "url": "https://aprilcoffee.github.io/sun/",
+          "label_zh": "開啟作品（請用手機瀏覽器）",
+          "label_de": "Arbeit öffnen (mobiler Browser)"
         }
       ],
       "credits": "In memory of Ying Wen, Wang",
@@ -1111,7 +1133,7 @@
       "aliases": [
         "/message-in-a-bottle"
       ],
-      "text_zh": "我一直在想，究竟在臉書上發文的意義是什麼？純然的分享、或想在生命中註記特定事件的發生？有些人不想讓外人了解太多的自己，而選擇極少發文，僅只對自己喜愛的貼文按讚。有些人天天發文，如有說不完的話、滴滴答答的噴濺在社群網絡中。在我的想像中，似乎也沒有一個絕對的答案。在臉書上的文章一篇一篇來去、浮光掠影，真的有人注意過其中的內容嗎？長篇大論與短篇簡談，在表述自我的意義上有沒有任何差別？或是其實這一切都是如此一無所謂，重點則停在發文的瞬間與慾望，所有在臉書貼文大海之上漂流的內容都失了意義。只因有了發文的想法，不需具有發文的內容，千言萬語與一句話的力量在慾望的滿足感上是相同的，都是求得最終在海量的貼文中載浮載沉。\n\n我不禁想像著，能否有個方式去表達一種無以名狀的表述；以一個貼文的形式去訴說「貼文」這件事本身。Thu 20:58:34，短短一行字，在貼文當中不具有任何意義，卻同時達成了「貼文」的這項目的。發文的時間被記錄在文章當中，而不只是臉書內建流動的「32分鐘前」。這篇文章同時具有意義也同時在內文中沒有文字的意義。當有千言萬語想要說，不如說出一席毫無關係意義的話語。\n\n「Mon 01:56:33」僅只是一篇貼文，內文本身註記著自身呱呱墜地的精準時刻。自那時起，它便在網路社群這片汪洋載浮載沉，等待著任何人不經意的拾起。像一封瓶中信，唯瓶身只註記了生產日期，打開瓶子卻是寂靜的空洞，而拾起的人，便不自覺地尋找著故事或事件來填補那項空洞，但內容物對我始終不是絕對。反而是瓶子本身，才是我意圖去形塑的狀態。說來矯情，我當它是一種浪漫，一種自身在海洋中載浮載沉的浪漫。每隔一段時間丟出一個瓶子。好似藉由瓶子本身宣示著身在海中之感嘆，卻也不想就此講死，彷彿仍舊享受著漂泊⋯⋯。",
+      "text_zh": "我一直在想，究竟在臉書上發文的意義是什麼？純然的分享、或想在生命中註記特定事件的發生？有些人不想讓外人了解太多的自己，而選擇極少發文，僅只對自己喜愛的貼文按讚。有些人天天發文，如有說不完的話、滴滴答答的噴濺在社群網路中。在我的想像中，似乎也沒有一個絕對的答案。在臉書上的文章一篇一篇來去、浮光掠影，真的有人注意過其中的內容嗎？長篇大論與短篇簡談，在表述自我的意義上有沒有任何差別？或是其實這一切都是如此一無所謂，重點則停在發文的瞬間與慾望，所有在臉書貼文大海之上漂流的內容都失了意義。只因有了發文的想法，不需具有發文的內容，千言萬語與一句話的力量在慾望的滿足感上是相同的，都是求得最終在海量的貼文中載浮載沉。\n\n我不禁想像著，能否有個方式去表達一種無以名狀的表述；以一個貼文的形式去訴說「貼文」這件事本身。Thu 20:58:34，短短一行字，在貼文當中不具有任何意義，卻同時達成了「貼文」的這項目的。發文的時間被記錄在文章當中，而不只是臉書內建流動的「32分鐘前」。這篇文章同時具有意義也同時在內文中沒有文字的意義。當有千言萬語想要說，不如說出一席毫無關係意義的話語。\n\n「Mon 01:56:33」僅只是一篇貼文，內文本身註記著自身呱呱墜地的精準時刻。自那時起，它便在網路社群這片汪洋載浮載沉，等待著任何人不經意的拾起。像一封瓶中信，唯瓶身只註記了生產日期，打開瓶子卻是寂靜的空洞，而拾起的人，便不自覺地尋找著故事或事件來填補那項空洞，但內容物對我始終不是絕對。反而是瓶子本身，才是我意圖去形塑的狀態。說來矯情，我當它是一種浪漫，一種自身在海洋中載浮載沉的浪漫。每隔一段時間丟出一個瓶子。好似藉由瓶子本身宣示著身在海中之感嘆，卻也不想就此講死，彷彿仍舊享受著漂泊⋯⋯。",
       "text_de": "Was bedeutet es, auf Facebook zu posten? Teilen – oder einen wichtigen Moment im Leben markieren? Manche zeigen wenig von sich, posten selten und „liken“ nur, was ihnen gefällt. Andere posten täglich und verstreuen ihre Gedanken im sozialen Netz. Eine eindeutige Antwort gibt es wohl nicht. Tag für Tag werden Beiträge geteilt und geschrieben – interessiert sich jemand für ihren Inhalt? Macht die Fülle der Worte oder ein fein gewählter Begriff einen Unterschied? Oder geht es nur darum, den Drang zum Posten zu stillen, egal was darin steht? Viele Worte oder ein einziger Satz – alles treibt am Ende auf dem Ozean der Beiträge.\n\nIch frage mich, ob es einen Weg gibt, diesen unsagbaren Zustand auszudrücken: mit einem Beitrag, der vom Posten selbst erzählt. „Thu 20:58:34“ – ein paar Zeichen, die nichts bedeuten und doch genau das Ziel des Postens treffen. Die genaue Uhrzeit steht im Beitrag selbst, nicht das vom System vorgegebene „vor 32 Minuten“. Der Beitrag hat eine Bedeutung und ist zugleich bedeutungslos.\n\n„Mon 01:56:23“ ist nur ein Beitrag, dessen Inhalt den Moment seiner Entstehung festhält. Von diesem Augenblick an treibt er auf dem Ozean der sozialen Medien und wartet darauf, zufällig aufgelesen zu werden. Wie eine Flaschenpost – nur dass auf dem Etikett ihr Geburtsdatum steht. Öffnet man die Flasche, ist sie leer, und wer sie findet, füllt die Leere mit einer eigenen Geschichte. Der Inhalt ist für mich nicht entscheidend; die Flasche selbst ist der Zustand, den ich ausdrücken will.",
       "type_de": "Netzkunst, soziale Medien",
       "type_zh": "網路藝術、社群媒體",
@@ -1217,7 +1239,7 @@
       "type_de": "Lichtinstallation",
       "type_zh": "燈光裝置",
       "materials_de": "7-Segment-Leuchten, Lichtstativ, Winkelstahl, selbst entworfene Platine",
-      "materials_zh": "七段顯示燈、燈架、角鋼、自製電路板",
+      "materials_zh": "七段顯示器、燈架、角鋼、自製電路板",
       "tags": [
         "light installation",
         "seven-segment display",
@@ -1342,7 +1364,9 @@
       "kw": "Performance",
       "kw_de": "Performance",
       "kw_zh": "表演",
-      "size": "wide"
+      "size": "wide",
+      "credits_zh": "表演者：劉庭均",
+      "credits_de": "Performance: Ting-Chun Liu"
     },
     {
       "slug": "hyper-link-into-image",
@@ -1595,7 +1619,7 @@
       "summary_zh": "圖像生成時，模型到底讀到了什麼？它的詞元字典裡有什麼？我們如何透過操作詞元，理解圖像生成的邏輯，並建構任何提示詞都做不出來的圖像？",
       "text": "This workshop guides participants through tokenization: the underlying mechanism by which LLMs digest and operate with language. Tokens are subword units designed to pack semantic meaning into calculable units, yet these compressed units also carry semantic and political meanings of their own. They decide which words stay whole, which get broken apart, and which languages are cut into more pieces than others. Participants look inside the vocabularies of open language models, run their own texts in different languages through them, and search for strange tokens left behind by the training data. The same tokens steer image models like Stable Diffusion. By feeding models tokens directly, we make images no written prompt could reach. The results may seem trivial, but they show how a machine has to break language apart before it can work with it, and whose language it was built around.\n\nThe workshop grows out of the talk 51 Ways to Spell the Image Giraffe (39C3) and uses a small toolkit in the browser. No programming experience is needed.\n\n# What is a token?\n\nParticipants type sentences in different languages and watch them fall apart. The model receives only numbers: “what is tokenization?” arrives as 49406, 768, 533, 32634, 10847, 286, 49407, and each number stands for a list of 768 values, an embedding. Common English words, brand names and hashtags are single entries; “schnitzel” takes two pieces, “Kaffee” three, a Chinese name nine raw bytes. Many emojis have no entry of their own and are spelled from byte fragments as well. Who the dictionary was written for shows in what each language costs.\n\n# The token dictionary\n\nThe whole dictionary can be searched. Inside “giraffe” hide many pieces that are entries of their own, from gira and ffe down to single letters, and they can be put together in 51 different ways. Normally the tokenizer always picks the same one.\n\n# Prompting with numbers\n\nWith an image generator patched to accept token IDs directly (SDXL Turbo), participants skip the tokenizer and choose the cut themselves: giraffe as one token, as gira + ffe, or as gi + ra + ff + e, each a prompt of its own. Most spellings still give a giraffe; some give an animal that does not exist.\n\n# Rebuilding an image\n\nThe last exercise goes the other way: starting from a photo, a genetic algorithm breeds sequences of 16 tokens until CLIP finds them close to the picture. The result reads like noise, yet an image generator can paint the photo back from it. What comes out shows what the machine kept, and what it never had a word for.",
       "text_de": "Dieser Workshop führt die Teilnehmenden durch die Tokenisierung: den grundlegenden Mechanismus, mit dem große Sprachmodelle (LLMs) Sprache aufnehmen und verarbeiten. Tokens sind Teilworteinheiten, die Bedeutung in berechenbare Einheiten packen sollen, doch diese verdichteten Einheiten tragen auch eigene semantische und politische Bedeutungen. Sie entscheiden, welche Wörter ganz bleiben, welche zerlegt werden und welche Sprachen in mehr Stücke geschnitten werden als andere. Die Teilnehmenden schauen in die Vokabulare offener Sprachmodelle, schicken eigene Texte in verschiedenen Sprachen hindurch und suchen nach seltsamen Tokens, die die Trainingsdaten hinterlassen haben. Dieselben Tokens steuern auch Bildmodelle wie Stable Diffusion. Indem wir Modelle direkt mit Tokens füttern, entstehen Bilder, die kein geschriebener Prompt erreichen könnte. Die Ergebnisse mögen banal wirken, doch sie zeigen, wie eine Maschine Sprache zerlegen muss, bevor sie damit arbeiten kann, und um wessen Sprache herum sie gebaut wurde.\n\nDer Workshop geht aus dem Vortrag 51 Ways to Spell the Image Giraffe (39C3) hervor und arbeitet mit einem kleinen Toolkit im Browser. Programmiererfahrung ist nicht nötig.\n\n# Was ist ein Token?\n\nDie Teilnehmenden tippen Sätze in verschiedenen Sprachen ein und sehen zu, wie sie zerfallen. Das Modell bekommt nur Nummern: „what is tokenization?“ kommt als 49406, 768, 533, 32634, 10847, 286, 49407 an, und jede Nummer steht für eine Liste aus 768 Werten, ein Embedding. Gängige englische Wörter, Markennamen und Hashtags sind einzelne Einträge; „Schnitzel“ braucht zwei Stücke, „Kaffee“ drei, ein chinesischer Name neun rohe Bytes. Viele Emojis haben keinen eigenen Eintrag und werden ebenfalls aus Byte-Fragmenten zusammengesetzt. Für wen das Wörterbuch geschrieben wurde, zeigt sich daran, was jede Sprache kostet.\n\n# Das Token-Wörterbuch\n\nDas ganze Wörterbuch lässt sich durchsuchen. In „giraffe“ stecken viele Stücke, die eigene Einträge sind, von gira und ffe bis zu einzelnen Buchstaben, und sie lassen sich auf 51 verschiedene Arten zusammensetzen. Normalerweise wählt der Tokenizer immer dieselbe.\n\n# Prompten mit Zahlen\n\nMit einem Bildgenerator, der so angepasst ist, dass er Token-IDs direkt annimmt (SDXL Turbo), überspringen die Teilnehmenden den Tokenizer und wählen den Schnitt selbst: giraffe als ein Token, als gira + ffe oder als gi + ra + ff + e, jede Schreibweise ein eigener Prompt. Die meisten ergeben noch eine Giraffe, manche ein Tier, das es nicht gibt.\n\n# Ein Bild wieder aufbauen\n\nDie letzte Übung geht den umgekehrten Weg: Ausgehend von einem Foto züchtet ein genetischer Algorithmus Folgen aus 16 Tokens, bis CLIP sie nah am Bild findet. Das Ergebnis liest sich wie Rauschen, und doch kann ein Bildgenerator das Foto daraus zurückmalen. Was herauskommt, zeigt, was die Maschine behalten hat und wofür sie nie ein Wort hatte.",
-      "text_zh": "這個工作坊帶參與者認識分詞（Tokenization）：大型語言模型消化並處理語言的底層機制。詞元（Token）是次詞單位，設計來把語意壓縮成可以計算的單位，但這些壓縮過的單位本身也帶著語意與政治意涵。它們決定哪些字保持完整、哪些被拆開，又有哪些語言被切得比別的語言更碎。參與者打開開源語言模型的詞彙表，把自己用不同語言寫的文字送進去，並尋找訓練資料留下的奇怪詞元。同樣的詞元也操控著 Stable Diffusion 這類圖像模型。直接把詞元餵給模型，我們能做出任何文字提示詞都到不了的圖像。結果看起來也許微不足道，卻顯示機器在處理語言之前必須先把語言拆開，也顯示它是圍繞著誰的語言打造的。\n\n工作坊延續在 39C3 發表的講座〈51 Ways to Spell the Image Giraffe〉，使用一套在瀏覽器裡操作的小工具。不需要寫程式的經驗。\n\n# 什麼是詞元\n\n參與者用不同語言輸入句子，看它們被拆開。模型只收到編號：「what is tokenization?」送進去時是 49406、768、533、32634、10847、286、49407，每個編號再對應到一串 768 個數值的嵌入向量（Embedding）。常見的英文字、品牌名稱和主題標籤都是單一條目；「schnitzel（炸肉排）」要拆成兩個詞元，「Kaffee（咖啡）」要三個，一個中文名字則被拆成九個原始位元組。許多表情符號也沒有自己的條目，同樣由位元組碎片拼成。這本字典是為誰寫的，從每種語言要付出多少詞元就看得出來。\n\n# 詞元字典\n\n整本字典都能搜尋。「giraffe」裡藏著許多本身就是條目的碎片，從 gira、ffe 一直到單一字母，能拼出 51 種不同的組合。平常分詞器永遠只選同一種。\n\n# 用數字寫提示詞\n\n工作坊使用一個改寫過的圖像生成器（SDXL Turbo），讓它直接接收詞元編號。參與者跳過分詞器，自己決定怎麼切：一整個 giraffe、gira + ffe，或 gi + ra + ff + e，每一種都是一個獨立的提示詞。多數拼法仍然畫出長頸鹿，有些卻畫出世上不存在的動物。\n\n# 重建一張圖\n\n最後一個練習反過來做：從一張照片出發，用遺傳演算法培育 16 個詞元長的序列，直到 CLIP 認為它們和照片夠接近。結果讀起來像雜訊，圖像生成器卻能從中把照片畫回來。畫出來的東西，顯示了機器留下了什麼，又有什麼是它從來沒有詞可以形容的。",
+      "text_zh": "這個工作坊帶參與者認識分詞（Tokenization）：大型語言模型消化並處理語言的底層機制。詞元（Token）是次詞單位，設計來把語意壓縮成可以計算的單位，但這些壓縮過的單位本身也帶著語意與政治意涵。它們決定哪些字保持完整、哪些被拆開，又有哪些語言被切得比別的語言更碎。參與者打開開源語言模型的詞彙表，把自己用不同語言寫的文字送進去，並尋找訓練資料留下的奇怪詞元。同樣的詞元也操控著 Stable Diffusion 這類圖像模型。直接把詞元餵給模型，我們能做出任何文字提示詞都到不了的圖像。結果看起來也許微不足道，卻顯示機器在處理語言之前必須先把語言拆開，也顯示它是圍繞著誰的語言打造的。\n\n工作坊延續在 39C3 發表的講座〈51 Ways to Spell the Image Giraffe〉，使用一套在瀏覽器裡操作的小工具。不需要寫程式的經驗。\n\n# 什麼是詞元？\n\n參與者用不同語言輸入句子，看它們被拆開。模型只收到編號：「what is tokenization?」送進去時是 49406、768、533、32634、10847、286、49407，每個編號再對應到一串 768 個數值的嵌入向量（Embedding）。常見的英文字、品牌名稱和主題標籤都是單一條目；「schnitzel（炸肉排）」要拆成兩個詞元，「Kaffee（咖啡）」要三個，一個中文名字則被拆成九個原始位元組。許多表情符號也沒有自己的條目，同樣由位元組碎片拼成。這本字典是為誰寫的，從每種語言要付出多少詞元就看得出來。\n\n# 詞元字典\n\n整本字典都能搜尋。「giraffe」裡藏著許多本身就是條目的碎片，從 gira、ffe 一直到單一字母，能拼出 51 種不同的組合。平常分詞器永遠只選同一種。\n\n# 用數字寫提示詞\n\n工作坊使用一個改寫過的圖像生成器（SDXL Turbo），讓它直接接收詞元編號。參與者跳過分詞器，自己決定怎麼切：一整個 giraffe、gira + ffe，或 gi + ra + ff + e，每一種都是一個獨立的提示詞。多數拼法仍然畫出長頸鹿，有些卻畫出世上不存在的動物。\n\n# 重建一張圖\n\n最後一個練習反過來做：從一張照片出發，用遺傳演算法培育 16 個詞元長的序列，直到 CLIP 認為它們和照片夠接近。結果讀起來像雜訊，圖像生成器卻能從中把照片畫回來。畫出來的東西，顯示了機器留下了什麼，又有什麼是它從來沒有詞可以形容的。",
       "held": "16 January 2026 · KISDtalk, KISD Köln International School of Design, Cologne\n7 May 2026 · mtrail Ausbildungscamp, Lindau",
       "held_de": "16. Januar 2026 · KISDtalk, KISD Köln International School of Design, Köln\n7. Mai 2026 · mtrail Ausbildungscamp, Lindau",
       "held_zh": "2026 年 1 月 16 日 · KISDtalk，科隆國際設計學院（KISD），科隆\n2026 年 5 月 7 日 · mtrail 培訓營（Ausbildungscamp），林道",
@@ -1794,7 +1818,7 @@
           },
           {
             "year": "2025",
-            "text": "Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as Generative Image Making",
+            "text": "Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as (Generative) Image Making",
             "url": "https://www.fiff.de/weizenbaum-preise/studienpreis/",
             "text_zh": "Weizenbaum 學位論文獎（Weizenbaum-Studienpreis），FIfF e.V.（資訊工作者和平與社會責任論壇）。研究所論文〈Heat as (Generative) Image Making〉"
           }
@@ -2264,7 +2288,7 @@
           }
         ],
         "title_de": "Publikationen & Texte",
-        "title_zh": "出版與寫作"
+        "title_zh": "出版與書寫"
       },
       {
         "title": "Education",
@@ -2344,7 +2368,7 @@
             "year": "2018",
             "text": "Undefined Senses – That Party Looks So “Pa”, Huashan 1914 Creative Park, Taipei",
             "url": "",
-            "text_zh": "登出台北（Undefined Senses）：That Party Looks So “Pa”，華山1914文化創意產業園區，台北"
+            "text_zh": "登出台北（Undefined Senses）：That Party Looks So 「Pa」，華山1914文化創意產業園區，台北"
           },
           {
             "year": "2017",

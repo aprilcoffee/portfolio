@@ -107,7 +107,7 @@ Organisers', institutions' and publishers' pages for entries in the CV (About pa
 **Awards & Fellowships**
 
 - 2026 Fellowship für Innovationen in der digitalen Hochschullehre Thüringen, Stifterverband. Project “Lokale KI-Anwendung im Bewegtbild-Studio” (Local AI Application in the Moving-Image Studio), until 2027: https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu
-- 2025 Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as Generative Image Making: https://www.fiff.de/weizenbaum-preise/studienpreis/
+- 2025 Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as (Generative) Image Making: https://www.fiff.de/weizenbaum-preise/studienpreis/
 
 **Exhibitions**
 
