@@ -662,6 +662,19 @@ LAYOUT_PICK = ('(function(){var v=["base","a","b"],l=null;try{var m=/[?&]layout=
                'localStorage.setItem("layout",l)}catch(e){l="base"}document.documentElement.setAttribute("data-layout",l)})()')
 
 
+def page_type(path):
+    """home, works, work, workshops, workshop, about, blog, post, friends, legal or other: <body data-page>, for the layout variants"""
+    parts = [x for x in path.strip("/").split("/") if x]
+    if parts and parts[0] in ("de", "zh"):
+        parts = parts[1:]
+    if not parts:
+        return "home"
+    one = {"works": ("works", "work"), "workshops": ("workshops", "workshop"), "blog": ("blog", "post")}
+    if parts[0] in one:
+        return one[parts[0]][len(parts) > 1]
+    return {"about": "about", "friends": "friends", "impressum": "legal", "datenschutz": "legal"}.get(parts[0], "other")
+
+
 def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld=None, full=False, section="",
            alts=None, content_lang=None, og_title=None):
     """lang: language of the interface; content_lang: of the page text (a Chinese post in the English frame);
@@ -727,7 +740,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
 <link rel="stylesheet" href="{css_b}">
 {ld}
 </head>
-<body>
+<body data-page="{ptype}">
 <header class="side" id="side"{side_lang}>
   <div class="side-head">
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
@@ -757,7 +770,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
            locale=LOCALE[lang] if not content_lang else ("zh_TW" if content_lang.startswith("zh") else LOCALE[lang]),
            t=esc(page_title), ot=esc(og_title or page_title), d=esc(desc or tr(S, "description", lang)), name=esc(S["name"]), zh=esc(S.get("name_zh", "")),
            c=esc(canonical), hreflang=hreflang, ogt=og_type, img=esc(image), icon=versioned("assets/favicon-32.png"), ico=versioned("favicon.ico"), touch=versioned("assets/apple-touch-icon.png"), manifest=url("site.webmanifest"),
-           css=versioned("assets/style.css"), css_a=versioned("assets/layout-a.css"), css_b=versioned("assets/layout-b.css"), js_a=versioned("assets/layout-a.js"), js_b=versioned("assets/layout-b.js"), pick=LAYOUT_PICK, fonts=versioned("assets/fonts/fonts.css"), fonts_g=versioned("assets/fonts/fonts-google.css"), font_r=url("assets/fonts/Minipax-Regular.woff2"), font_b=url("assets/fonts/Minipax-Bold.woff2"), js=versioned("assets/site.js"), fx=versioned("assets/effects.js"), feed=url("blog/feed.xml"),
+           ptype=page_type(path), css=versioned("assets/style.css"), css_a=versioned("assets/layout-a.css"), css_b=versioned("assets/layout-b.css"), js_a=versioned("assets/layout-a.js"), js_b=versioned("assets/layout-b.js"), pick=LAYOUT_PICK, fonts=versioned("assets/fonts/fonts.css"), fonts_g=versioned("assets/fonts/fonts-google.css"), font_r=url("assets/fonts/Minipax-Regular.woff2"), font_b=url("assets/fonts/Minipax-Bold.woff2"), js=versioned("assets/site.js"), fx=versioned("assets/effects.js"), feed=url("blog/feed.xml"),
            img_meta=('<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">\n' % (img_w, img_h)) if img_w else "",
            locale_alt="".join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[l] for l in (alts or {}) if l != lang),
            fb=('<meta property="fb:app_id" content="%s">\n' % esc(S["fb_app_id"])) if S.get("fb_app_id") else "",
