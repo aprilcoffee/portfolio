@@ -2,7 +2,7 @@
    Catalogue variant: regroups the work and workshop pages into a head strip (.a-head: title | lead | data),
    a first plate (.a-hero, still inside a .plates box so site.js keeps click-to-enlarge), the text column and the
    other plates; on workshop pages the text is grouped by its sub-headings (.a-sec) so they can sit in the margin.
-   Keeps the text column sticky only when it fits in the window. No visible text is added. */
+   Upcoming rows get a year column; the work page title gets one grey line from its own data. */
 (function () {
   if (document.documentElement.dataset.layout !== "a") return;
   var root = document.documentElement, page = document.body && document.body.getAttribute("data-page");
@@ -17,6 +17,17 @@
   var bar = document.getElementById("side");
   function setTop() { if (bar) root.style.setProperty("--a-top", (bar.offsetHeight + 16) + "px"); }
   setTop();
+
+  // upcoming dates (home, talks page), as on annaridler.com/upcoming: the year in its own column, then a grey
+  // line with day, month and kind, then the description
+  Array.prototype.forEach.call(document.querySelectorAll("#upcoming .ev-list .cv-row, .home-news .ev-list .cv-row"), function (row) {
+    var when = child(row, ".when"), desc = when && when.nextElementSibling;
+    if (!when || !desc) return;
+    var year = child(when, "small"), kind = child(desc, ".kind");
+    if (year) { year.classList.add("a-year"); row.insertBefore(year, when); }
+    if (kind) when.appendChild(kind);
+    row.classList.add("a-ev");
+  });
 
   if (page !== "work" && page !== "workshop") {
     window.addEventListener("resize", setTop);
@@ -33,6 +44,17 @@
   if (meta) m.appendChild(meta);
   var tool = child(info, ".shop-tool");
   if (tool) m.appendChild(tool);
+  // work pages: one grey line under the title, "type, year", made from the first two rows of the data table
+  // (philippschmitt.com); those two rows then leave the table, unless nothing else would be left in it
+  if (page === "work" && meta) {
+    var dd = meta.querySelectorAll(":scope > dd"), dt = meta.querySelectorAll(":scope > dt");
+    if (dd.length >= 2 && dt.length >= 2) {
+      var line = el("p", "a-line");
+      line.textContent = dd[1].textContent + (/^zh/.test(root.lang) ? "，" : ", ") + dd[0].textContent;
+      t.appendChild(line);
+      if (dd.length > 2) [dt[0], dd[0], dt[1], dd[1]].forEach(function (x) { x.classList.add("a-dup"); });
+    }
+  }
   head.appendChild(t);
   if (lead) head.appendChild(l);
   if (m.children.length) head.appendChild(m);
@@ -46,6 +68,10 @@
   } else if (plates && !plates.children.length) plates.remove();
   if (!art.querySelector(".plates")) art.classList.add("a-noplates");
 
+  // credits read as a short section (label over a hairline, then the text), open from the start; still a toggle
+  var credits = child(art, "details.credits");
+  if (credits) credits.open = true;
+
   // workshop text: one group per sub-heading
   if (page === "workshop") {
     var prose = child(info, ".prose");
@@ -58,21 +84,5 @@
     }
   }
 
-  // the text column sticks beside the pictures; when it is taller than the window it scrolls until its end is
-  // in view and then stays (a negative top), so no empty strip opens beside a long run of pictures
-  function stick() {
-    setTop();
-    info.classList.remove("a-stick");
-    info.style.removeProperty("top");
-    if (page !== "work" || window.innerWidth < 1025) return;
-    var top = (bar ? bar.offsetHeight : 0) + 16;
-    var pics = art.querySelectorAll(".plates"), h = 0;
-    for (var i = 0; i < pics.length; i++) h += pics[i].offsetHeight;
-    if (h < info.offsetHeight + 120) return;
-    info.classList.add("a-stick");
-    info.style.top = Math.min(top, window.innerHeight - info.offsetHeight - 32) + "px";
-  }
-  stick();
-  window.addEventListener("load", stick);
-  window.addEventListener("resize", stick);
+  window.addEventListener("resize", setTop);
 })();
