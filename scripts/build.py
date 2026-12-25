@@ -302,7 +302,7 @@ for _it in D["works"] + D.get("performances", []):
         VIDEO_THUMBS.setdefault(_v[1], _t)
 
 
-def embed(u, thumb="", title=""):
+def embed(u, thumb="", title="", lang="en"):
     v = video_id(u)
     if not v:
         return ""
@@ -316,9 +316,9 @@ def embed(u, thumb="", title=""):
         thumb = ("https://vumbnail.com/%s.jpg" % vid if kind == "vimeo"
                  else "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid)
     # A thumbnail that swaps itself for the player on click keeps pages light.
-    return ('<button class="embed lite" type="button" data-src="%s" aria-label="Play video%s">'
+    return ('<button class="embed lite" type="button" data-src="%s" aria-label="%s%s">'
             '%s<span class="play" aria-hidden="true"></span></button>') % (
-        esc(src), esc(": " + title) if title else "", img(thumb, 1280, title))
+        esc(src), esc(UI[lang]["play"]), esc((": " if lang != "zh" else "：") + title) if title else "", img(thumb, 1280, title))
 
 
 def clip(c, title=""):
@@ -512,7 +512,7 @@ UI = {
         "sitemap": "Site map", "sitemap_lead": "Every page of this website.",
         "sitemap_desc": "Site map of the website of %s: works and performances, talks and workshops, about, blog.",
         "Year": "Year", "Status": "Status", "Type": "Type", "Materials": "Materials", "Dimensions": "Dimensions", "Duration": "Duration", "Setup": "Setup", "With": "With", "Shown": "Shown", "Link": "Link", "Links": "Links", "Credits": "Credits",
-        "work_desc": "%s (%s), %s by %s.", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
+        "work_desc": "%s (%s), %s by %s.", "play": "Play video", "main_nav": "Main", "cv_label": "CV", "work": "work", "work_with": "with %s", "show_all": "Show all (%d)", "event": "Event page", "held": "Sessions", "workshop": "Workshop", "tool": "Open the workshop tool ↗", "tool_dl": "Download the workshop tool ↓",
         "perf_title": "Performance archive",
         "watch": "Watch on %s ↗",
         "about": "About",
@@ -548,7 +548,7 @@ UI = {
         "sitemap": "Seitenübersicht", "sitemap_lead": "Alle Seiten dieser Website.",
         "sitemap_desc": "Seitenübersicht der Website von %s: Arbeiten und Performances, Vorträge und Workshops, Über mich, Blog.",
         "Year": "Jahr", "Status": "Status", "Type": "Art", "Materials": "Material", "Dimensions": "Maße", "Duration": "Dauer", "Setup": "Technik", "With": "Mit", "Shown": "Gezeigt", "Link": "Link", "Links": "Links", "Credits": "Credits",
-        "work_desc": "%s (%s), %s von %s.", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
+        "work_desc": "%s (%s), %s von %s.", "play": "Video abspielen", "main_nav": "Hauptmenü", "cv_label": "Lebenslauf", "work": "Arbeit", "work_with": "mit %s", "show_all": "Alle anzeigen (%d)", "event": "Veranstaltung", "held": "Termine", "workshop": "Workshop", "tool": "Workshop-Tool öffnen ↗", "tool_dl": "Workshop-Tool herunterladen ↓",
         "perf_title": "Performance-Archiv",
         "watch": "Auf %s ansehen ↗",
         "about": "Über mich",
@@ -584,7 +584,7 @@ UI = {
         "sitemap": "網站地圖", "sitemap_lead": "這個網站的所有頁面。",
         "sitemap_desc": "%s網站的網站地圖：創作計畫與表演、講座、工作坊與書寫、關於、部落格。",
         "Year": "年份", "Status": "狀態", "Type": "類型", "Materials": "媒材", "Dimensions": "尺寸", "Duration": "長度", "Setup": "技術需求", "With": "合作", "Shown": "展演", "Link": "連結", "Links": "連結", "Credits": "工作人員與致謝",
-        "work_desc": "%s（%s），%s，%s。", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
+        "work_desc": "《%s》（%s），%s，%s。", "play": "播放影片", "main_nav": "主選單", "cv_label": "經歷", "work": "作品", "work_with": "與 %s 合作", "show_all": "顯示全部（%d）", "event": "活動頁面", "held": "場次", "workshop": "工作坊", "tool": "開啟工作坊工具 ↗", "tool_dl": "下載工作坊工具 ↓",
         "perf_title": "表演紀錄",
         "watch": "在 %s 觀看 ↗",
         "about": "關於",
@@ -746,7 +746,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="{menu}" aria-expanded="false">{menu}</button>
   </div>
-  <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
+  <nav class="nav" id="nav" aria-label="{main_nav}">{nav}</nav>
   <nav class="langs" aria-label="{language}">{switch}</nav>
 </header>
 <main class="main{full}" id="main">
@@ -775,7 +775,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
            locale_alt="".join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[l] for l in (alts or {}) if l != lang),
            fb=('<meta property="fb:app_id" content="%s">\n' % esc(S["fb_app_id"])) if S.get("fb_app_id") else "",
            ga=ga, ld=ld_tag, home=url(LP[lang]), imp=url("impressum/"), dsg=url("datenschutz/"), nav=nav, foot_nav=foot_nav, more=u["more"], switch=switch,
-           menu=u["menu"], language=u["language"], privacy=u["privacy"], email=esc(S.get("email_alt") or S["email"]), links=links,
+           menu=u["menu"], main_nav=u["main_nav"], language=u["language"], privacy=u["privacy"], email=esc(S.get("email_alt") or S["email"]), links=links,
            year=datetime.date.today().year, full=" full" if full else "", body=body,
            # German pages: a one-time notice that parts of the translation were made with AI (assets/site.js shows it)
            mt='<div class="mt-note" id="mtNote" role="status" hidden><p>%s<span lang="en">%s</span></p><button type="button">%s</button></div>' % (
@@ -816,11 +816,18 @@ def webpage_ld(kind, path, name, desc, lang, tags):
             "about": {"@type": "Person", "name": S["name"], "url": abs_url(LP[lang])}}
 
 
+def link_label(l, lang):
+    """A work's link: its label in the page language (label_de/_zh), else the English label marked lang="en"."""
+    own = l.get("label_" + lang) if lang != "en" else l.get("label")
+    t = esc(own or l.get("label") or l["url"])
+    return a(l["url"], t if own or lang == "en" else '<span lang="en">%s</span>' % t)
+
+
 def work_alt(w, lang, k=0, n=0):
     """Alt text of a work's image: what it is and who made it, plus its place among the work's images."""
     u = UI[lang]
     t = (u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", lang) or u["work"], lname(lang))).rstrip(".。")
-    return "%s (%d/%d)" % (t, k, n) if n > 1 else t
+    return ("%s（%d/%d）" if lang == "zh" else "%s (%d/%d)") % (t, k, n) if n > 1 else t
 
 
 def work_card(w, lang, kw=False):
@@ -1007,13 +1014,13 @@ for L in LANGS:
         rows = [(u["Year"], esc(w.get("year"))), (u["Status"], esc(tr(w, "status", L))), (u["Type"], esc(tr(w, "type", L))),
                 (u["Materials"], esc(tr(w, "materials", L))), (u["Dimensions"], esc(tr(w, "dimensions", L))),
                 (u["Duration"], esc(tr(w, "duration", L))), (u["Setup"], esc(tr(w, "setup", L))), (u["With"], esc(w.get("collaborators")))]
-        wl = [a(l["url"], esc(l.get("label") or l["url"])) for l in w.get("links", []) if l.get("url")]
+        wl = [link_label(l, L) for l in w.get("links", []) if l.get("url")]
         rows.append((u["Links"] if len(wl) > 1 else u["Link"], " · ".join(wl)))
         # images in three levels of importance (work_img): full width, two to a row, three to a row. Pictures keep
         # their proportions: in a row they share one height, so nothing is cropped and nothing is squeezed into columns.
         # Without a video the first image is full width unless it says otherwise.
         parts = [work_img(x) for x in w.get("images", [])]
-        plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"]) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
+        plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"], L) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
         n_ims = len(parts)
 
@@ -1052,7 +1059,7 @@ for L in LANGS:
         if w.get("versions"):
             secs = []
             for v in w["versions"]:
-                vl = [a(l["url"], esc(l.get("label") or l["url"])) for l in v.get("links", []) if l.get("url")]
+                vl = [link_label(l, L) for l in v.get("links", []) if l.get("url")]
                 vrows = [(u["Year"], esc(v.get("year"))), (u["Type"], esc(v.get("type"))), (u["Materials"], esc(v.get("materials"))),
                          (u["Shown"], "".join('<span class="sh">%s</span>' % esc(x) for x in v.get("shown", []))),
                          (u["Links"] if len(vl) > 1 else u["Link"], " · ".join(vl))]
@@ -1067,7 +1074,7 @@ for L in LANGS:
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), txt,
             plates,
-            '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(w["credits"])) if w.get("credits") else "",
+            '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(tr(w, "credits", L)) if L == "en" or w.get("credits_" + L) else '<span lang="en">%s</span>' % esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
         # the description names the artist in full, then the work's own text
@@ -1142,7 +1149,7 @@ for L in LANGS:
             secs.append((texts.count('class="cv-row'), '<section class="cv-sec" id="texts"><h2>%s</h2><div>%s</div></section>' % (esc(u["press_groups"]["read"]), texts)))
     cv = "".join(h for _, h in secs)  # one column, section after section (the list of sections sits on the left)
     cv = '<div class="cv">%s</div>' % cv
-    cv_nav = '<nav class="cv-nav mono" aria-label="CV">%s</nav>' % "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps)
+    cv_nav = '<nav class="cv-nav mono" aria-label="%s">%s</nav>' % (esc(u["cv_label"]), "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps))
 
     bio = tr(D["about"], "bio", L)
     more = tr(D["about"], "text", L)  # the longer text under the bio (the bio alone stays the page description)

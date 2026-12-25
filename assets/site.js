@@ -92,9 +92,10 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.tabIndex = -1;
-    box.innerHTML = '<button type="button" class="zoom-x" aria-label="Close">×</button>' +
-      (pics.length > 1 ? '<button type="button" class="zoom-prev" aria-label="Previous">‹</button>' +
-        '<button type="button" class="zoom-next" aria-label="Next">›</button>' : '');
+    var zl = { zh: ['關閉', '上一張', '下一張'], de: ['Schließen', 'Zurück', 'Weiter'] }[(document.documentElement.lang || 'en').slice(0, 2)] || ['Close', 'Previous', 'Next'];
+    box.innerHTML = '<button type="button" class="zoom-x" aria-label="' + zl[0] + '">×</button>' +
+      (pics.length > 1 ? '<button type="button" class="zoom-prev" aria-label="' + zl[1] + '">‹</button>' +
+        '<button type="button" class="zoom-next" aria-label="' + zl[2] + '">›</button>' : '');
     box.appendChild(big);
     document.body.appendChild(box);
     var show = function (i) {
