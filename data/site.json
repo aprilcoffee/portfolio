@@ -335,20 +335,22 @@
       "cover": "images/wix/4eb1dd_89bed6e0c0da46979abc1b61f04b44e8~mv2.webp",
       "images": [
         "images/wix/4eb1dd_20873178ecfb4f7f86b189d0a2ff36e4~mv2.webp | wide",
+        "---",
         "images/wix/4eb1dd_89bed6e0c0da46979abc1b61f04b44e8~mv2.webp",
         "images/wix/4eb1dd_5464846d68fc4be2beb995b69036c3b5~mv2.webp",
         "images/wix/4eb1dd_330fa732d1754416b4f78a19fbe44227~mv2.webp",
         "images/wix/4eb1dd_01cbb15d36604cb2926fd47a16d83672~mv2.webp",
         "images/wix/4eb1dd_429853f4003e43c8977ee4f09b855bc1~mv2.webp",
         "images/wix/4eb1dd_4ff189789ac14a5bb265273066f1fe33~mv2.webp",
-        "images/wix/4eb1dd_67f954e444864c7a83de013aa0743842~mv2.webp | wide",
         {
           "src": "images/latent-heat/system-diagram.webp",
           "wide": true,
           "alt": "System diagram: a thermal camera films the RTX 4090; a phone sends the image by NDI to StreamDiffusion in TouchDesigner; Python handles temperature control, voice and scene control; Processing drives the LED panel",
           "alt_de": "Systemdiagramm: Eine Wärmebildkamera filmt die RTX 4090; ein Smartphone sendet das Bild per NDI an StreamDiffusion in TouchDesigner; Python übernimmt Temperatursteuerung, Stimme und Szenensteuerung; Processing steuert das LED-Panel",
           "alt_zh": "系統圖：熱像儀拍攝 RTX 4090，手機把影像經 NDI 傳到 TouchDesigner 裡的 StreamDiffusion；Python 負責溫度控制、語音與場景控制；Processing 輸出到 LED 面板"
-        }
+        },
+        "---",
+        "images/wix/4eb1dd_67f954e444864c7a83de013aa0743842~mv2.webp | wide"
       ],
       "video": "https://vimeo.com/1255518485",
       "links": [
@@ -360,13 +362,13 @@
         }
       ],
       "credits": "",
-      "text": "Latent Heat Generation is an artistic research project investigating the hidden material infrastructures of AI systems through thermal imaging feedback loops, creating real-time feedback where computational waste heat becomes generative material for AI imagery. Developed from the vantage point of a Taiwanese artist, the work emerges from a personal dilemma: being limited by computational power while simultaneously being connected to the very infrastructure that enables AI development globally.\n\nThe installation reveals multiple forms of generation: thermal energy production, AI image creation, semiconductor manufacturing generations, and generational politics of technological dependency. A thermal camera films the working graphics card, and its live image is streamed into Stable Diffusion as the base image of an image-to-image process; the temperature itself is not read as input to the image; a Python script controls it. This creates recursive loops where GPUs examine their own material conditions through heat visualization.\n\nThe thermal investigation reveals how computational heat carries signatures of global manufacturing dependencies, questioning the apparent immateriality of digital processes by making visible the energy transformations and geopolitical relationships embedded within AI systems.",
+      "text": "Latent Heat Generation is an artistic research project investigating the hidden material infrastructures of AI systems through thermal imaging feedback loops, creating real-time feedback where computational waste heat becomes generative material for AI imagery. Developed from the vantage point of a Taiwanese artist, the work emerges from a personal dilemma: being limited by computational power while simultaneously being connected to the very infrastructure that enables AI development globally.\n\n---\n\nThe installation reveals multiple forms of generation: thermal energy production, AI image creation, semiconductor manufacturing generations, and generational politics of technological dependency. A thermal camera films the working graphics card, and its live image is streamed into Stable Diffusion as the base image of an image-to-image process; the temperature itself is not read as input to the image; a Python script controls it. This creates recursive loops where GPUs examine their own material conditions through heat visualization.\n\n---\n\nThe thermal investigation reveals how computational heat carries signatures of global manufacturing dependencies, questioning the apparent immateriality of digital processes by making visible the energy transformations and geopolitical relationships embedded within AI systems.",
       "hidden": false,
       "aliases": [
         "/works/latent-heat-generation"
       ],
-      "text_zh": "《Latent Heat Generation》是一項藝術研究計畫，以熱影像的回授（Feedback）迴圈追問人工智慧背後的物質基礎設施：運算排出的廢熱，在即時的迴圈中成為生成圖像的素材。計畫源自身為台灣藝術家的一個兩難，手邊的運算能力始終不足，卻又與支撐全球人工智慧發展的那套基礎設施緊密相連。\n\n作品名稱裡的 generation 同時有幾層意思：熱能的產生、圖像的生成、半導體製程的世代，以及技術依賴一代接著一代的政治。熱像儀拍攝運轉中的顯示卡，即時熱影像傳進 Stable Diffusion，作為以圖生圖（image-to-image）的底圖；溫度本身並不作為圖像的輸入，而由 Python 程式控制。顯示卡便在這個遞迴迴圈裡，經由熱影像看著自身的物質條件。\n\n運算產生的熱，帶著全球製造分工與依賴的痕跡。數位過程看似沒有物質，實則每一次運算都在轉換能量，也牽動著半導體製造背後的地緣政治關係。",
-      "text_de": "Latent Heat Generation ist ein künstlerisches Forschungsprojekt, das die verborgenen materiellen Infrastrukturen von KI-Systemen über Rückkopplungsschleifen mit Wärmebildern untersucht: In Echtzeit wird die Abwärme der Rechner zum generativen Material für KI-Bilder. Aus der Perspektive eines taiwanischen Künstlers entwickelt, geht die Arbeit von einem persönlichen Dilemma aus – begrenzt durch fehlende Rechenleistung und zugleich mit genau jener Infrastruktur verbunden, die KI-Entwicklung weltweit erst ermöglicht.\n\nDie Installation macht mehrere Formen von „Generation“ sichtbar: die Erzeugung von Wärme, die Erzeugung von KI-Bildern, die Generationen der Halbleiterfertigung und die generationenübergreifende Politik technologischer Abhängigkeit. Eine Wärmebildkamera filmt die arbeitende Grafikkarte; ihr Livebild wird als Ausgangsbild in ein Image-to-Image-Verfahren von Stable Diffusion übertragen. Die Temperatur selbst dient nicht als Eingabe für das Bild; sie wird von einem Python-Skript gesteuert. So entstehen rekursive Schleifen, in denen Grafikprozessoren ihre eigenen materiellen Bedingungen als Wärmebild betrachten.\n\nDie thermische Untersuchung zeigt, wie Rechenwärme die Spuren globaler Fertigungsabhängigkeiten trägt. Sie stellt die scheinbare Immaterialität digitaler Prozesse infrage, indem sie die Energieumwandlungen und geopolitischen Verhältnisse sichtbar macht, die in KI-Systeme eingeschrieben sind.",
+      "text_zh": "《Latent Heat Generation》是一項藝術研究計畫，以熱影像的回授（Feedback）迴圈追問人工智慧背後的物質基礎設施：運算排出的廢熱，在即時的迴圈中成為生成圖像的素材。計畫源自身為台灣藝術家的一個兩難，手邊的運算能力始終不足，卻又與支撐全球人工智慧發展的那套基礎設施緊密相連。\n\n---\n\n作品名稱裡的 generation 同時有幾層意思：熱能的產生、圖像的生成、半導體製程的世代，以及技術依賴一代接著一代的政治。熱像儀拍攝運轉中的顯示卡，即時熱影像傳進 Stable Diffusion，作為以圖生圖（image-to-image）的底圖；溫度本身並不作為圖像的輸入，而由 Python 程式控制。顯示卡便在這個遞迴迴圈裡，經由熱影像看著自身的物質條件。\n\n---\n\n運算產生的熱，帶著全球製造分工與依賴的痕跡。數位過程看似沒有物質，實則每一次運算都在轉換能量，也牽動著半導體製造背後的地緣政治關係。",
+      "text_de": "Latent Heat Generation ist ein künstlerisches Forschungsprojekt, das die verborgenen materiellen Infrastrukturen von KI-Systemen über Rückkopplungsschleifen mit Wärmebildern untersucht: In Echtzeit wird die Abwärme der Rechner zum generativen Material für KI-Bilder. Aus der Perspektive eines taiwanischen Künstlers entwickelt, geht die Arbeit von einem persönlichen Dilemma aus – begrenzt durch fehlende Rechenleistung und zugleich mit genau jener Infrastruktur verbunden, die KI-Entwicklung weltweit erst ermöglicht.\n\n---\n\nDie Installation macht mehrere Formen von „Generation“ sichtbar: die Erzeugung von Wärme, die Erzeugung von KI-Bildern, die Generationen der Halbleiterfertigung und die generationenübergreifende Politik technologischer Abhängigkeit. Eine Wärmebildkamera filmt die arbeitende Grafikkarte; ihr Livebild wird als Ausgangsbild in ein Image-to-Image-Verfahren von Stable Diffusion übertragen. Die Temperatur selbst dient nicht als Eingabe für das Bild; sie wird von einem Python-Skript gesteuert. So entstehen rekursive Schleifen, in denen Grafikprozessoren ihre eigenen materiellen Bedingungen als Wärmebild betrachten.\n\n---\n\nDie thermische Untersuchung zeigt, wie Rechenwärme die Spuren globaler Fertigungsabhängigkeiten trägt. Sie stellt die scheinbare Immaterialität digitaler Prozesse infrage, indem sie die Energieumwandlungen und geopolitischen Verhältnisse sichtbar macht, die in KI-Systeme eingeschrieben sind.",
       "type_de": "Künstlerische Forschung, Videoinstallation",
       "type_zh": "藝術研究、影像裝置",
       "materials_de": "Computer, Grafikkarten, UV-Druck auf Wafer, Website",
@@ -429,11 +431,14 @@
       "cover": "images/tokens/giraffe-cover.webp",
       "images": [
         "images/tokens/giraffe-hijack.webp | wide",
-        "images/tokens/giraffe-one-token-vs-two.webp | wide",
-        "images/tokens/giraffe-four-tokens.webp | wide",
+        "---",
+        "images/tokens/giraffe-one-token-vs-two.webp",
+        "images/tokens/giraffe-four-tokens.webp",
         "images/tokens/giraffe-51-spellings.webp | wide",
-        "images/tokens/giraffe-21-tokens.webp",
-        "images/tokens/39c3-talk.webp"
+        "---",
+        "images/tokens/giraffe-21-tokens.webp | wide",
+        "---",
+        "images/tokens/39c3-talk.webp | 1/2"
       ],
       "video": "",
       "links": [
@@ -500,8 +505,12 @@
       "cover": "images/tokens/cave-cover.webp",
       "images": [
         "images/tokens/cave-prompt-reconstruction.webp",
-        "images/tokens/cave-target.webp",
-        "images/tokens/cave-four-models.webp",
+        "---",
+        "images/tokens/cave-target.webp | 2/3",
+        "---",
+        "images/tokens/cave-four-models.webp | 2/3",
+        "---",
+        "---",
         "images/tokens/prompt-reconstruction-portrait-1.webp | wide",
         "images/tokens/prompt-reconstruction-portrait-2.webp | wide"
       ],

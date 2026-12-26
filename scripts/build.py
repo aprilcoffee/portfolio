@@ -340,7 +340,8 @@ def work_img(x):
     else:
         src, _, words = x.partition("|")
         words = words.split()
-    return src.strip(), next((LEVEL[t] for t in words if t in LEVEL), 2), "right" in words, item
+    lv = next((LEVEL[t] for t in words if t in LEVEL), 2)
+    return src.strip(), lv, "right" in words and lv in ("w23", "w12"), item
 
 
 LEVEL = {"wide": 1, "large": 1, "small": 3, "2/3": "w23", "1/2": "w12"}
@@ -411,10 +412,26 @@ def linkify(text):
     return "".join(out)
 
 
+DIVIDER = re.compile(r"(?m)^---[ \t]*$")
+
+
+def sections(text):
+    """A work text cut at its "# " headings and "---" lines; the first part may be empty."""
+    out = [""]
+    for part in DIVIDER.split(text or ""):
+        out.append("")
+        for p in re.split(r"\n\s*\n", part):
+            if p.strip().startswith("# "):
+                out.append("")
+            out[-1] += p + "\n\n"
+    out = [x.strip() for x in out[1:]]
+    return out[:1] + [x for x in out[1:] if x]
+
+
 def prose(text):
     """Work descriptions: blank line = paragraph, '# ' = heading, lines starting with '· ' = list."""
     parts = []
-    for p in re.split(r"\n\s*\n", text or ""):
+    for p in re.split(r"\n\s*\n", DIVIDER.sub("\n\n", text or "")):
         p = p.strip()
         if not p:
             continue
@@ -999,14 +1016,18 @@ for L in LANGS:
         rows.append((u["Links"] if len(wl) > 1 else u["Link"], " · ".join(wl)))
         # images in three levels of importance (work_img): full width, two to a row, three to a row. Pictures keep
         # their proportions: in a row they share one height, so nothing is cropped and nothing is squeezed into columns.
-        # Without a video the first image is full width unless it says otherwise.
-        parts, groups = [], {}  # groups: image number -> the "---" line before it
+        # An image without a size word that has no partner for its row is two thirds wide; the page's first image
+        # without one is full width if there is no video or clip above it.
+        groups = [[None, []]]  # [caption, images]; the video and clips belong to the first
         for x in w.get("images", []):
-            if is_group(x):
-                groups[len(parts)] = [c.strip() for c in x[3:].split("|")]
+            if not is_group(x):
+                groups[-1][1].append(work_img(x))
+            elif groups == [[None, []]]:
+                groups[0][0] = x[3:]
             else:
-                parts.append(work_img(x))
-        plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"], L) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
+                groups.append([x[3:], []])
+        parts = [x for g in groups for x in g[1]]
+        media = embed(w.get("video"), w.get("video_thumb", ""), w["title"], L) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
         n_ims = len(parts)
 
@@ -1017,42 +1038,61 @@ for L in LANGS:
                     sizes="(max-width: 800px) %s, %s" % ("75vw" if lv == "w12" else "100vw",
                                                          {1: "60vw", "w23": "40vw", 3: "20vw"}.get(lv, "30vw"))),
                 '<figcaption>%s</figcaption>' % esc(cap) if cap else "")
-        runs = []  # consecutive images of one level
-        for k, (im, lv, right, item) in enumerate(parts):
-            if k == 0 and not moving and lv == 2 and not (item and item.get("size")):
-                lv = 1
-            cap = (item.get("alt_" + L) or item.get("alt")) if item else ""
-            f = fig(k, im, cap, lv)
-            if k in groups:
-                c = groups[k] + ["", ""]
-                own = c[["en", "de", "zh"].index(L)]
-                line = '<p class="grp"%s>%s</p>' % ("" if own or not c[0] else ' lang="en"', esc(own or c[0]))
-                if k:
-                    runs.append(("grp", [line]))
-                elif c[0]:  # the video and clips belong to the first group
-                    plates = line + plates
-            if lv in ("w23", "w12"):
-                runs.append((lv, [f.replace("<figure", '<figure class="%s%s"' % (lv, " right" if right else ""), 1)]))
-            elif runs and runs[-1][0] == lv and lv != 1:
-                runs[-1][1].append(f)
-            else:
-                runs.append((lv, [f]))
-        for lv, fs in runs:
-            if lv == 1:
-                fs = [f.replace("<figure", '<figure class="l1"', 1) for f in fs]
-            if lv not in (2, 3):
-                plates += "".join(fs)
-                continue
-            n = 2 if lv == 2 else 3
-            for r in range(0, len(fs), n):
-                row = fs[r:r + n]
-                plates += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
+
+        def group_html(cap, ims, first, before=""):
+            c = [x.strip() for x in (cap or "").split("|")] + ["", ""]
+            own = c[["en", "de", "zh"].index(L)]
+            line = '<p class="grp"%s>%s</p>' % ("" if own or not c[0] else ' lang="en"', esc(own or c[0]))
+            out = (line if (ims or before) and (first or c[0]) else "") + before
+            runs = []  # consecutive images of one level
+            lvs = [1 if k == 0 and not moving and x[1] == 2 else x[1] for k, x in ims]
+            paired = False
+            for i, lv in enumerate(lvs):
+                if lv == 2 and not paired and lvs[i + 1:i + 2] != [2]:
+                    lvs[i] = "w23"
+                paired = lv == 2 and not paired
+            for (k, (im, _, right, item)), lv in zip(ims, lvs):
+                f = fig(k, im, (item.get("alt_" + L) or item.get("alt")) if item else "", lv)
+                if lv in ("w23", "w12"):
+                    runs.append((lv, [f.replace("<figure", '<figure class="%s%s"' % (lv, " right" if right else ""), 1)]))
+                elif runs and runs[-1][0] == lv and lv != 1:
+                    runs[-1][1].append(f)
+                else:
+                    runs.append((lv, [f]))
+            for lv, fs in runs:
+                if lv == 1:
+                    fs = [f.replace("<figure", '<figure class="l1"', 1) for f in fs]
+                if lv not in (2, 3):
+                    out += "".join(fs)
+                    continue
+                n = 2 if lv == 2 else 3
+                for r in range(0, len(fs), n):
+                    row = fs[r:r + n]
+                    out += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
+            return out
+        numbered = iter(enumerate(parts))
+        groups = [(cap, [next(numbered) for _ in ims]) for cap, ims in groups]
         text = tr(w, "text", L)
         # a translation may be missing: then the English text is shown, marked as English
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        txt = '<div class="prose"%s>%s</div>' % (' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(text))
+        def prose_div(t):
+            return '<div class="prose"%s>%s</div>' % (' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(t))
+        # sections in the text and groups in the images: a stack of bands, section k beside group k
+        secs = sections(text)
+        bands = len(secs) > 1 and len(groups) > 1 and not w.get("versions")
+        rest = ""
+        if bands:
+            n = len(groups)
+            secs = secs[:n - 1] + ["\n\n".join(secs[n - 1:])]
+            for k in range(1, n):
+                t, g = secs[k] if k < len(secs) else "", group_html(*groups[k], False)
+                rest += ('<div class="work-info">%s</div>' % prose_div(t) if t else "") + ('<div class="plates">%s</div>' % g if g else "")
+            plates = group_html(*groups[0], False, media)
+        else:
+            plates = group_html(*groups[0], False, media) + "".join(group_html(*g, True) for g in groups[1:])
+        txt = prose_div(secs[0] if bands else text)
         # optional "versions": earlier or later versions of the same project, one section each, in English.
         # A version without its own text carries the work's text (the main version comes first).
         if w.get("versions"):
@@ -1067,19 +1107,20 @@ for L in LANGS:
                     en, esc(v["title"]), meta([(k, '<span%s>%s</span>' % (en, x) if x and en else x) for k, x in vrows]),
                     '<div class="prose"%s>%s</div>' % (en, prose(v["text"])) if v.get("text") else txt))
             txt = "".join(secs)
-        body = ('<article class="work"><aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
-                '<div class="plates">%s</div>%s%s</article>') % (
+        body = ('<article class="work%s"><aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
+                '<div class="plates">%s</div>%s%s%s</article>') % (
+            " bands" if bands else "",
             esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), txt,
-            plates,
+            plates, rest,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(tr(w, "credits", L)) if L == "en" or w.get("credits_" + L) else '<span lang="en">%s</span>' % esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
         # the description names the artist in full, then the work's own text
         by = u["work_by"] % (tr(w, "type", L) or u["work"], lname(L), w.get("year"))
         # an optional "summary" (+ _de/_zh) replaces the opening of the text, e.g. when a work opens with a poem
-        lead = tr(w, "summary", L) or wlead or text
+        lead = tr(w, "summary", L) or wlead or DIVIDER.sub("", text or "")
         room = (100 if L == "zh" else 155) - len(by) - 1  # keep the whole description within what a result shows
         desc = (by + ("" if L == "zh" else " ") + summary(lead, max(room, 40), words=L != "zh")) if lead else generic
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": w["title"],
