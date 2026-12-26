@@ -452,6 +452,17 @@ def prose(text):
     return "".join(parts)
 
 
+def opening(h):
+    """The first sentence of a section without a subhead, in <span class="open">; not when it is the only one. "27." and "z. B." do not end one."""
+    m = re.match(r"<p>((?:<[^>]*>|[^<])*?(?:[。！？][」』）]*|(?<!\W\w)(?<!\W\d\d)[.?!][”“\"’)]*(?=\s|</p>|<br>|[\u3400-\u9fff])))", h)
+    if not m:
+        return h
+    s = m.group(1)
+    if s.count("<a ") != s.count("</a>") or not re.sub(r"<[^>]*>", "", h[m.end():]).strip():
+        return h
+    return '<p><span class="open">%s</span>%s' % (s, h[m.end():])
+
+
 # a URL in running text that isn't already inside Markdown link syntax
 BARE_URL_RE = re.compile(r"(?<![(<\"'\[])" + URL_RE.pattern)
 
@@ -1080,8 +1091,9 @@ for L in LANGS:
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
         # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
         wlead = tr(w, "lead", L)
-        def prose_div(t):
-            return '<div class="prose"%s>%s</div>' % (' lang="%s"' % tl if tl != HREFLANG[L] else "", prose(t))
+        def prose_div(t, mark=False):
+            h = opening(prose(t)) if mark else prose(t)
+            return '<div class="prose"%s>%s</div>' % (' lang="%s"' % tl if tl != HREFLANG[L] else "", h)
         # sections in the text and groups in the images: a stack of bands, section k beside group k
         secs = sections(text)
         bands = len(secs) > 1 and len(groups) > 1 and not w.get("versions")
@@ -1095,7 +1107,7 @@ for L in LANGS:
             secs = secs[:n - 1] + ["\n\n".join(secs[n - 1:])]
             for k in range(1, n):
                 t, g = secs[k] if k < len(secs) else "", group_html(*groups[k], False)
-                rest += ('<div class="work-info">%s</div>' % prose_div(t) if t else "") + ('<div class="plates">%s</div>' % g if g else "")
+                rest += '<div class="band">%s%s</div>' % ('<div class="work-info">%s</div>' % prose_div(t, True) if t else "", '<div class="plates">%s</div>' % g if g else "")
             plates = group_html(*groups[0], False, media)
         else:
             plates = group_html(*groups[0], False, media) + "".join(group_html(*g, True) for g in groups[1:])
@@ -1116,18 +1128,18 @@ for L in LANGS:
             # one image group per version: each version sits beside its own pictures
             if len(groups) == len(secs) > 1:
                 bands = True
-                rest = "".join('<div class="work-info">%s</div><div class="plates">%s</div>' % (secs[k], group_html(*groups[k], False))
+                rest = "".join('<div class="band"><div class="work-info">%s</div><div class="plates">%s</div></div>' % (secs[k], group_html(*groups[k], False))
                                for k in range(1, len(secs)))
                 plates = group_html(*groups[0], False, media)
                 secs = secs[:1]
             txt = "".join(secs)
-        body = ('<article class="work%s"><aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
-                '<div class="plates">%s</div>%s%s%s</article>') % (
-            " bands" if bands else "",
+        body = ('<article class="work%s">%s<aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
+                '<div class="plates">%s</div>%s%s%s%s</article>') % (
+            " bands" if bands else "", '<div class="band">' if bands else "",
             esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), txt,
-            plates, rest,
+            plates, "</div>" if bands else "", rest,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(tr(w, "credits", L)) if L == "en" or w.get("credits_" + L) else '<span lang="en">%s</span>' % esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))

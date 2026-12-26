@@ -205,3 +205,18 @@
   window.addEventListener("resize", ask);
   mark();
 })();
+
+// Work pages: a text section that fits the window stays in view beside its images (.pin in style.css)
+(function () {
+  var texts = document.querySelectorAll(".band > .work-info"), bar = document.querySelector(".side");
+  if (!texts.length || !bar || !window.ResizeObserver) return;
+  var fit = function () {
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var room = window.innerHeight - bar.offsetHeight - 2 * rem;
+    Array.prototype.forEach.call(texts, function (t) { t.classList.toggle("pin", t.offsetHeight <= room); });
+  };
+  var seen = new ResizeObserver(fit);
+  Array.prototype.forEach.call(texts, function (t) { seen.observe(t); });
+  window.addEventListener("resize", fit);
+  fit();
+})();
