@@ -1113,6 +1113,13 @@ for L in LANGS:
                 secs.append('<section class="version"><h2%s>%s</h2>%s%s</section>' % (
                     en, esc(v["title"]), meta([(k, '<span%s>%s</span>' % (en, x) if x and en else x) for k, x in vrows]),
                     '<div class="prose"%s>%s</div>' % (en, prose(v["text"])) if v.get("text") else txt))
+            # one image group per version: each version sits beside its own pictures
+            if len(groups) == len(secs) > 1:
+                bands = True
+                rest = "".join('<div class="work-info">%s</div><div class="plates">%s</div>' % (secs[k], group_html(*groups[k], False))
+                               for k in range(1, len(secs)))
+                plates = group_html(*groups[0], False, media)
+                secs = secs[:1]
             txt = "".join(secs)
         body = ('<article class="work%s"><aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
                 '<div class="plates">%s</div>%s%s%s</article>') % (
