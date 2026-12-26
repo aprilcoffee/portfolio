@@ -347,9 +347,12 @@ def work_img(x):
 LEVEL = {"wide": 1, "large": 1, "small": 3, "2/3": "w23", "1/2": "w12"}
 
 
+GROUP = re.compile(r"\s*[-—–]{2,}\s*")
+
+
 def is_group(x):
     """A "---" line in works[].images starts a new group; "--- caption | DE | 中文" gives it a caption."""
-    return isinstance(x, str) and x.startswith("---")
+    return isinstance(x, str) and bool(GROUP.match(x))
 
 
 def img_ratio(u):
@@ -412,7 +415,7 @@ def linkify(text):
     return "".join(out)
 
 
-DIVIDER = re.compile(r"(?m)^---[ \t]*$")
+DIVIDER = re.compile(r"(?m)^[ \t]*[-—–]{2,}[ \t]*$")
 
 
 def sections(text):
@@ -1023,9 +1026,9 @@ for L in LANGS:
             if not is_group(x):
                 groups[-1][1].append(work_img(x))
             elif groups == [[None, []]]:
-                groups[0][0] = x[3:]
+                groups[0][0] = GROUP.sub("", x, count=1)
             else:
-                groups.append([x[3:], []])
+                groups.append([GROUP.sub("", x, count=1), []])
         parts = [x for g in groups for x in g[1]]
         media = embed(w.get("video"), w.get("video_thumb", ""), w["title"], L) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
@@ -1083,6 +1086,10 @@ for L in LANGS:
         secs = sections(text)
         bands = len(secs) > 1 and len(groups) > 1 and not w.get("versions")
         rest = ""
+        if len(groups) > 1 and not w.get("versions") and len(secs) != len(sections(w.get("text"))):
+            print("::warning::%s (%s): %d text sections, English has %d; shown without bands" % (
+                w["slug"], L, len(secs), len(sections(w.get("text")))))
+            bands = False
         if bands:
             n = len(groups)
             secs = secs[:n - 1] + ["\n\n".join(secs[n - 1:])]

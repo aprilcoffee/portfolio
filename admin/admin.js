@@ -179,8 +179,31 @@
     var imagesTa = h('textarea', { className: 'lines', value: (w.images || []).map(workImgLine).join('\n') });
     imagesTa.addEventListener('input', function () {
       w.images = imagesTa.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).map(parseWorkImg);
-      save(); drawThumbs();
+      save(); drawThumbs(); drawBands();
     });
+
+    // the same count as sections() in build.py: bands only work when every language has as many sections as English
+    var bandNote = h('p', { className: 'hint' });
+    function nSections(t) {
+      var out = [''];
+      (t || '').split(/^[ \t]*[-—–]{2,}[ \t]*$/m).forEach(function (part) {
+        out.push('');
+        part.split(/\n\s*\n/).forEach(function (q) {
+          if (/^# /.test(q.trim())) out.push('');
+          out[out.length - 1] += q + '\n';
+        });
+      });
+      out = out.slice(1);
+      return 1 + out.slice(1).filter(function (x) { return x.trim(); }).length;
+    }
+    function drawBands() {
+      var groups = 1 + (w.images || []).filter(function (x) { return typeof x === 'string' && /^\s*[-—–]{2,}/.test(x); }).length;
+      if (groups < 2 || w.versions) { bandNote.textContent = ''; return; }
+      var en = nSections(w.text), de = w.text_de ? nSections(w.text_de) : en, zh = w.text_zh ? nSections(w.text_zh) : en;
+      bandNote.textContent = '分段：英 ' + en + '／德 ' + de + '／中 ' + zh + '；圖片 ' + groups + ' 組' +
+        (en < 2 ? '（說明文字沒有分段：圖片只分組、拉開間距）' : de !== en || zh !== en ? '（⚠ 段數和英文不同的語言，頁面不會分段對齊，請把「---」或「# 」放在和英文一樣的位置）' : '');
+    }
+    drawBands();
 
     var upload = h('input', { type: 'file', accept: 'image/*', multiple: true, style: 'display:none' });
     var upStatus = h('span', { className: 'status' });
@@ -257,15 +280,16 @@
       h('div', { className: 'row' }, [field('分享小字 DE', w, 'summary_de', { area: true }), field('分享小字 中文', w, 'summary_zh', { area: true })]),
       field('開頭摘要 Lead（兩三句：觀眾在現場看到什麼；顯示在作品頁標題下方，較大的字；留空＝不顯示）', w, 'lead', { area: true }),
       h('div', { className: 'row' }, [field('開頭摘要 DE', w, 'lead_de', { area: true }), field('開頭摘要 中文', w, 'lead_zh', { area: true })]),
-      field('說明文字 English（空一行＝分段；以「# 」開頭＝小標題；圖片欄有「---」分組時，每個小標題或單獨一行「---」都另起一段，排在下一組圖片旁邊）', w, 'text', { area: true, cls: 'tall' }),
-      field('說明文字 Deutsch（留空＝德文頁顯示英文；「# 」和「---」的位置要和英文一致）', w, 'text_de', { area: true, cls: 'tall' }),
-      field('說明文字 中文（留空＝中文頁顯示英文；「# 」和「---」的位置要和英文一致）', w, 'text_zh', { area: true, cls: 'tall' }),
+      field('說明文字 English（空一行＝分段；以「# 」開頭＝小標題；圖片欄有「---」分組時，每個小標題或單獨一行「---」都另起一段，排在下一組圖片旁邊）', w, 'text', { area: true, cls: 'tall', after: drawBands }),
+      field('說明文字 Deutsch（留空＝德文頁顯示英文；「# 」和「---」的位置要和英文一致）', w, 'text_de', { area: true, cls: 'tall', after: drawBands }),
+      field('說明文字 中文（留空＝中文頁顯示英文；「# 」和「---」的位置要和英文一致）', w, 'text_zh', { area: true, cls: 'tall', after: drawBands }),
+      bandNote,
       field('Credits（每行一條）', w, 'credits', { area: true }),
       lines('連結（每行：名稱 | 網址 | 中文名稱 | DE 名稱）', w, 'links', ['label', 'url', 'label_zh', 'label_de']),
       h('div', { className: 'row' }, [field('Credits DE', w, 'credits_de', { area: true }), field('Credits 中文', w, 'credits_zh', { area: true })]),
       field('封面圖（留空＝用第一張圖）', w, 'cover', { after: drawThumbs }),
       field('分享縮圖（貼到臉書時的圖；會自動裁成 1200×630 並加上標題；留空＝用封面）', w, 'share_image'),
-      h('label', {}, ['圖片（每行一個網址或 images/… 路徑，圖都照原比例、不裁切；行尾可以加寬度：不加＝兩張一列，落單的一張佔三分之二寬；「 | wide」＝佔滿整寬（重點、圖表）；「 | small」＝三張一列（細節）；「 | 2/3」或「 | 1/2」＝單獨一列、佔三分之二或一半寬，靠左，要靠右就寫「 | 1/2 right」；沒有影片時，第一張不加寬度也佔滿整寬；單獨一行「---」＝另起一組：說明文字有分段時，每組排在對應的那一段旁邊，沒有分段就只拉開間距；連續兩行「---」＝那一段文字旁邊不放圖；要加組的圖說就寫「--- 圖說 | DE | 中文」；要加單張的圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄是寬度，可以空著）', imagesTa]),
+      h('label', {}, ['圖片（每行一個網址或 images/… 路徑，圖都照原比例、不裁切；行尾可以加寬度：不加＝兩張一列，落單的一張佔三分之二寬；「 | wide」＝佔滿整寬（重點、圖表）；「 | small」＝三張一列（細節）；「 | 2/3」或「 | 1/2」＝單獨一列、佔三分之二或一半寬，靠左，要靠右就寫「 | 1/2 right」；沒有影片時，第一張不加寬度也佔滿整寬；單獨一行「---」＝另起一組：說明文字有分段時，每組排在對應的那一段旁邊，沒有分段就只拉開間距；連續兩行「---」＝那一段文字旁邊不放圖；要加組的圖說就寫「--- 圖說 | DE | 中文」；要加單張的圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄是寬度，可以空著；新加的圖片要放進它所說明的那一組，不要直接加在最後）', imagesTa]),
       h('div', { className: 'actions' }, [btn('上傳圖片到 GitHub…', function () { upload.click(); }, 'sm'), upStatus, upload]),
       thumbs
     ]);
@@ -438,7 +462,7 @@
           btn('↑', function () { if (i) { a.sections.splice(i - 1, 0, a.sections.splice(i, 1)[0]); save(); render(); } }, 'sm'),
           btn('刪除', function () { if (confirm('刪除段落「' + sec.title + '」？')) { a.sections.splice(i, 1); save(); render(); } }, 'sm danger')
         ]),
-        lines('每行：年份 | 內容 | 連結 | 中文 | DE | 日期 | 類型 | 預覽圖 | 圖片來源 | 標題 | 標題 中文 | 副標 | 出處 | 出處 DE | 出處 中文（最後六欄只給「出版與寫作」：書寫列表會分三行顯示標題、副標、出處，留空就照「內容」一行顯示；圖片來源只留作紀錄，不顯示在網頁上；類型寫 talk 或 workshop，會在近期場次標成「演講」「工作坊」；日期也可以寫 TBA＝日期待定；後面幾欄都可留空；日期寫 2026-12-17，日期還沒到的講座會出現在「講座與工作坊」頁的「即將舉行」；最後一欄是預覽圖路徑，出版與寫作留空會自動抓）', sec, 'items', ['year', 'text', 'url', 'text_zh', 'text_de', 'date', 'kind', 'thumb', 'credit', 'title', 'title_zh', 'subtitle', 'venue', 'venue_de', 'venue_zh'], null, sec.items.length > 8 ? 'tall' : '')
+        lines('每行：年份 | 內容 | 連結 | 中文 | DE | 日期 | 類型 | 預覽圖 | 圖片來源 | 標題 | 標題 中文 | 副標 | 出處 | 出處 DE | 出處 中文（最後六欄只給「出版與寫作」：書寫列表會分三行顯示標題、副標、出處，留空就照「內容」一行顯示；圖片來源只留作紀錄，不顯示在網頁上；類型寫 talk 或 workshop，會在近期場次標成「講座」「工作坊」；日期也可以寫 TBA＝日期待定；後面幾欄都可留空；日期寫 2026-12-17，日期還沒到的講座會出現在「講座與工作坊」頁的「即將舉行」；最後一欄是預覽圖路徑，出版與寫作留空會自動抓）', sec, 'items', ['year', 'text', 'url', 'text_zh', 'text_de', 'date', 'kind', 'thumb', 'credit', 'title', 'title_zh', 'subtitle', 'venue', 'venue_de', 'venue_zh'], null, sec.items.length > 8 ? 'tall' : '')
       ]));
     });
     box.appendChild(h('div', {}, [btn('+ 新增段落', function () { a.sections.push({ title: 'New section', items: [] }); save(); render(); })]));
