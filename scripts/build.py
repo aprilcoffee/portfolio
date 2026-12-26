@@ -653,28 +653,6 @@ def breadcrumbs(path, title, lang):
                                 for n, (nm, it) in enumerate(items)]}
 
 
-# Three layouts on the same URLs (2026-12): "base" (assets/style.css alone), "a" (quiet, catalogue-like:
-# assets/layout-a.css/.js) and "b" (experimental, interactive: assets/layout-b.css/.js). Each visitor gets one at
-# random, kept in localStorage ("layout"); ?layout=base|a|b picks one (and keeps it). The variant files only act
-# under html[data-layout="a"] / ["b"]; GA gets it as layout_variant (assets/analytics.js).
-LAYOUT_PICK = ('(function(){var v=["base","a","b"],l=null;try{var m=/[?&]layout=(base|a|b)(?:&|$)/.exec(location.search);'
-               'l=m?m[1]:localStorage.getItem("layout");if(v.indexOf(l)<0)l=v[Math.floor(Math.random()*v.length)];'
-               'localStorage.setItem("layout",l)}catch(e){l="base"}document.documentElement.setAttribute("data-layout",l)})()')
-
-
-def page_type(path):
-    """home, works, work, workshops, workshop, about, blog, post, friends, legal or other: <body data-page>, for the layout variants"""
-    parts = [x for x in path.strip("/").split("/") if x]
-    if parts and parts[0] in ("de", "zh"):
-        parts = parts[1:]
-    if not parts:
-        return "home"
-    one = {"works": ("works", "work"), "workshops": ("workshops", "workshop"), "blog": ("blog", "post")}
-    if parts[0] in one:
-        return one[parts[0]][len(parts) > 1]
-    return {"about": "about", "friends": "friends", "impressum": "legal", "datenschutz": "legal"}.get(parts[0], "other")
-
-
 def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld=None, full=False, section="",
            alts=None, content_lang=None, og_title=None):
     """lang: language of the interface; content_lang: of the page text (a Chinese post in the English frame);
@@ -734,13 +712,10 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
 <link rel="preload" href="{font_b}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <link rel="stylesheet" href="{fonts_g}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{fonts_g}"></noscript>
-<script>{pick}</script>
 <link rel="stylesheet" href="{css}">
-<link rel="stylesheet" href="{css_a}">
-<link rel="stylesheet" href="{css_b}">
 {ld}
 </head>
-<body data-page="{ptype}">
+<body>
 <header class="side" id="side"{side_lang}>
   <div class="side-head">
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
@@ -761,8 +736,6 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
   <div>© {year} {name}</div>
 </footer>
 {mt}
-<script src="{js_a}" defer></script>
-<script src="{js_b}" defer></script>
 <script src="{js}" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="{fx}" defer></script>
 </body>
 </html>
@@ -770,7 +743,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
            locale=LOCALE[lang] if not content_lang else ("zh_TW" if content_lang.startswith("zh") else LOCALE[lang]),
            t=esc(page_title), ot=esc(og_title or page_title), d=esc(desc or tr(S, "description", lang)), name=esc(S["name"]), zh=esc(S.get("name_zh", "")),
            c=esc(canonical), hreflang=hreflang, ogt=og_type, img=esc(image), icon=versioned("assets/favicon-32.png"), ico=versioned("favicon.ico"), touch=versioned("assets/apple-touch-icon.png"), manifest=url("site.webmanifest"),
-           ptype=page_type(path), css=versioned("assets/style.css"), css_a=versioned("assets/layout-a.css"), css_b=versioned("assets/layout-b.css"), js_a=versioned("assets/layout-a.js"), js_b=versioned("assets/layout-b.js"), pick=LAYOUT_PICK, fonts=versioned("assets/fonts/fonts.css"), fonts_g=versioned("assets/fonts/fonts-google.css"), font_r=url("assets/fonts/Minipax-Regular.woff2"), font_b=url("assets/fonts/Minipax-Bold.woff2"), js=versioned("assets/site.js"), fx=versioned("assets/effects.js"), feed=url("blog/feed.xml"),
+           css=versioned("assets/style.css"), fonts=versioned("assets/fonts/fonts.css"), fonts_g=versioned("assets/fonts/fonts-google.css"), font_r=url("assets/fonts/Minipax-Regular.woff2"), font_b=url("assets/fonts/Minipax-Bold.woff2"), js=versioned("assets/site.js"), fx=versioned("assets/effects.js"), feed=url("blog/feed.xml"),
            img_meta=('<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">\n' % (img_w, img_h)) if img_w else "",
            locale_alt="".join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[l] for l in (alts or {}) if l != lang),
            fb=('<meta property="fb:app_id" content="%s">\n' % esc(S["fb_app_id"])) if S.get("fb_app_id") else "",
@@ -1442,7 +1415,7 @@ page("datenschutz/", "Datenschutz", "Privacy policy (Datenschutzerklärung) of %
 <h2>2. Hosting</h2>
 <p>Diese Website wird bei GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA) gehostet. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite in Server-Logfiles, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionsfähigen Website). Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework.</p>
 <h2>3. Google Analytics</h2>
-<p>Diese Website verwendet Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um die Nutzung statistisch auszuwerten. Beim Aufruf einer Seite setzt Google Analytics Cookies und erfasst pseudonymisierte Nutzungsdaten (z.&nbsp;B. aufgerufene Seiten, Sprache der Seite, Verweildauer, ungefährer Standort, Gerät, ob im Fragefeld eine Frage gestellt oder ein vorgeschlagener Link angeklickt wurde – ohne den Text der Frage – welche Videos oder Vortragsaufzeichnungen geöffnet wurden und welche der drei Gestaltungsvarianten der Website angezeigt wurde). Die Gestaltungsvariante wird beim ersten Besuch zufällig gewählt und nur im Speicher Ihres Browsers (localStorage) abgelegt, damit Sie bei weiteren Besuchen dieselbe sehen. IP-Adressen werden von Google Analytics 4 nicht gespeichert. Werbefunktionen sind deaktiviert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer Reichweitenmessung dieser Website). Eine Übermittlung in die USA ist möglich; Google ist unter dem EU-US Data Privacy Framework zertifiziert.</p>
+<p>Diese Website verwendet Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um die Nutzung statistisch auszuwerten. Beim Aufruf einer Seite setzt Google Analytics Cookies und erfasst pseudonymisierte Nutzungsdaten (z.&nbsp;B. aufgerufene Seiten, Sprache der Seite, Verweildauer, ungefährer Standort, Gerät, ob im Fragefeld eine Frage gestellt oder ein vorgeschlagener Link angeklickt wurde – ohne den Text der Frage – und welche Videos oder Vortragsaufzeichnungen geöffnet wurden). IP-Adressen werden von Google Analytics 4 nicht gespeichert. Werbefunktionen sind deaktiviert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer Reichweitenmessung dieser Website). Eine Übermittlung in die USA ist möglich; Google ist unter dem EU-US Data Privacy Framework zertifiziert.</p>
 <p>Sie können der Erfassung jederzeit für diesen Browser widersprechen: <button type="button" data-ga-optout data-off="Google Analytics deaktivieren / Turn off analytics" data-on="Google Analytics wieder aktivieren / Turn analytics back on">Google Analytics deaktivieren / Turn off analytics</button> Alternativ können Sie Cookies in Ihrem Browser blockieren.</p>
 <h2>4. Eingebettete Videos (Vimeo, YouTube)</h2>
 <p>Videos werden erst geladen, wenn Sie auf das Vorschaubild klicken. Erst dann werden Daten (u.&nbsp;a. IP-Adresse) an Vimeo (Vimeo.com Inc., New York, USA) bzw. YouTube (Google Ireland Limited) übertragen; YouTube wird im erweiterten Datenschutzmodus (youtube-nocookie.com) eingebunden. Vorschaubilder einiger Vimeo-Videos werden über vumbnail.com geladen.</p>
