@@ -331,17 +331,24 @@ def clip(c, title=""):
 
 
 def work_img(x):
-    """A work image line: "path", "path | wide", "path | small", or {"src", "wide"/"size", "alt", "alt_de", "alt_zh"}
-    (the alt is also shown as caption). Returns (path, level, item or None): the three levels of importance on a
-    work page: 1 = full width ("wide" or "large"), 2 = two to a row (the default), 3 = three to a row ("small")."""
-    if isinstance(x, dict):
-        size = x.get("size") or ("wide" if x.get("wide") else "")
-        return x["src"], LEVEL.get(size, 2), x
-    m = re.search(r"\|\s*(wide|large|small)\s*$", x)
-    return re.sub(r"\s*\|\s*(wide|large|small)\s*$", "", x), LEVEL[m.group(1)] if m else 2, None
+    """A work image: "path | size" or {"src", "wide"/"size", "align", "alt", "alt_de", "alt_zh"} (the alt is also
+    the caption). Returns (path, level, right, item or None). Sizes: wide/large = full width, none = two to a row,
+    small = three to a row, 2/3 and 1/2 = alone in the row, on the left or ("1/2 right") on the right."""
+    item = x if isinstance(x, dict) else None
+    if item:
+        src, words = x["src"], [x.get("size") or ("wide" if x.get("wide") else ""), x.get("align") or ""]
+    else:
+        src, _, words = x.partition("|")
+        words = words.split()
+    return src.strip(), next((LEVEL[t] for t in words if t in LEVEL), 2), "right" in words, item
 
 
-LEVEL = {"wide": 1, "large": 1, "small": 3}
+LEVEL = {"wide": 1, "large": 1, "small": 3, "2/3": "w23", "1/2": "w12"}
+
+
+def is_group(x):
+    """A "---" line in works[].images starts a new group; "--- caption | DE | 中文" gives it a caption."""
+    return isinstance(x, str) and x.startswith("---")
 
 
 def img_ratio(u):
@@ -364,8 +371,9 @@ _ratios = {}
 def cover_of(w):
     if w.get("cover"):
         return w["cover"]
-    if w.get("images"):
-        return work_img(w["images"][0])[0]
+    ims = [x for x in w.get("images", []) if not is_group(x)]
+    if ims:
+        return work_img(ims[0])[0]
     if w.get("video_thumb"):
         return w["video_thumb"]
     v = video_id(w.get("video"))
@@ -992,30 +1000,48 @@ for L in LANGS:
         # images in three levels of importance (work_img): full width, two to a row, three to a row. Pictures keep
         # their proportions: in a row they share one height, so nothing is cropped and nothing is squeezed into columns.
         # Without a video the first image is full width unless it says otherwise.
-        parts = [work_img(x) for x in w.get("images", [])]
+        parts, groups = [], {}  # groups: image number -> the "---" line before it
+        for x in w.get("images", []):
+            if is_group(x):
+                groups[len(parts)] = [c.strip() for c in x[3:].split("|")]
+            else:
+                parts.append(work_img(x))
         plates = embed(w.get("video"), w.get("video_thumb", ""), w["title"], L) + "".join(clip(c, w["title"]) for c in w.get("clips", []))
         moving = w.get("video") or w.get("clips")
         n_ims = len(parts)
 
         def fig(k, im, cap, lv):
             return '<figure%s>%s%s</figure>' % (
-                ' style="--r:%.4f"' % img_ratio(im) if lv > 1 else "",
-                img(im, 1600 if lv == 1 else 1000 if lv == 2 else 700, cap or work_alt(w, L, k + 1, n_ims),
-                    sizes="(max-width: 800px) 100vw, %s" % ("60vw" if lv == 1 else "30vw" if lv == 2 else "20vw")),
+                ' style="--r:%.4f"' % img_ratio(im),
+                img(im, {1: 1600, "w23": 1200, 3: 700}.get(lv, 1000), cap or work_alt(w, L, k + 1, n_ims),
+                    sizes="(max-width: 800px) %s, %s" % ("75vw" if lv == "w12" else "100vw",
+                                                         {1: "60vw", "w23": "40vw", 3: "20vw"}.get(lv, "30vw"))),
                 '<figcaption>%s</figcaption>' % esc(cap) if cap else "")
         runs = []  # consecutive images of one level
-        for k, (im, lv, item) in enumerate(parts):
+        for k, (im, lv, right, item) in enumerate(parts):
             if k == 0 and not moving and lv == 2 and not (item and item.get("size")):
                 lv = 1
             cap = (item.get("alt_" + L) or item.get("alt")) if item else ""
             f = fig(k, im, cap, lv)
-            if runs and runs[-1][0] == lv and lv > 1:
+            if k in groups:
+                c = groups[k] + ["", ""]
+                own = c[["en", "de", "zh"].index(L)]
+                line = '<p class="grp"%s>%s</p>' % ("" if own or not c[0] else ' lang="en"', esc(own or c[0]))
+                if k:
+                    runs.append(("grp", [line]))
+                elif c[0]:  # the video and clips belong to the first group
+                    plates = line + plates
+            if lv in ("w23", "w12"):
+                runs.append((lv, [f.replace("<figure", '<figure class="%s%s"' % (lv, " right" if right else ""), 1)]))
+            elif runs and runs[-1][0] == lv and lv != 1:
                 runs[-1][1].append(f)
             else:
                 runs.append((lv, [f]))
         for lv, fs in runs:
             if lv == 1:
-                plates += "".join(f.replace("<figure>", '<figure class="l1">', 1) for f in fs)
+                fs = [f.replace("<figure", '<figure class="l1"', 1) for f in fs]
+            if lv not in (2, 3):
+                plates += "".join(fs)
                 continue
             n = 2 if lv == 2 else 3
             for r in range(0, len(fs), n):

@@ -680,9 +680,22 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 .prow figure { flex: var(--r) 1 0; min-width: 0; }
 .prow.l2.part figure { flex: 0 0 calc((100% - var(--gap)) / 2); }
 .prow.l3.part figure { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); }
+/* one picture alone in its row, on the left or right edge (.w23, .w12), never taller than the window */
+.plates .w23 { width: calc(66.667% - var(--gap) / 3); }
+.plates .w12 { width: 50%; }
+.plates .right { margin-left: auto; }
+.plates .l1, .plates .w23, .plates .w12, .prow.part figure:only-child { max-width: calc(85vh * var(--r)); }
+/* a "---" line: more space, and a caption above the group if it has one */
+.plates .grp { margin-top: calc(var(--group) - var(--gap)); font-family: var(--note); font-size: 0.8125rem; color: var(--mut); line-height: 1.6; }
+.plates .grp:empty { margin-top: calc(var(--group) - 2 * var(--gap)); }
+.plates .grp:first-child { margin-top: 0; }
+.plates { --group: 5rem; }
 @media (max-width: 800px) {
   .prow.l2 { flex-direction: column; }
   .prow.l2 figure, .prow.l2.part figure { flex: none; width: 100%; }
+  .plates .w23 { width: 100%; }
+  .plates .w12 { width: 75%; }
+  .plates { --group: 3rem; }
 }
 
 /* phones: reading text is the standard 16px, a lead or bio one step larger, the CV a little smaller

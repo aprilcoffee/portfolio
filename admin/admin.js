@@ -151,23 +151,26 @@
     var thumbs = h('div', { className: 'thumbs' });
     function drawThumbs() {
       thumbs.innerHTML = '';
-      [w.cover].concat(w.images || []).filter(Boolean).map(function (u) { return typeof u === 'string' ? u.replace(/\s*\|\s*(wide|large|small)\s*$/, '') : u.src; }).forEach(function (u) {
+      [w.cover].concat(w.images || []).map(function (u) { return typeof u === 'string' ? u.split('|')[0].trim() : u && u.src; }).filter(function (u) { return u && u.indexOf('---') !== 0; }).forEach(function (u) {
         thumbs.appendChild(h('img', { src: resolve(u), loading: 'lazy' }));
       });
     }
     drawThumbs();
 
-    // one line per image: "path", "path | wide", or "path | wide | caption | DE | 中文" (or "path | | caption …" for a normal-width image with a caption)
+    // one line per image: "path", "path | wide", or "path | wide | caption | DE | 中文" (or "path | | caption …" for a normal-width image with a caption);
+    // sizes: wide, large, small, 2/3, 1/2, the last two also with " right"; a "---" line starts a group and is kept as typed
     function workImgLine(m) {
       if (typeof m === 'string') return m;
-      return [m.src, m.size || (m.wide ? 'wide' : ''), m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
+      return [m.src, [m.size || (m.wide ? 'wide' : ''), m.align || ''].join(' ').trim(), m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
     }
     function parseWorkImg(t) {
       var p = t.split('|').map(function (v) { return v.trim(); });
-      if (p.length <= 2 && (p.length === 1 || /^(wide|large|small)$/.test(p[1]))) return t;
+      var size = /^(wide|large|small|2\/3|1\/2)?(?:(?:^|\s+)(right))?$/.exec(p[1] || '') || [];
+      if (t.indexOf('---') === 0 || p.length === 1 || (p.length === 2 && size[0])) return t;
       var o = { src: p[0] };
-      if (p[1] === 'wide') o.wide = true;
-      else if (p[1] === 'large' || p[1] === 'small') o.size = p[1];
+      if (size[1] === 'wide') o.wide = true;
+      else if (size[1]) o.size = size[1];
+      if (size[2]) o.align = size[2];
       if (p[2]) o.alt = p[2];
       if (p[3]) o.alt_de = p[3];
       if (p[4]) o.alt_zh = p[4];
@@ -262,7 +265,7 @@
       h('div', { className: 'row' }, [field('Credits DE', w, 'credits_de', { area: true }), field('Credits 中文', w, 'credits_zh', { area: true })]),
       field('封面圖（留空＝用第一張圖）', w, 'cover', { after: drawThumbs }),
       field('分享縮圖（貼到臉書時的圖；會自動裁成 1200×630 並加上標題；留空＝用封面）', w, 'share_image'),
-      h('label', {}, ['圖片（每行一個網址或 images/… 路徑；依重要性分三級：行尾加「 | wide」＝佔滿整寬（重點、圖表），不加＝兩張一列，加「 | small」＝三張一列（細節）；圖都照原比例、不裁切；沒有影片時第一張預設整寬；要加圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄也可以寫 small 或空著）', imagesTa]),
+      h('label', {}, ['圖片（每行一個網址或 images/… 路徑；依重要性分三級：行尾加「 | wide」＝佔滿整寬（重點、圖表），不加＝兩張一列，加「 | small」＝三張一列（細節），加「 | 2/3」或「 | 1/2」＝單獨一列、佔三分之二或一半寬，靠左，要靠右就寫「 | 1/2 right」；單獨一行「---」＝拉開間距、另起一組，要加組的圖說就寫「--- 圖說 | DE | 中文」；圖都照原比例、不裁切；沒有影片時第一張預設整寬；要加圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄也可以寫 small、2/3、1/2 right 或空著）', imagesTa]),
       h('div', { className: 'actions' }, [btn('上傳圖片到 GitHub…', function () { upload.click(); }, 'sm'), upStatus, upload]),
       thumbs
     ]);
