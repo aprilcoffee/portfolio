@@ -454,7 +454,7 @@ def prose(text):
 
 def opening(h):
     """The first sentence of a section without a subhead, in <span class="open">; not when it is the only one. "27." and "z. B." do not end one."""
-    m = re.match(r"<p>((?:<[^>]*>|[^<])*?(?:[。！？][」』）]*|(?<!\W\w)(?<!\W\d\d)[.?!][”“\"’)]*(?=\s|</p>|<br>|[\u3400-\u9fff])))", h)
+    m = re.match(r"<p>((?:<(?!/p>)[^>]*>|[^<])*?(?:[。！？][」』）]*|(?<!\W\w)(?<!\W\d\d)[.?!][”“\"’)]*(?=\s|</p>|<br>|[\u3400-\u9fff])))", h)
     if not m:
         return h
     s = m.group(1)
@@ -1111,7 +1111,7 @@ for L in LANGS:
             plates = group_html(*groups[0], False, media)
         else:
             plates = group_html(*groups[0], False, media) + "".join(group_html(*g, True) for g in groups[1:])
-        txt = prose_div(secs[0] if bands else text)
+        txt = prose_div(secs[0] if bands else text, not wlead)
         # optional "versions": earlier or later versions of the same project, one section each, in English.
         # A version without its own text carries the work's text (the main version comes first).
         if w.get("versions"):

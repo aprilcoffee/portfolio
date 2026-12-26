@@ -701,8 +701,8 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 }
 .band > div > .prose { margin-top: 0; }
 /* the opening of a section: its subhead, or its first sentence */
-.band .open { display: block; font-size: var(--fs-lead); line-height: 1.5; margin-bottom: 0.5em; }
-.band .open:lang(zh) { font-size: 1.3125rem; line-height: 1.75; letter-spacing: 0.02em; }
+/* the same voice as the work's lead: the lead opens a page, this opens every later section (and a text without a lead) */
+.work-info .open { display: block; font-size: 1.3281rem; line-height: 1.55; letter-spacing: -0.005em; margin-bottom: 0.5em; }
 .band + .band .prose h3 { font-size: 1.5rem; line-height: 1.3; font-family: var(--display); font-weight: 700; margin-bottom: 0.625rem; }
 .band > div > .prose > :first-child { margin-top: 0; }
 @media (max-width: 800px) {
@@ -719,7 +719,7 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 @media (max-width: 800px) {
   .work-info .prose, .post-body, .about-text, .about-more .about-text { font-size: var(--fs-body); }
   .post-body { line-height: 1.85; }
-  .bio, .work-info .work-lead, .shop-sum { font-size: var(--fs-lead); line-height: 1.55; }
+  .bio, .work-info .work-lead, .work-info .open, .shop-sum { font-size: var(--fs-lead); line-height: 1.55; }
   .cv .cv-row { font-size: calc(var(--fs-body) * 0.94); }
 }
 
