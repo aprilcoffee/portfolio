@@ -747,6 +747,30 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
   .band + .band { padding-top: 1.5rem; border-top: 1px solid var(--line); }
 }
 
+/* one column: the page's first picture or video comes right under the title, before the facts and the text */
+@media (max-width: 900px) {
+  .work { --row: 1.75rem; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .work > .work-info > .meta:empty { display: none; }
+  .work > .band:first-child, .work > .work-info, .band:first-child > .work-info,
+  .work > .work-info + .plates, .band:first-child > .plates { display: contents; }
+  .work > .work-info > *, .band:first-child > .work-info > * { max-width: 41.25rem; }
+  .work .kicker, .work .kicker ~ h1, .work h1 + .zh { order: -2; }
+  .work > .work-info + .plates > *, .band:first-child > .plates > * { margin-top: var(--gap); }
+  .work > .work-info + .plates > :first-child, .band:first-child > .plates > :first-child { order: -1; margin-top: 1.25rem; }
+  .work > .work-info + .plates > :nth-child(2), .band:first-child > .plates > :nth-child(2) { margin-top: var(--row); }
+  .work > .work-info + .plates > .grp { margin-top: var(--group); }
+  .work > .work-info + .plates > .grp:empty { margin-top: calc(var(--group) - var(--gap)); }
+  .work > .band + .band { margin-top: var(--row); gap: var(--row); }
+  .work > .work-info > .prose > :first-child { margin-top: 0; }
+  .work > .credits { margin-top: calc(5rem + var(--row)); }
+  .work > .pager { margin-top: calc(6rem + var(--row)); }
+  .work > .credits + .pager { margin-top: calc(2rem + var(--row)); }
+}
+@media (max-width: 800px) {
+  .work { --row: 1.5rem; }
+  .work > .work-info + .plates > *, .band:first-child > .plates > * { max-width: 47.5rem; }
+}
+
 /* phones: reading text is the standard 16px, a lead or bio one step larger, the CV a little smaller
    (last in the file so it wins over the desktop sizes above) */
 @media (max-width: 800px) {
