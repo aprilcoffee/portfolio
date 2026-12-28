@@ -518,15 +518,18 @@ def post_html(src):
 
 
 def read_notes():
-    """notes/<slug>.md: "title: …" and "date: YYYY-MM-DD" lines, a blank line, then Markdown; _*.md are drafts.
+    """notes/<slug>.md: "title: …" and "date: YYYY-MM-DD" lines at the top, then Markdown; _*.md are drafts.
     Newest first, then by title."""
     d, out = os.path.join(ROOT, "notes"), []
     for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         if not f.endswith(".md") or f.startswith("_"):
             continue
-        head, _, src = open(os.path.join(d, f), encoding="utf-8").read().partition("\n\n")
-        n = dict(x.split(":", 1) for x in head.splitlines() if ":" in x)
-        n = {k.strip(): v.strip() for k, v in n.items()}
+        lines, n = open(os.path.join(d, f), encoding="utf-8-sig").read().splitlines(), {}
+        while lines and (not lines[0].strip() or re.match(r"(title|date):", lines[0])):
+            k, _, v = lines.pop(0).partition(":")
+            if v and k not in n:
+                n[k] = v.strip()
+        src = "\n".join(lines)
         if not n.get("title") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.get("date", "")):
             raise SystemExit("notes/%s: needs a 'title:' line and a 'date: YYYY-MM-DD' line at the top" % f)
         if f[:-3] in post_slugs:
@@ -723,7 +726,7 @@ def breadcrumbs(path, title, lang):
         return None
     items = [(S["name"], abs_url(LP[lang]))]
     for i, seg in enumerate(parts):
-        name = title if i == len(parts) - 1 else UI[lang]["nav"].get(seg, seg)
+        name = title if i == len(parts) - 1 else UI[lang]["nav"].get(seg, seg.capitalize())
         items.append((name, abs_url(LP[lang] + "/".join(parts[:i + 1]) + "/")))
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": nm, "item": it}
