@@ -158,19 +158,20 @@
     drawThumbs();
 
     // one line per image: "path", "path | wide", or "path | wide | caption | DE | 中文" (or "path | | caption …" for a normal-width image with a caption);
-    // sizes: wide, large, small, 2/3, 1/2, the last two also with " right"; a "---" line starts a group and is kept as typed
+    // sizes: wide, large, small, 2/3, 1/2, the last two also with " right"; a final " qr" marks a QR code of the work's link; a "---" line starts a group and is kept as typed
     function workImgLine(m) {
       if (typeof m === 'string') return m;
-      return [m.src, [m.size || (m.wide ? 'wide' : ''), m.align || ''].join(' ').trim(), m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
+      return [m.src, [m.size || (m.wide ? 'wide' : ''), m.align || '', m.qr ? 'qr' : ''].join(' ').replace(/\s+/g, ' ').trim(), m.alt || '', m.alt_de || '', m.alt_zh || ''].join(' | ').replace(/( \| )+$/, '');
     }
     function parseWorkImg(t) {
       var p = t.split('|').map(function (v) { return v.trim(); });
-      var size = /^(wide|large|small|2\/3|1\/2)?(?:(?:^|\s+)(right))?$/.exec(p[1] || '') || [];
+      var size = /^(wide|large|small|2\/3|1\/2)?(?:(?:^|\s+)(right))?(?:(?:^|\s+)(qr))?$/.exec(p[1] || '') || [];
       if (t.indexOf('---') === 0 || p.length === 1 || (p.length === 2 && size[0])) return t;
       var o = { src: p[0] };
       if (size[1] === 'wide') o.wide = true;
       else if (size[1]) o.size = size[1];
       if (size[2]) o.align = size[2];
+      if (size[3]) o.qr = true;
       if (p[2]) o.alt = p[2];
       if (p[3]) o.alt_de = p[3];
       if (p[4]) o.alt_zh = p[4];
@@ -278,7 +279,7 @@
       h('div', { className: 'row' }, [tagsField('主題標籤 DE（留空＝德文頁顯示英文）', w, 'tags_de'), tagsField('主題標籤 中文（留空＝中文頁顯示英文）', w, 'tags_zh')]),
       field('分享預覽小字 Summary（貼到臉書、LINE 時的說明，也是搜尋結果的描述；留空＝用說明文字開頭）', w, 'summary', { area: true }),
       h('div', { className: 'row' }, [field('分享小字 DE', w, 'summary_de', { area: true }), field('分享小字 中文', w, 'summary_zh', { area: true })]),
-      field('開頭摘要 Lead（兩三句：觀眾在現場看到什麼；顯示在作品頁標題下方，較大的字；留空＝不顯示）', w, 'lead', { area: true }),
+      field('開頭摘要 Lead（兩三句：觀眾在現場看到什麼；顯示在作品頁資料表下方、內文之前，較大的字；留空＝不顯示）', w, 'lead', { area: true }),
       h('div', { className: 'row' }, [field('開頭摘要 DE', w, 'lead_de', { area: true }), field('開頭摘要 中文', w, 'lead_zh', { area: true })]),
       field('說明文字 English（空一行＝分段；以「# 」開頭＝小標題；圖片欄有「---」分組時，每個小標題或單獨一行「---」都另起一段，排在下一組圖片旁邊）', w, 'text', { area: true, cls: 'tall', after: drawBands }),
       field('說明文字 Deutsch（留空＝德文頁顯示英文；「# 」和「---」的位置要和英文一致）', w, 'text_de', { area: true, cls: 'tall', after: drawBands }),
@@ -289,7 +290,7 @@
       h('div', { className: 'row' }, [field('Credits DE', w, 'credits_de', { area: true }), field('Credits 中文', w, 'credits_zh', { area: true })]),
       field('封面圖（留空＝用第一張圖）', w, 'cover', { after: drawThumbs }),
       field('分享縮圖（貼到臉書時的圖；會自動裁成 1200×630 並加上標題；留空＝用封面）', w, 'share_image'),
-      h('label', {}, ['圖片（每行一個網址或 images/… 路徑，圖都照原比例、不裁切；行尾可以加寬度：不加＝兩張一列，落單的一張佔三分之二寬；「 | wide」＝佔滿整寬（重點、圖表）；「 | small」＝三張一列（細節）；「 | 2/3」或「 | 1/2」＝單獨一列、佔三分之二或一半寬，靠左，要靠右就寫「 | 1/2 right」；沒有影片時，第一張不加寬度也佔滿整寬；單獨一行「---」＝另起一組：說明文字有分段時，每組排在對應的那一段旁邊，沒有分段就只拉開間距；連續兩行「---」＝那一段文字旁邊不放圖；要加組的圖說就寫「--- 圖說 | DE | 中文」；要加單張的圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄是寬度，可以空著；新加的圖片要放進它所說明的那一組，不要直接加在最後）', imagesTa]),
+      h('label', {}, ['圖片（每行一個網址或 images/… 路徑，圖都照原比例、不裁切；行尾可以加寬度：不加＝兩張一列，落單的一張佔三分之二寬；「 | wide」＝佔滿整寬（重點、圖表）；「 | small」＝三張一列（細節）；「 | 2/3」或「 | 1/2」＝單獨一列、佔三分之二或一半寬，靠左，要靠右就寫「 | 1/2 right」；沒有影片時，第一張不加寬度也佔滿整寬；單獨一行「---」＝另起一組：說明文字有分段時，每組排在對應的那一段旁邊，沒有分段就只拉開間距；連續兩行「---」＝那一段文字旁邊不放圖；要加組的圖說就寫「--- 圖說 | DE | 中文」；QR code 圖片在寬度後加「 qr」（例如「 | small qr」），手機上會換成作品的第一個連結；要加單張的圖說就寫「路徑 | wide | 圖說 | DE | 中文」，第二欄是寬度，可以空著；新加的圖片要放進它所說明的那一組，不要直接加在最後）', imagesTa]),
       h('div', { className: 'actions' }, [btn('上傳圖片到 GitHub…', function () { upload.click(); }, 'sm'), upStatus, upload]),
       thumbs
     ]);

@@ -359,16 +359,17 @@ def clip(c, title=""):
 
 def work_img(x):
     """A work image: "path | size" or {"src", "wide"/"size", "align", "alt", "alt_de", "alt_zh"} (the alt is also
-    the caption). Returns (path, level, right, item or None). Sizes: wide/large = full width, none = two to a row,
-    small = three to a row, 2/3 and 1/2 = alone in the row, on the left or ("1/2 right") on the right."""
+    the caption). Returns (path, level, right, item or None, qr). Sizes: wide/large = full width, none = two to a row,
+    small = three to a row, 2/3 and 1/2 = alone in the row, on the left or ("1/2 right") on the right.
+    "qr" marks a QR code of the work's first link: phones show that link in its place."""
     item = x if isinstance(x, dict) else None
     if item:
-        src, words = x["src"], [x.get("size") or ("wide" if x.get("wide") else ""), x.get("align") or ""]
+        src, words = x["src"], [x.get("size") or ("wide" if x.get("wide") else ""), x.get("align") or "", "qr" if x.get("qr") else ""]
     else:
         src, _, words = x.partition("|")
         words = words.split()
     lv = next((LEVEL[t] for t in words if t in LEVEL), 2)
-    return src.strip(), lv, "right" in words and lv in ("w23", "w12"), item
+    return src.strip(), lv, "right" in words and lv in ("w23", "w12"), item, "qr" in words
 
 
 LEVEL = {"wide": 1, "large": 1, "small": 3, "2/3": "w23", "1/2": "w12"}
@@ -1087,8 +1088,12 @@ for L in LANGS:
                 if lv == 2 and not paired and lvs[i + 1:i + 2] != [2]:
                     lvs[i] = "w23"
                 paired = lv == 2 and not paired
-            for (k, (im, _, right, item)), lv in zip(ims, lvs):
+            qr_link = ""
+            for (k, (im, _, right, item, qr)), lv in zip(ims, lvs):
                 f = fig(k, im, (item.get("alt_" + L) or item.get("alt")) if item else "", lv)
+                if qr and w.get("links"):
+                    f = f.replace("<figure", '<figure data-qr', 1)
+                    qr_link = '<p class="qr-link">%s ↗</p>' % link_label(w["links"][0], L)
                 if lv in ("w23", "w12"):
                     runs.append((lv, [f.replace("<figure", '<figure class="%s%s"' % (lv, " right" if right else ""), 1)]))
                 elif runs and runs[-1][0] == lv and lv != 1:
@@ -1105,13 +1110,13 @@ for L in LANGS:
                 for r in range(0, len(fs), n):
                     row = fs[r:r + n]
                     out += '<div class="prow l%d%s">%s</div>' % (lv, " part" if len(row) < n else "", "".join(row))
-            return out
+            return out + qr_link
         numbered = iter(enumerate(parts))
         groups = [(cap, [next(numbered) for _ in ims]) for cap, ims in groups]
         text = tr(w, "text", L)
         # a translation may be missing: then the English text is shown, marked as English
         tl = HREFLANG[L] if L == "en" or w.get("text_" + L) else "en"
-        # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, above the facts
+        # an optional "lead" (+ _de/_zh): two or three sentences on what a visitor meets, below the facts
         wlead = tr(w, "lead", L)
         def prose_div(t, mark=False):
             h = opening(prose(t)) if mark else prose(t)
@@ -1159,8 +1164,8 @@ for L in LANGS:
                 '<div class="plates">%s</div>%s%s%s%s</article>') % (
             " bands" if bands else "", '<div class="band">' if bands else "", url(P + "works/"), esc(u["nav"]["works"]),
             esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
-            '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
-            meta(rows), txt,
+            meta(rows), '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
+            txt,
             plates, "</div>" if bands else "", rest,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(tr(w, "credits", L)) if L == "en" or w.get("credits_" + L) else '<span lang="en">%s</span>' % esc(w["credits"])) if w.get("credits") else "",
             pager(works, i, P + "works/%s/", "title", u["nav"]["works"], (P + "works/", u["nav"]["works"])))
