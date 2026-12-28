@@ -3,6 +3,7 @@
 
     pip install fonttools brotli
     python3 scripts/build-fonts.py <folder with the downloaded fonts>
+    python3 scripts/build-fonts.py --name      # only the subset for the Chinese name, no downloads needed
 
 The folder holds the font repositories as downloaded:
     open-huninn-font/font/jf-openhuninn-2.1.ttf          github.com/justfont/open-huninn-font
@@ -14,8 +15,10 @@ holding characters on the page. The first chunk holds every Chinese character th
 the rest cover the Big5 character set (for blog posts and chat answers). Subsetting makes them
 modified versions under the SIL OFL, so they get new names: "jf open huninn" is a Reserved Font
 Name. Writes assets/fonts/fonts.css and copies the licences to assets/fonts/LICENSES/.
+The artist's Chinese name is in the menu of every page, so its characters also get a file of their own,
+cut from the first chunk and declared last; pages without other Chinese titles then load only that.
 The note font (Iansui; Chinese body text uses the system sans) comes from scripts/fetch-google-fonts.py."""
-import glob, os, re, shutil, sys
+import glob, json, os, re, shutil, sys
 from fontTools.ttLib import TTFont
 from fontTools import subset
 
@@ -89,6 +92,30 @@ def rename(font, family):
         name.setName(val, nid, 1, 0, 0)
 
 
+def name_subset():
+    """The characters of site.name_zh as their own small file, declared last in fonts.css so it wins."""
+    with open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8") as f:
+        cps = sorted(set(ord(c) for c in json.load(f)["site"]["name_zh"]))
+    fn = "ltc-round-400-name.woff2"
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.name_IDs = ["*"]
+    opts.name_languages = ["*"]
+    f = subset.load_font(os.path.join(OUT, "ltc-round-400-00.woff2"), opts)
+    s = subset.Subsetter(opts)
+    s.populate(unicodes=cps)
+    s.subset(f)
+    subset.save_font(f, os.path.join(OUT, fn), opts)
+    path = os.path.join(OUT, "fonts.css")
+    with open(path, encoding="utf-8") as f:
+        css = [line for line in f.read().splitlines() if fn not in line]
+    css.append("@font-face { font-family: \"LTC Round\"; font-weight: 400; font-style: normal; font-display: swap; "
+               "src: url(\"%s\") format(\"woff2\"); unicode-range: %s; }" % (fn, ranges(cps)))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(css) + "\n")
+    print(fn, len(cps), os.path.getsize(os.path.join(OUT, fn)), "bytes")
+
+
 def main():
     # only this script's own files: the slices from fetch-google-fonts.py stay
     os.makedirs(os.path.join(OUT, "LICENSES"), exist_ok=True)
@@ -147,9 +174,10 @@ def main():
         shutil.copy(os.path.join(SRC, src), os.path.join(OUT, "LICENSES", dst))
     with open(os.path.join(OUT, "fonts.css"), "w", encoding="utf-8") as f:
         f.write("\n".join(css) + "\n")
+    name_subset()
     total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(OUT, "*")) if os.path.isfile(p))
     print("first chunk: %d characters used on the site; total %.1f MB" % (len(used), total / 1e6))
 
 
 if __name__ == "__main__":
-    main()
+    name_subset() if SRC == "--name" else main()

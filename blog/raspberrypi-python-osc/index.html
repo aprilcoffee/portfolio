@@ -30,22 +30,22 @@
 <script async src="/assets/analytics.js?v=605f92d3" data-ga="G-5XL9T33VG0"></script>
 <link rel="preload" href="/assets/fonts/Minipax-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Minipax-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e8c1561d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts.css?v=e8c1561d"></noscript>
 <link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=9c988424">
+<link rel="stylesheet" href="/assets/style.css?v=c991b09a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Raspberry Pi 以 Python 使用 OSC 通訊協定傳送資料", "datePublished": "2019-09-02", "inLanguage": "zh-Hant", "url": "https://liutingchun.com/blog/raspberrypi-python-osc/", "image": "https://liutingchun.com/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp", "description": "在 Python 中使用 OSC 通訊協定傳輸資料：Server / Client 的基本寫法。", "author": {"@type": "Person", "name": "Ting-Chun Liu", "url": "https://liutingchun.com/", "jobTitle": "Media artist"}, "mainEntityOfPage": "https://liutingchun.com/blog/raspberrypi-python-osc/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ting-Chun Liu", "item": "https://liutingchun.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog (archived)", "item": "https://liutingchun.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi 以 Python 使用 OSC 通訊協定傳送資料", "item": "https://liutingchun.com/blog/raspberrypi-python-osc/"}]}]</script>
 </head>
 <body>
 <header class="side" id="side" lang="en">
   <div class="side-head">
     <a class="brand" href="/"><span class="brand-en">Ting-Chun Liu</span><span class="brand-zh" lang="zh-Hant">劉庭均</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
+    <a class="lang-q" href="/zh/blog/" hreflang="zh-Hant" lang="zh-Hant">繁中</a><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
   </div>
   <nav class="nav" id="nav" aria-label="Main"><a href="/works/"><span>Works</span></a><a href="/workshops/"><span>Talks, Workshops &amp; Writing</span></a><a href="/about/"><span>About</span></a></nav>
   <nav class="langs" aria-label="Language"><a href="/blog/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/zh/blog/" hreflang="zh-Hant" lang="zh-Hant">繁中</a></nav>
 </header>
 <main class="main" id="main">
-<article class="post"><aside class="post-info" lang="en"><h1 lang="zh-Hant">Raspberry Pi 以 Python 使用 OSC 通訊協定傳送資料</h1><dl class="meta"><dt>Date</dt><dd>2019-09-02</dd><dt>Category</dt><dd>technique</dd><dt>Author</dt><dd><a href="https://liutingchun.com/about/">Ting-Chun Liu, media artist</a></dd></dl><a class="back" href="/blog/">← Blog Archive</a></aside><div class="prose post-body"><p>這篇來寫寫如何在Python當中使用OSC通訊協定傳輸基本的數字，稍微解釋一下何為OSC還有其應用範圍，然後做一個簡單的Server/Client端的使用說明，比較複雜的用途(Broadcast、Bundle、或是如何做複雜Parsing)就先跳過, 簡單易懂為主。</p>
+<article class="post"><aside class="post-info" lang="en"><p class="kicker mono"><a href="/blog/">Blog (archived)</a></p><h1 lang="zh-Hant">Raspberry Pi 以 Python 使用 OSC 通訊協定傳送資料</h1><dl class="meta"><dt>Date</dt><dd>2019-09-02</dd><dt>Category</dt><dd>technique</dd><dt>Author</dt><dd><a href="https://liutingchun.com/about/">Ting-Chun Liu, media artist</a></dd></dl></aside><div class="prose post-body"><p>這篇來寫寫如何在Python當中使用OSC通訊協定傳輸基本的數字，稍微解釋一下何為OSC還有其應用範圍，然後做一個簡單的Server/Client端的使用說明，比較複雜的用途(Broadcast、Bundle、或是如何做複雜Parsing)就先跳過, 簡單易懂為主。</p>
 <p>這篇使用的語言主要以 Python 為主，TouchDesigner, Processing, Unity 或是 MaxMsp 的 OSC 網路教學資源很多很多就自己查吧。看完這篇再搭配之前的 python GPIO 撰寫，就可以利用自己的 Raspberry Pi 和 PureData 製作自製電子樂器了～～</p>
 <p>OSC全名為 Open Sound Control，是個基於 UDP 的通訊協定(也可以用 TCP 不過就不贅述)，被大量應用於聲音相關軟體，可以做區域網路內簡單資料的傳輸。不管是跨機器、或是跨軟體，都是傳輸資料簡單好用的工具。舉例來說，當我要將 Ableton Live 中某一軌聲音的音量視覺化，便可以傳送一個 OSC 封包給 Processing 或是TouchDesigner，得到這個參數之後，便可以做調整。或是在基於 Raspberry Pi 中以 Python 撰寫的 GPIO 收到感測器訊號時，也可以將參數傳送到 PureData 來生成聲音。一個OSC的封包主要分為兩種OSC Message或是OSC Bundle，這邊以比較簡單常用的Message為主解釋。</p>
 <p>一個 OSC 的 Message 基本上分為三個部分</p>
@@ -54,7 +54,7 @@
 <p>OSC Arguments ： 是為實際傳輸的資料內容，可以是零個也可以是多個字串或數字。</p>
 <p>一個基本的OSC訊號傳輸時，可以只傳送兩個部分，Address Pattern還有Arguments</p>
 <p>假定我們在Max/Msp時用一個message框起來 就會長這樣</p>
-<figure><img src="/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp" srcset="/images/_w/480/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 480w, /images/_w/960/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 960w, /images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 2000w" sizes="(max-width: 800px) 100vw, 55vw" alt="" loading="lazy" decoding="async" onerror="if(this.src!=='/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp')this.src='/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp'"></figure>
+<figure><img src="/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp" srcset="/images/_w/480/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 480w, /images/_w/960/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 960w, /images/_w/1440/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 1440w, /images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp 2000w" sizes="(max-width: 800px) 92vw, (max-width: 900px) 55vw, (max-width: 1024px) 64vw, (max-width: 1452px) 62vw, 900px" width="2000" height="1151" alt="" loading="lazy" decoding="async" onerror="if(this.src!=='/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp')this.src='/images/wix/4eb1dd_c9bf8ebe609346249c6ff339643a8f68~mv2.webp'"></figure>
 <p>這裡是指Address Pattern為/msg 而 Arguments 也就是資料為 0 和 1 兩個</p>
 <p>題外話一下，Max/Msp的 udpSend , udpReceive都不是真的udp，而是指osc。</p>
 <p>在使用 OSC 時分為Client和Server兩端。我自己習慣上 Server 通常作為接收端，而Client通常作為發送端 (Boardcast時另當別論)。需要注意的是通常需要在Server端軟體開啟的情況下，Client再開啟會比較安全唷～～</p>
@@ -150,6 +150,6 @@ client.send(oscmsg)
   <div>© 2026 Ting-Chun Liu</div>
 </footer>
 
-<script src="/assets/site.js?v=c0ae48d7" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="/assets/effects.js?v=5115542e" defer></script>
+<script src="/assets/site.js?v=dda1c96b" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="/assets/effects.js?v=5115542e" defer></script>
 </body>
 </html>

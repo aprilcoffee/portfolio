@@ -30,22 +30,22 @@
 <script async src="/assets/analytics.js?v=605f92d3" data-ga="G-5XL9T33VG0"></script>
 <link rel="preload" href="/assets/fonts/Minipax-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Minipax-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts.css?v=53763a19"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e8c1561d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts.css?v=e8c1561d"></noscript>
 <link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/fonts-google.css?v=9f9792cf"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=9c988424">
+<link rel="stylesheet" href="/assets/style.css?v=c991b09a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Raspberry Pi 基本使用", "datePublished": "2019-01-17", "inLanguage": "zh-Hant", "url": "https://liutingchun.com/blog/raspberry-pi-basic/", "image": "https://liutingchun.com/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp", "description": "遠端操控、開機自動執行、影片播放、消除 3.5 音源雜訊等常見的 Raspberry Pi 使用經驗。", "author": {"@type": "Person", "name": "Ting-Chun Liu", "url": "https://liutingchun.com/", "jobTitle": "Media artist"}, "mainEntityOfPage": "https://liutingchun.com/blog/raspberry-pi-basic/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ting-Chun Liu", "item": "https://liutingchun.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog (archived)", "item": "https://liutingchun.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi 基本使用", "item": "https://liutingchun.com/blog/raspberry-pi-basic/"}]}]</script>
 </head>
 <body>
 <header class="side" id="side" lang="en">
   <div class="side-head">
     <a class="brand" href="/"><span class="brand-en">Ting-Chun Liu</span><span class="brand-zh" lang="zh-Hant">劉庭均</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
+    <a class="lang-q" href="/zh/blog/" hreflang="zh-Hant" lang="zh-Hant">繁中</a><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
   </div>
   <nav class="nav" id="nav" aria-label="Main"><a href="/works/"><span>Works</span></a><a href="/workshops/"><span>Talks, Workshops &amp; Writing</span></a><a href="/about/"><span>About</span></a></nav>
   <nav class="langs" aria-label="Language"><a href="/blog/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/zh/blog/" hreflang="zh-Hant" lang="zh-Hant">繁中</a></nav>
 </header>
 <main class="main" id="main">
-<article class="post"><aside class="post-info" lang="en"><h1 lang="zh-Hant">Raspberry Pi 基本使用</h1><dl class="meta"><dt>Date</dt><dd>2019-01-17</dd><dt>Category</dt><dd>technique</dd><dt>Author</dt><dd><a href="https://liutingchun.com/about/">Ting-Chun Liu, media artist</a></dd></dl><a class="back" href="/blog/">← Blog Archive</a></aside><div class="prose post-body"><p>因為近期接案使用頻繁(或是幫新銳動畫裝置藝術家<a href="https://gunter292.wixsite.com/gunter" target="_blank" rel="noopener">林瑜亮</a>於香港布展)，遂做個簡單的資料整理；包含遠端操控、開機自動執行、影片播放、3.5音源輸出消除雜音等等，做個常見的 Raspberry Pi 使用經驗分享。盼能拋磚引玉，得到更多分享與回饋。</p>
+<article class="post"><aside class="post-info" lang="en"><p class="kicker mono"><a href="/blog/">Blog (archived)</a></p><h1 lang="zh-Hant">Raspberry Pi 基本使用</h1><dl class="meta"><dt>Date</dt><dd>2019-01-17</dd><dt>Category</dt><dd>technique</dd><dt>Author</dt><dd><a href="https://liutingchun.com/about/">Ting-Chun Liu, media artist</a></dd></dl></aside><div class="prose post-body"><p>因為近期接案使用頻繁(或是幫新銳動畫裝置藝術家<a href="https://gunter292.wixsite.com/gunter" target="_blank" rel="noopener">林瑜亮</a>於香港布展)，遂做個簡單的資料整理；包含遠端操控、開機自動執行、影片播放、3.5音源輸出消除雜音等等，做個常見的 Raspberry Pi 使用經驗分享。盼能拋磚引玉，得到更多分享與回饋。</p>
 <p>隨著 Raspberry Pi 的價格逐漸親民，運算量也遠大於一代二代，第三代又內附 wifi 晶片，以Raspberry Pi 作為互動裝置的主機板門檻逐漸降低。想說整理一下最近對 Rapsberry Pi 的使用方法，以及一些十分重要的基礎。</p>
 <p>本篇文的撰寫有些操作的門檻，基本上不在 command line 的部分多做介紹。使用的皆為 Raspberry Pi 3 以上之型號，包含 Raspberry Pi 3 Model B, Raspberry Pi Model B+。</p>
 <hr />
@@ -67,7 +67,7 @@
 </code></pre>
 <p><strong>基本安裝設定：</strong></p>
 <p>開機後基本設定，在RPi的terminal中打上 sudo raspi-config 開始做初始化設定，在advance的部分開啟 scp, gpio, ssh, vnc, i2c。將時區設定好，並且將無線網路連線至手機熱點一次之後便會記憶。</p>
-<figure><img src="/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp" srcset="/images/_w/480/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 480w, /images/_w/960/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 960w, /images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 2000w" sizes="(max-width: 800px) 100vw, 55vw" alt="" loading="lazy" decoding="async" onerror="if(this.src!=='/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp')this.src='/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp'"></figure>
+<figure><img src="/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp" srcset="/images/_w/480/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 480w, /images/_w/960/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 960w, /images/_w/1440/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 1440w, /images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp 2000w" sizes="(max-width: 800px) 92vw, (max-width: 900px) 55vw, (max-width: 1024px) 64vw, (max-width: 1452px) 62vw, 900px" width="2000" height="1494" alt="" loading="lazy" decoding="async" onerror="if(this.src!=='/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp')this.src='/images/wix/4eb1dd_341b6ac20bdd4ae88c19db1de94d0391~mv2.webp'"></figure>
 <p>開啟VNC之後，便可以在自己電腦使用軟體 VNC Viewer 連線ip直接操作RPi的桌面。</p>
 <p><a href="https://www.realvnc.com/en/connect/download/viewer/" target="_blank" rel="noopener">https://www.realvnc.com/en/connect/download/viewer/</a></p>
 <p>RPi上不需要另外安裝下載，再advanced options設定時便會自動安裝。</p>
@@ -126,6 +126,6 @@ sudo pkill omxplayer
   <div>© 2026 Ting-Chun Liu</div>
 </footer>
 
-<script src="/assets/site.js?v=c0ae48d7" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="/assets/effects.js?v=5115542e" defer></script>
+<script src="/assets/site.js?v=dda1c96b" data-p5="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" data-effects="/assets/effects.js?v=5115542e" defer></script>
 </body>
 </html>

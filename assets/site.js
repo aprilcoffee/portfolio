@@ -147,9 +147,10 @@
     });
   }
 
-  // p5.js effects: loaded only when a page has one, after everything else is done,
+  // p5.js effects: loaded only when a page shows one (phones hide the signal line), after everything else is done,
   // so they never compete with the content for bandwidth.
-  if (!me || !document.querySelector('[data-effect]')) return;
+  var shown = Array.prototype.some.call(document.querySelectorAll('[data-effect]'), function (el) { return el.getClientRects().length; });
+  if (!me || !shown) return;
   function load(src, cb) {
     var s = document.createElement('script');
     s.src = src;

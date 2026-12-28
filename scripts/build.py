@@ -106,7 +106,7 @@ def img_src(u, w):
 
 # smaller copies of local photos (images/_w/<width>/…webp), made once with Pillow and kept in the repo,
 # so phones and grids load an image of about the size they show; without Pillow the page uses the original only
-RESP_W = (480, 960)
+RESP_W = (480, 960, 1440)
 try:
     from PIL import Image as _PIL
 except ImportError:
@@ -114,18 +114,26 @@ except ImportError:
 _sizes = {}
 
 
+def img_size(u):
+    """(width, height) of a local image, (0, 0) if unknown."""
+    rel = (u or "").lstrip("/")
+    if rel not in _sizes:
+        _sizes[rel] = (0, 0)
+        if _PIL is not None and rel.startswith("images/"):
+            try:
+                with _PIL.open(os.path.join(ROOT, rel)) as im:
+                    _sizes[rel] = im.size
+            except OSError:
+                pass
+    return _sizes[rel]
+
+
 def srcset(u):
     rel = (u or "").lstrip("/")
     if _PIL is None or not re.match(r"^images/(?!_w/).+\.(jpe?g|png|webp)$", rel, re.I):
         return ""
     src = os.path.join(ROOT, rel)
-    if rel not in _sizes:
-        try:
-            with _PIL.open(src) as im:
-                _sizes[rel] = im.size[0]
-        except OSError:
-            _sizes[rel] = 0
-    full = _sizes[rel]
+    full = img_size(rel)[0]
     out = []
     for vw in RESP_W:
         if vw >= full * 0.85:
@@ -268,15 +276,32 @@ def og_card(u, title, sub, slug):
     return crel
 
 
-def img(u, w, alt="", cls="", lazy=True, sizes=None):
+# how wide each kind of image is shown, in % of the window: phones, 801-900px, 901-1024px, wider
+# (the page stops growing at 1452px), and the shape it is cropped to, if any. Update when a grid in style.css changes.
+SHOWN = {
+    "l1": (92, 92, 51, 56), "l2": (92, 49, 27, 30), "l3": (28, 30, 17, 18), "w23": (92, 61, 34, 37), "w12": (69, 46, 25, 28),
+    "video": (92, 92, 51, 56, 16 / 9), "post": (92, 55, 64, 62), "shop": (44, 46, 25, 27),
+    "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 63, 1.5), "wide": (92, 31, 31, 31, 1.5), "cell": (44, 31, 31, 31, 1.5),
+    "perf": (82, 43, 43, 30, 16 / 9), "talk": (44, 30, 23, 23, 16 / 9), "shop-card": (44, 23, 23, 23, 1.5),
+    "friend": (44, 23, 23, 18, 1), "text": (23, 11, 9, 7, 4 / 3),
+}
+
+
+def img_sizes(u, kind):
+    phone, small, tablet, wide, *box = SHOWN.get(kind, SHOWN["l1"])
+    k = max(1, img_ratio(u) / box[0]) if box else 1  # a picture wider than its box fills it by height
+    return "(max-width: 800px) %.0fvw, (max-width: 900px) %.0fvw, (max-width: 1024px) %.0fvw, (max-width: 1452px) %.0fvw, %.0fpx" % (
+        phone * k, small * k, tablet * k, wide * k, wide * k * 14.52)
+
+
+def img(u, w, alt="", cls="", lazy=True, kind="l1"):
     fb = asset(u)
     ss = srcset(u)
-    if ss and not sizes:  # how wide the image is shown: grid cards, half the plates, or a full plate
-        sizes = ("(max-width: 800px) 100vw, 55vw" if w >= 1400 else "(max-width: 800px) 100vw, 30vw" if w >= 1000
-                 else "(max-width: 800px) 100vw, (max-width: 1024px) 45vw, 30vw")
-    return ('<img src="%s"%s alt="%s" loading="%s" decoding="async"%s '
+    iw, ih = img_size(u)
+    return ('<img src="%s"%s%s alt="%s" loading="%s" decoding="async"%s '
             'onerror="if(this.src!==\'%s\')this.src=\'%s\'">') % (
-        esc(img_src(u, w)), ' srcset="%s" sizes="%s"' % (esc(ss), sizes) if ss else "", esc(alt), "lazy" if lazy else "eager",
+        esc(img_src(u, w)), ' srcset="%s" sizes="%s"' % (esc(ss), img_sizes(u, kind)) if ss else "",
+        ' width="%d" height="%d"' % (iw, ih) if iw else "", esc(alt), "lazy" if lazy else "eager",
         ' class="%s"' % cls if cls else "", esc(fb), esc(fb))
 
 
@@ -318,7 +343,7 @@ def embed(u, thumb="", title="", lang="en"):
     # A thumbnail that swaps itself for the player on click keeps pages light.
     return ('<button class="embed lite" type="button" data-src="%s" aria-label="%s%s">'
             '%s<span class="play" aria-hidden="true"></span></button>') % (
-        esc(src), esc(UI[lang]["play"]), esc((": " if lang != "zh" else "：") + title) if title else "", img(thumb, 1280, title))
+        esc(src), esc(UI[lang]["play"]), esc((": " if lang != "zh" else "：") + title) if title else "", img(thumb, 1280, title, kind="video"))
 
 
 def clip(c, title=""):
@@ -326,8 +351,10 @@ def clip(c, title=""):
     muted; anything with sound waits for the play button."""
     attrs = ('autoplay muted loop playsinline preload="auto"' if c.get("loop")
              else 'controls playsinline preload="none"')
-    return '<figure class="clip"><video %s src="%s"%s aria-label="%s"></video></figure>' % (
-        attrs, esc(asset(c["src"])), ' poster="%s"' % esc(asset(c["poster"])) if c.get("poster") else "", esc(title))
+    w, h = img_size(c.get("poster"))
+    return '<figure class="clip"><video %s src="%s"%s%s aria-label="%s"></video></figure>' % (
+        attrs, esc(asset(c["src"])), ' poster="%s"' % esc(asset(c["poster"])) if c.get("poster") else "",
+        ' width="%d" height="%d"' % (w, h) if w else "", esc(title))
 
 
 def work_img(x):
@@ -357,19 +384,8 @@ def is_group(x):
 
 def img_ratio(u):
     """width / height of a local image (for rows of pictures that keep their proportions), 1.5 if unknown."""
-    rel = (u or "").lstrip("/")
-    if rel not in _ratios:
-        _ratios[rel] = 1.5
-        if _PIL is not None and rel.startswith("images/"):
-            try:
-                with _PIL.open(os.path.join(ROOT, rel)) as im:
-                    _ratios[rel] = im.size[0] / im.size[1]
-            except OSError:
-                pass
-    return _ratios[rel]
-
-
-_ratios = {}
+    iw, ih = img_size(u)
+    return iw / ih if ih else 1.5
 
 
 def cover_of(w):
@@ -490,10 +506,10 @@ def post_html(src):
     # images -> figures (alt text is the caption)
     h = re.sub(r'<p>\s*<img alt="([^"]*)" src="([^"]+)"\s*/?>\s*</p>',
                lambda m: "<figure>%s%s</figure>" % (
-                   img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1))),
+                   img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1)), kind="post"),
                    "<figcaption>%s</figcaption>" % m.group(1) if m.group(1) else ""), h)
     h = re.sub(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>',
-               lambda m: img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1))), h)
+               lambda m: img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1)), kind="post"), h)
     # links: old site -> new pages, external -> new tab
     h = re.sub(r'<a href="([^"]+)">(.*?)</a>', lambda m: a(html.unescape(m.group(1)), m.group(2)), h)
     return h
@@ -541,7 +557,7 @@ LANG_NAME = {"en": "EN", "de": "DE", "zh": "繁中"}
 UI = {
     "en": {
         "nav": {"works": "Works", "workshops": "Talks, Workshops & Writing", "about": "About", "blog": "Blog (archived)", "friends": "Friends"},
-        "menu": "Menu", "more": "More", "language": "Language", "privacy": "Privacy",
+        "menu": "Menu", "cats": {"technique": "technique", "works": "works"}, "more": "More", "language": "Language", "privacy": "Privacy",
         "selected": "Selected works", "all_works": "All works (%d) →",
         "works_desc": "Selected works by %s, %s–%s: installations, performances, internet art and artistic research on AI.",
         "Email": "Email", "bio_label": "Short bio", "bio_copy": "Copy", "bio_copied": "Copied", "contact_note": "Workshops, talks and collaborations: please get in touch by email.", "work_by": "%s by %s, %s.",
@@ -577,7 +593,7 @@ UI = {
     },
     "de": {
         "nav": {"works": "Arbeiten", "workshops": "Vorträge, Workshops & Texte", "about": "Über mich", "blog": "Blog (archiviert)", "friends": "Freunde"},
-        "menu": "Menü", "more": "Mehr", "language": "Sprache", "privacy": "Datenschutz",
+        "menu": "Menü", "cats": {"technique": "Technik", "works": "Arbeiten"}, "more": "Mehr", "language": "Sprache", "privacy": "Datenschutz",
         "selected": "Ausgewählte Arbeiten", "all_works": "Alle Arbeiten (%d) →",
         "works_desc": "Ausgewählte Arbeiten von %s, %s–%s: Installationen, Performances, Netzkunst und künstlerische Forschung zu KI.",
         "Email": "E-Mail", "bio_label": "Kurzbiografie", "bio_copy": "Kopieren", "bio_copied": "Kopiert", "contact_note": "Workshops, Vorträge und Kooperationen: Anfragen bitte per E-Mail.", "work_by": "%s von %s, %s.",
@@ -613,7 +629,7 @@ UI = {
     },
     "zh": {
         "nav": {"works": "創作計畫", "workshops": "講座、工作坊與書寫", "about": "關於", "blog": "部落格（封存）", "friends": "朋友"},
-        "menu": "選單", "more": "更多", "language": "語言", "privacy": "隱私權",
+        "menu": "選單", "cats": {"technique": "技術", "works": "作品"}, "more": "更多", "language": "語言", "privacy": "隱私權",
         "selected": "精選作品", "all_works": "全部作品（%d）→",
         "works_desc": "%s的精選作品，%s–%s：裝置、音像演出、網路藝術，以及關於人工智慧的藝術研究。",
         "Email": "信箱", "bio_label": "簡介", "bio_copy": "複製", "bio_copied": "已複製", "contact_note": "工作坊、講座與合作邀約，歡迎來信。", "work_by": "%s，%s，%s。",
@@ -709,6 +725,9 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
     switch = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
         url(alts[l] if alts else LP[l] + (section + "/" if section else "")), HREFLANG[l], HREFLANG[l],
         ' class="on" aria-current="true"' if l == lang else "", LANG_NAME[l]) for l in SHOWN_LANGS if l not in SWITCH_HIDDEN_LANGS or l == lang)
+    quick = "".join('<a class="lang-q" href="%s" hreflang="%s" lang="%s">%s</a>' % (
+        url(alts[l] if alts else LP[l] + (section + "/" if section else "")), HREFLANG[l], HREFLANG[l], LANG_NAME[l])
+        for l in SHOWN_LANGS if l != lang and l not in SWITCH_HIDDEN_LANGS)
     hreflang = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (HREFLANG[l], esc(abs_url(p)))
                        for l, p in (alts or {}).items())
     if alts:
@@ -758,7 +777,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
 <header class="side" id="side"{side_lang}>
   <div class="side-head">
     <a class="brand" href="{home}"><span class="brand-en">{name}</span><span class="brand-zh" lang="zh-Hant">{zh}</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="{menu}" aria-expanded="false">{menu}</button>
+    {quick}<button class="menu-btn" id="menuBtn" aria-label="{menu}" aria-expanded="false">{menu}</button>
   </div>
   <nav class="nav" id="nav" aria-label="{main_nav}">{nav}</nav>
   <nav class="langs" aria-label="{language}">{switch}</nav>
@@ -787,7 +806,7 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
            locale_alt="".join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[l] for l in (alts or {}) if l != lang),
            fb=('<meta property="fb:app_id" content="%s">\n' % esc(S["fb_app_id"])) if S.get("fb_app_id") else "",
            ga=ga, ld=ld_tag, home=url(LP[lang]), imp=url("impressum/"), dsg=url("datenschutz/"), nav=nav, foot_nav=foot_nav, more=u["more"], switch=switch,
-           menu=u["menu"], main_nav=u["main_nav"], language=u["language"], privacy=u["privacy"], email=esc(S.get("email_alt") or S["email"]), links=links,
+           menu=u["menu"], quick=quick, main_nav=u["main_nav"], language=u["language"], privacy=u["privacy"], email=esc(S.get("email_alt") or S["email"]), links=links,
            year=datetime.date.today().year, full=" full" if full else "", body=body,
            # German pages: a one-time notice that parts of the translation were made with AI (assets/site.js shows it)
            mt='<div class="mt-note" id="mtNote" role="status" hidden><p>%s<span lang="en">%s</span></p><button type="button">%s</button></div>' % (
@@ -806,13 +825,17 @@ def person(lang):
     return p
 
 
-def pager(items, i, base, label, noun):
+def pager(items, i, base, label, noun, back=None):
+    """back: (list url, label) shown in the empty slot of the first and the last item."""
     prev = items[i - 1] if i > 0 else None
     nxt = items[i + 1] if i < len(items) - 1 else None
-    one = lambda it, n, arrow: ('<a href="%s"><span class="mono">%s</span><span class="t">%s</span></a>' % (
-        url(base % it["slug"]), arrow, esc(it[label])))
-    return '<nav class="pager" aria-label="%s">%s%s</nav>' % (
-        noun, one(prev, i, "←") if prev else "<span></span>", one(nxt, i + 2, "→") if nxt else "<span></span>")
+    link = lambda href, arrow, text: '<a href="%s"><span class="mono">%s</span><span class="t">%s</span></a>' % (
+        url(href), arrow, esc(text))
+    left = (link(base % prev["slug"], "←", prev[label]) if prev else
+            link(back[0], "←", back[1]) if back else "<span></span>")
+    right = (link(base % nxt["slug"], "→", nxt[label]) if nxt else
+             link(back[0], "→", back[1]) if back else "<span></span>")
+    return '<nav class="pager" aria-label="%s">%s%s</nav>' % (noun, left, right)
 
 
 def page_head(title, lead=""):
@@ -849,7 +872,7 @@ def work_card(w, lang, kw=False):
     size = " " + w["size"] if kw and w.get("size") in ("large", "wide") else ""
     return ('<a class="card%s" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s%s</span>'
             '<span class="mono">%s</span>%s%s</div></a>') % (
-        size, url(LP[lang] + "works/%s/" % w["slug"]), img(c, 900, work_alt(w, lang)) if c else '<span class="ph">%s</span>' % esc(w["title"]),
+        size, url(LP[lang] + "works/%s/" % w["slug"]), img(c, 900, work_alt(w, lang), kind=(w.get("size") or "cell") if kw else "home") if c else '<span class="ph">%s</span>' % esc(w["title"]),
         esc(w["title"]), '<span class="zh" lang="zh-Hant">%s</span>' % esc(w["title_zh"]) if w.get("title_zh") else "",
         esc(w.get("year")) + (" · " + esc(tr(w, "status", lang)) if w.get("status") else ""),
         # collaborations are named on every card, not only on the work page (part before ";" = the people)
@@ -990,12 +1013,12 @@ for L in LANGS:
 
     SHORT_HOST = {"thephotographersgallery.org.uk": "The Photographers’ Gallery"}
     # each performance record and talk recording opens on Vimeo / YouTube / the host's site in a new tab
-    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch", pid="", plain=""):
+    def watch_card(href, thumb, title, sub, note, title_lang="", ph="", more="", verb="watch", pid="", plain="", kind="perf"):
         v = video_id(href)
         where = "YouTube" if v and v[0] == "youtube" else "Vimeo" if v else urlparse(href).netloc.replace("www.", "")
         where = SHORT_HOST.get(where, where)
         # plain: a readable form of a title made of special characters, for alt text and analytics
-        pic = img(thumb, 1100, plain or title) if thumb else '<span class="ph">%s</span>' % esc(ph or plain or title)
+        pic = img(thumb, 1100, plain or title, kind=kind) if thumb else '<span class="ph">%s</span>' % esc(ph or plain or title)
         return ('<div class="perf-item"%s><a class="perf-card" href="%s" target="_blank" rel="noopener"%s><div class="thumb">%s'
                 '<span class="watch">%s</span></div><div class="cap"><h3%s>%s</h3>%s%s</div></a>') % (
             ' id="%s"' % esc(pid) if pid else "", esc(href), ' data-title="%s"' % esc(plain) if plain else "", pic, esc(u[verb] % where), title_lang, esc(title),
@@ -1049,8 +1072,7 @@ for L in LANGS:
             return '<figure%s>%s%s</figure>' % (
                 ' style="--r:%.4f"' % img_ratio(im),
                 img(im, {1: 1600, "w23": 1200, 3: 700}.get(lv, 1000), cap or work_alt(w, L, k + 1, n_ims),
-                    sizes="(max-width: 800px) %s, %s" % ("75vw" if lv == "w12" else "100vw",
-                                                         {1: "60vw", "w23": "40vw", 3: "20vw"}.get(lv, "30vw"))),
+                    kind=lv if isinstance(lv, str) else "l%d" % lv),
                 '<figcaption>%s</figcaption>' % esc(cap) if cap else "")
 
         def group_html(cap, ims, first, before=""):
@@ -1133,15 +1155,15 @@ for L in LANGS:
                 plates = group_html(*groups[0], False, media)
                 secs = secs[:1]
             txt = "".join(secs)
-        body = ('<article class="work%s">%s<aside class="work-info"><h1>%s</h1>%s%s%s%s</aside>'
+        body = ('<article class="work%s">%s<aside class="work-info"><p class="kicker mono"><a href="%s">%s</a></p><h1>%s</h1>%s%s%s%s</aside>'
                 '<div class="plates">%s</div>%s%s%s%s</article>') % (
-            " bands" if bands else "", '<div class="band">' if bands else "",
+            " bands" if bands else "", '<div class="band">' if bands else "", url(P + "works/"), esc(u["nav"]["works"]),
             esc(w["title"]), '<p class="zh" lang="zh-Hant">%s</p>' % esc(w["title_zh"]) if w.get("title_zh") else "",
             '<p class="work-lead"%s>%s</p>' % ("" if L == "en" or w.get("lead_" + L) else ' lang="en"', esc(wlead)) if wlead else "",
             meta(rows), txt,
             plates, "</div>" if bands else "", rest,
             '<details class="credits"><summary class="mono">%s</summary><p>%s</p></details>' % (esc(u["Credits"]), esc(tr(w, "credits", L)) if L == "en" or w.get("credits_" + L) else '<span lang="en">%s</span>' % esc(w["credits"])) if w.get("credits") else "",
-            pager(works, i, P + "works/%s/", "title", u["nav"]["works"]))
+            pager(works, i, P + "works/%s/", "title", u["nav"]["works"], (P + "works/", u["nav"]["works"])))
         generic = u["work_desc"] % (w["title"], w.get("year"), tr(w, "type", L) or u["work"], lname(L))
         # the description names the artist in full, then the work's own text
         by = u["work_by"] % (tr(w, "type", L) or u["work"], lname(L), w.get("year"))
@@ -1233,7 +1255,9 @@ for L in LANGS:
          '<p class="contact-note">%s</p></div>%s</aside>'
          '<div class="about-main">%s%s</div></div>' % (
              esc(u["about"]), esc(u["bio_label"]), esc(u["bio_copied"]), esc(u["bio_copy"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
-             '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>' % (
+             '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>'
+             # open before the first paint on wide screens, so nothing moves (assets/site.js follows a resize)
+             '<script>if(window.matchMedia&&matchMedia("(min-width:1025px)").matches)document.getElementById("about-more").open=true</script>' % (
                  esc(u["about_more"]), "" if L == "en" or D["about"].get("text_" + L) else ' lang="en"', prose(more)) if more else "",
              cv),
          ld=dict(person(L), description=bio, keywords=u["tags"]["about"]), og_type="profile", section="about", lang=L, alts=each("about/"), og_title=tr(S, "share_title", L) or None)
@@ -1252,7 +1276,7 @@ for L in LANGS:
         pics = shop_pics(x)
         return ('<a class="card shop-card" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s</span>'
                 '<span class="mono">%s</span><span class="kw">%s</span></div></a>') % (
-            url(P + "workshops/%s/" % x["slug"]), img(x.get("card") or pics[0], 900, tr(x, "title", L)) if pics or x.get("card") else '<span class="ph">%s</span>' % esc(x["title"]),
+            url(P + "workshops/%s/" % x["slug"]), img(x.get("card") or pics[0], 900, tr(x, "title", L), kind="shop-card") if pics or x.get("card") else '<span class="ph">%s</span>' % esc(x["title"]),
             esc(tr(x, "title", L)), esc(x.get("with") and u["work_with"] % x["with"] or ""), esc(tr(x, "summary", L)))
 
     # upcoming and recent talks and workshops come from the CV ("Lectures, Talks & Workshops"): a row whose
@@ -1316,7 +1340,7 @@ for L in LANGS:
     # (title / title_zh, subtitle, venue + _de/_zh); otherwise the CV line as it is
     def text_row(it):
         href = it.get("url") or abs_url(P + "about/") + "#cv-publications-writing"
-        pic = img(it["thumb"], 240, "") if it.get("thumb") else '<span class="ph"></span>'
+        pic = img(it["thumb"], 240, "", kind="text") if it.get("thumb") else '<span class="ph"></span>'
         en = lambda k: ' lang="en"' if L != "en" and not it.get(k + "_" + L) else ""
         if it.get("title"):
             head = '<span class="t"%s>%s</span>%s%s' % (
@@ -1338,7 +1362,7 @@ for L in LANGS:
 
     talks = [it for it in D.get("press", []) if it.get("group") == "watch" and it.get("url")]
     talk_html = "".join(watch_card(it["url"], it.get("thumb"), it["title"], " · ".join(x for x in (it.get("outlet"), (it.get("date") or "")[:4]) if x),
-                                   tr(it, "note", L), ' lang="en"' if L != "en" else "", (it.get("outlet") or "").split(",")[0]) for it in talks)
+                                   tr(it, "note", L), ' lang="en"' if L != "en" else "", (it.get("outlet") or "").split(",")[0], kind="talk") for it in talks)
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
          page_head(u["nav"]["workshops"], u["workshops_lead"]) + jump +
          soon_html +
@@ -1355,7 +1379,7 @@ for L in LANGS:
     for i, x in enumerate(shops):
         pics = shop_pics(x)
         alts = [(i.get("alt_" + L) or i.get("alt")) if isinstance(i, dict) else None for i in x.get("images", [])]
-        figs = ["<figure>%s</figure>" % img(im, 1600 if k == 0 else 1000, alts[k] or "%s (%d/%d)" % (tr(x, "title", L), k + 1, len(pics)))
+        figs = ["<figure>%s</figure>" % img(im, 1600 if k == 0 else 1000, alts[k] or "%s (%d/%d)" % (tr(x, "title", L), k + 1, len(pics)), kind="l1" if k == 0 else "shop")
                 for k, im in enumerate(pics)]
         # the cover at full width, the other images smaller in two columns (click to enlarge)
         plates = (figs[0].replace("<figure>", '<figure class="hero">', 1) if figs else "") + (
@@ -1375,7 +1399,7 @@ for L in LANGS:
             ('<div class="held"><h2 class="mono">%s</h2><p>%s</p></div>' % (esc(u["held"]), "<br>".join(linkify(h) for h in held.split("\n") if h.strip())) if held else "") +
             # photo credits (site.json "credits", + _de/_zh), e.g. for documentation by a photographer
             ('<p class="credits">%s</p>' % esc(tr(x, "credits", L)) if tr(x, "credits", L) else ""),
-            contact, plates, pager(shops, i, P + "workshops/%s/", "title", u["nav"]["workshops"]))
+            contact, plates, pager(shops, i, P + "workshops/%s/", "title", u["nav"]["workshops"], (P + "workshops/", u["nav"]["workshops"])))
         desc = summary(tr(x, "summary", L) or text, 100 if L == "zh" else 155, words=L != "zh")
         page(P + "workshops/%s/" % x["slug"], tr(x, "title", L), desc, body, image=og_card(x.get("share_image") or pics[0], x["title"], "Workshop · Ting-Chun Liu", "workshop-" + x["slug"]) if (x.get("share_image") or pics) else None, og_type="article",
              ld={k: v for k, v in {"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Workshop", "name": tr(x, "title", L),
@@ -1399,7 +1423,7 @@ for L in LANGS:
             order.append(y)
         groups[y].append('<li><a href="%s" lang="%s"><span class="t">%s</span><span class="cat mono">%s</span>'
                          '<span class="ex">%s</span></a></li>' % (
-                             url("blog/%s/" % p["slug"]), p.get("lang", "zh-Hant"), esc(p["title"]), esc(p.get("category")),
+                             url("blog/%s/" % p["slug"]), p.get("lang", "zh-Hant"), esc(p["title"]), esc(u["cats"].get(p.get("category"), p.get("category"))),
                              esc(p.get("excerpt"))))
     page(P + "blog/", u["blog_title"], share_text("blog", L, u["blog_desc"] % lname(L)),
          page_head(u["blog_title"], u["blog_lead"]) +
@@ -1408,7 +1432,7 @@ for L in LANGS:
          section="blog", lang=L, alts=each("blog/"))
 
     def friend(f):
-        thumb = img(f["image"], 600, f["name"]) if f.get("image") else '<span class="ph">%s</span>' % esc(f["name"])
+        thumb = img(f["image"], 600, f["name"], kind="friend") if f.get("image") else '<span class="ph">%s</span>' % esc(f["name"])
         if not f.get("url"):  # site no longer online: keep the name, drop the link
             return '<div class="card"><div class="thumb">%s</div><div class="cap"><span class="t">%s</span></div></div>' % (
                 thumb, esc(f["name"]))
@@ -1446,12 +1470,12 @@ CUR[0] = "en"
 for i, p in enumerate(posts):
     src = read_post(p["slug"])
     desc = p.get("excerpt") or summary(src)
-    body = ('<article class="post"><aside class="post-info" lang="en"><h1 lang="%s">%s</h1>%s<a class="back" href="%s">← Blog Archive</a></aside>'
+    body = ('<article class="post"><aside class="post-info" lang="en"><p class="kicker mono"><a href="%s">%s</a></p><h1 lang="%s">%s</h1>%s</aside>'
             '<div class="prose post-body">%s</div>%s</article>') % (
-        p.get("lang", "zh-Hant"), esc(p["title"]),
+        url("blog/"), esc(UI["en"]["nav"]["blog"]), p.get("lang", "zh-Hant"), esc(p["title"]),
         meta([("Date", esc(p["date"])), ("Category", esc(p.get("category"))),
               ("Author", a(abs_url("about/"), esc("%s, media artist" % S["name"])))]),
-        url("blog/"), post_html(src), pager(posts, i, "blog/%s/", "title", "Posts"))
+        post_html(src), pager(posts, i, "blog/%s/", "title", "Posts", ("blog/", UI["en"]["nav"]["blog"])))
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
           "inLanguage": p.get("lang", "zh-Hant"), "url": abs_url("blog/%s/" % p["slug"]),
           "image": asset_abs(p.get("cover") or S.get("og_image")), "description": desc,
