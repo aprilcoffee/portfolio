@@ -46,6 +46,19 @@ https://liutingchun.com 的原始碼：從 Wix 搬出來的個人網站，由 Gi
 - 舊網站 `liutingchun.com/...` 的連結會自動改指到新頁面（對照表在各作品的 `aliases`）。
 - `hidden: true` 的作品或文章不會出現在網站。
 
+### 寫一篇 Writing
+
+在 `notes/` 資料夾新增一個 `<網址名稱>.md`（例如 `notes/warm-gpu.md`，網址就是 `/writing/warm-gpu/`），開頭兩行寫標題和日期，空一行之後是內文（一般 Markdown，跟文章一樣）：
+
+```
+title: On keeping the GPU warm
+date: 2026-12-27
+
+內文……
+```
+
+檔名以 `_` 開頭（例如 `_draft.md`）＝草稿，不會出現在網站。push 之後會出現在 `/writing/` 列表，新的在上面。目前沒有任何頁面連到這裡，搜尋引擎也不會收錄（`build.py` 的 `WRITING_PUBLIC = False`）；要公開時改成 `True`，再自己決定要從哪裡加連結。網址名稱不能跟舊部落格文章重複，重複的話網站不會建置成功。
+
 ## 翻譯
 
 | 要翻譯的東西 | 寫在哪裡 |

@@ -326,7 +326,19 @@ button.embed.lite:hover img { opacity: 1; }
 .post-body img { max-width: 100%; height: auto; }
 .post-body figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; }
 .post-body .embed { margin: 2em 0; }
-.post-body a, .prose a { overflow-wrap: anywhere; }  /* long URLs break instead of pushing the page sideways on phones */
+.post-body a, .prose a { overflow-wrap: anywhere; }
+
+/* ---------- writing (notes/) ---------- */
+.notes-list { list-style: none; padding: 0; margin: 0; max-width: 52rem; border-top: 1px solid var(--line); }
+.notes-list a { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.notes-list .mono { color: var(--mut); }
+.notes-list .t { font-size: var(--fs-body); }
+.notes-list a:hover .t { text-decoration: underline; text-underline-offset: 0.25rem; text-decoration-thickness: 1px; }
+.note { max-width: 38rem; }
+.note h1 { font-size: clamp(1.75rem, 2vw, 2.0313rem); line-height: 1.15; }
+.note .date { margin: 0.75rem 0 2.5rem; color: var(--mut); }
+.note .post-body { line-height: 1.75; }
+@media (max-width: 800px) { .notes-list a { grid-template-columns: 1fr; gap: 0.25rem; } }  /* long URLs break instead of pushing the page sideways on phones */
 
 /* ---------- friends ---------- */
 .grid.friends { grid-template-columns: repeat(5, 1fr); gap: 2.5rem var(--gap); }
@@ -482,8 +494,8 @@ button.embed.lite:hover img { opacity: 1; }
 .perf.talks h3 { font-size: 1.0625rem; }
 .perf.talks p { font-size: 0.875rem; line-height: 1.5; }
 .perf.talks .ph { font-family: var(--mono); font-weight: 400; font-size: 1.5rem; color: var(--mut); }
-.work-info .kicker, .post-info .kicker { margin-bottom: 0.875rem; color: var(--mut); }
-.work-info .kicker a:hover, .post-info .kicker a:hover { color: var(--ink); }
+.work-info .kicker, .post-info .kicker, .note .kicker { margin-bottom: 0.875rem; color: var(--mut); }
+.work-info .kicker a:hover, .post-info .kicker a:hover, .note .kicker a:hover { color: var(--ink); }
 @media (max-width: 1024px) { .perf.talks { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) { .perf.talks { grid-template-columns: 1fr; } }
 .prose ul.dots { list-style: none; padding: 0; margin: 0.6em 0 0; }

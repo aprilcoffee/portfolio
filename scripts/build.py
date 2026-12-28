@@ -36,6 +36,7 @@ esc = lambda s: html.escape(str(s or ""), quote=True)
 works = [w for w in D["works"] if not w.get("hidden")]
 posts = [p for p in D.get("writing", []) if not p.get("hidden")]
 post_slugs = {p["slug"] for p in posts}
+WRITING_PUBLIC = False  # False: writing/ pages carry robots noindex and stay out of sitemap.xml
 
 
 # ---------- urls ----------
@@ -516,6 +517,26 @@ def post_html(src):
     return h
 
 
+def read_notes():
+    """notes/<slug>.md: "title: …" and "date: YYYY-MM-DD" lines, a blank line, then Markdown; _*.md are drafts.
+    Newest first, then by title."""
+    d, out = os.path.join(ROOT, "notes"), []
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith(".md") or f.startswith("_"):
+            continue
+        head, _, src = open(os.path.join(d, f), encoding="utf-8").read().partition("\n\n")
+        n = dict(x.split(":", 1) for x in head.splitlines() if ":" in x)
+        n = {k.strip(): v.strip() for k, v in n.items()}
+        if not n.get("title") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.get("date", "")):
+            raise SystemExit("notes/%s: needs a 'title:' line and a 'date: YYYY-MM-DD' line at the top" % f)
+        if f[:-3] in post_slugs:
+            raise SystemExit("notes/%s: the slug %s is taken by an old blog post" % (f, f[:-3]))
+        out.append({"slug": f[:-3], "title": n["title"], "date": n["date"], "src": src})
+    out.sort(key=lambda n: n["title"])
+    out.sort(key=lambda n: n["date"], reverse=True)
+    return out
+
+
 def read_post(slug):
     p = os.path.join(ROOT, "posts", slug + ".md")
     return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
@@ -710,7 +731,7 @@ def breadcrumbs(path, title, lang):
 
 
 def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld=None, full=False, section="",
-           alts=None, content_lang=None, og_title=None):
+           alts=None, content_lang=None, og_title=None, noindex_meta=False):
     """lang: language of the interface; content_lang: of the page text (a Chinese post in the English frame);
     alts: {lang: path} of the same page in the other languages (hreflang + language switch);
     og_title: a longer title for share previews only (home, About), the <title> stays short."""
@@ -733,6 +754,8 @@ def layout(path, title, desc, body, image=None, og_type="website", lang="en", ld
                        for l, p in (alts or {}).items())
     if alts:
         hreflang += '<link rel="alternate" hreflang="x-default" href="%s">\n' % esc(abs_url(alts["en"]))
+    if noindex_meta:
+        hreflang += '<meta name="robots" content="noindex">\n'
     links = "".join(a(l["url"], esc(l["label"])) for l in S.get("links", []))
     lds = ([ld] if isinstance(ld, dict) else list(ld or [])) + [b for b in [breadcrumbs(path, title, lang)] if b]
     ld_tag = ('<script type="application/ld+json">%s</script>' % json.dumps(lds[0] if len(lds) == 1 else lds, ensure_ascii=False)) if lds else ""
@@ -1490,7 +1513,20 @@ for i, p in enumerate(posts):
          content_lang=p.get("lang", "zh-Hant"), ld=ld, section="blog")
 
 
-redirect("writing/", "blog/")
+# writing: short English texts from notes/, one version each, in the English frame; not linked from anywhere yet
+notes = read_notes()
+page("writing/", "Writing", "Writing by %s." % S["name"],
+     page_head("Writing") + '<ol class="notes-list">%s</ol>' % "".join(
+         '<li><a href="%s"><span class="mono">%s</span><span class="t">%s</span></a></li>' % (
+             url("writing/%s/" % n["slug"]), ".".join(reversed(n["date"].split("-"))), esc(n["title"])) for n in notes),
+     noindex_meta=not WRITING_PUBLIC)
+for i, n in enumerate(notes):
+    body = ('<article class="note"><p class="kicker mono"><a href="%s">Writing</a></p><h1>%s</h1><p class="mono date">%s</p>'
+            '<div class="prose post-body">%s</div>%s</article>') % (
+        url("writing/"), esc(n["title"]), ".".join(reversed(n["date"].split("-"))), post_html(n["src"]),
+        pager(notes, i, "writing/%s/", "title", "Writing", ("writing/", "Writing")))
+    page("writing/%s/" % n["slug"], n["title"], summary(n["src"]) or n["title"], body, og_type="article",
+         noindex_meta=not WRITING_PUBLIC)
 for p in posts:
     redirect("writing/%s/" % p["slug"], "blog/%s/" % p["slug"])
 
@@ -1623,7 +1659,7 @@ except (OSError, ValueError):
 _today = datetime.date.today().isoformat()
 _new = {}
 for _p, _html in pages.items():
-    if _p in noindex:
+    if _p in noindex or (_p.startswith("writing/") and not WRITING_PUBLIC):
         continue
     _h = hashlib.md5(re.sub(r"\?v=[0-9a-f]{8}", "", _html).encode()).hexdigest()[:12]
     _new[_p] = {"h": _h, "d": _old[_p]["d"] if _p in _old and _old[_p]["h"] == _h else _today}
@@ -1636,7 +1672,7 @@ if _new != _old:
 dates = {p: v["d"] for p, v in _new.items()}
 dates.update({"blog/%s/" % p["slug"]: p["date"] for p in posts})
 locs = ["  <url><loc>%s</loc>%s</url>\n" % (esc(abs_url(p)), "<lastmod>%s</lastmod>" % dates[p] if p in dates else "")
-        for p in pages if p not in noindex]
+        for p in pages if p not in noindex and (WRITING_PUBLIC or not p.startswith("writing/"))]
 locs += ["  <url><loc>%s</loc></url>\n" % esc(u) for u in S.get("sitemap_extra", [])]
 top = REPO if PREFIX != "/" else ROOT
 origin = "{0.scheme}://{0.netloc}/".format(urlparse(BASE))

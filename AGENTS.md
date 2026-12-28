@@ -6,7 +6,7 @@ The human-facing guide is `README.md`.
 ## Rules to remember first
 
 0. **The artist mostly looks at the site on a computer, so layout feedback (text too big, too much space, arrangement) usually comes from the desktop view.** Apply it to desktop first, then decide how mobile should follow in a way that suits phones (mobile is not left alone, but the feedback does not always carry over directly). Check both.
-1. **Never hand-edit generated HTML.** `index.html`, `works/`, `workshops/`, `about/`, `blog/`, `performance/` and `press/` (now only redirects), `friends/`, `de/`, `zh/`,
+1. **Never hand-edit generated HTML.** `index.html`, `works/`, `workshops/`, `about/`, `blog/`, `writing/`, `performance/` and `press/` (now only redirects), `friends/`, `de/`, `zh/`,
    `impressum/`, `datenschutz/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `blog/feed.xml`, and the redirect folders for old Wix URLs in the root
    (`cv/`, `post/`, `sun/`, `fall/`, `beneath/`…) are all produced by `scripts/build.py` and overwritten on the next build.
    Change the sources instead (`data/`, `posts/`, `scripts/build.py`, `assets/`).
@@ -28,6 +28,7 @@ The human-facing guide is `README.md`.
 |---|---|
 | Works, performance records, workshops, CV, talk recordings and texts by others (`press`), friends, post list, site name / description / statement (for SEO) / homepage large text `home_text` / email / GA / chat endpoint | `data/site.json` |
 | Blog post bodies (Chinese blog, not translated) | `posts/<slug>.md` |
+| Writing (hidden, English only, 2026-12) | `notes/<slug>.md`: a `title: …` line and a `date: YYYY-MM-DD` line, a blank line, then Markdown (rendered by `post_html()` like posts); a file name starting with `_` is a draft and not built. `read_notes()` in `build.py` makes `/writing/` (date and title rows, newest first) and `/writing/<slug>/` (one reading column, kicker and pager back to the list), English frame, no `de/` or `zh/` copies. Separate from the archived blog: a slug equal to an old post's slug stops the build (the old `/writing/<old-slug>/` URLs keep redirecting to `/blog/`). While `WRITING_PUBLIC = False` every writing page has a robots noindex meta and none is in `sitemap.xml`; nothing links to it (menu, footer, home, HTML sitemap, `llms.txt`, wiki, chat). Flipping the flag only changes the meta and the sitemap; links are added by hand when the artist decides |
 | Interface text (menu, buttons, page intros, chat hints…) | the `UI` dict in `scripts/build.py` |
 | Page structure, HTML, SEO (title, canonical, hreflang, JSON-LD, sitemap) | `scripts/build.py` |
 | Impressum, Datenschutz (German only) | `page("impressum/"…)`, `page("datenschutz/"…)` and `CHAT_PRIVACY` in `scripts/build.py` |
@@ -138,6 +139,7 @@ The chat box strings are here too:
 ### 3. Parts in one language only, not translated
 
 - **Blog posts** (`posts/*.md`): one copy at `/blog/<slug>/`, in Chinese, with the English interface around it. The German and Chinese blog lists link to the same copy.
+- **Writing** (`notes/*.md`): English, one copy at `/writing/<slug>/`.
 - **Impressum, Datenschutz**: German only (required by German law); the footer of all three languages links to the same page. The chat's privacy note is `CHAT_PRIVACY`.
 - **`wiki/`**: English only. The chat answers in the visitor's language (`chat.js` sends `document.documentElement.lang`).
 - **`llms.txt`, `data/llms-extra.md`**: English.
