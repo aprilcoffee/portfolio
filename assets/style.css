@@ -658,26 +658,46 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 }
 /* upcoming, in the left column */
 .about-side #upcoming { margin: 0 0 1.75rem; }
-.about-side #upcoming .ev-list .cv-row > :last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-family: var(--note); }
+.about-side #upcoming .ev-list .cv-row > :last-child { -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-family: var(--note); }
+/* the full text where the window has room; three lines on narrower or shorter desktops, two on short ones */
+@media (min-width: 1025px) and (max-width: 1279px), (min-width: 1025px) and (max-height: 860px) {
+  .about-side #upcoming .ev-list .cv-row > :last-child { display: -webkit-box; }
+}
+@media (min-width: 1025px) and (max-height: 800px) {
+  .shops-grid .about-side .lead { margin-bottom: 1rem; }
+  .shops-grid .about-side #upcoming { margin-bottom: 1rem; }
+  .shops-grid .about-side #upcoming .ev-list .cv-row > :last-child { -webkit-line-clamp: 2; }
+  .shops-grid .about-side .contact-note { display: none; }
+  .shops-grid .about-side .cv-nav { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 1.25rem; padding-top: 1rem; }
+}
 .about-side #upcoming .sub-head { display: block; padding: 0; border: 0; margin-bottom: 0.5rem; }
 .about-side #upcoming h2 { font-family: var(--mono); font-weight: 400; font-size: 0.8125rem; color: var(--mut); }
 .about-side #upcoming .ev-list .cv-row { grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0; font-size: 0.9375rem; line-height: 1.5; }
-.about-side #upcoming .when { display: flex; flex-direction: column; }
+.about-side #upcoming .when { display: flex; flex-direction: column; gap: 0; }
 .about-side #upcoming .when b { font-weight: 400; font-size: 0.9375rem; color: var(--ink); }
 .about-side #upcoming .when small { font-size: 0.75rem; color: var(--mut); }
 .about-side #upcoming .kind { margin-right: 0.4rem; }
-/* talk recordings: a list like the CV; where the window leaves room, the hovered row's picture shows in the margin on its right */
-.talk-list .talk-row { position: relative; }
-.talk-list .talk-row > span:nth-child(2) { display: flex; flex-direction: column; gap: 0.1875rem; max-width: 40rem; }
-.talk-list .press-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.talk-row .peek { display: none; }
-@media (hover: hover) and (min-width: 1100px) {
-  .talk-row .peek { display: block; position: absolute; right: 0; top: 0.625rem; width: min(15rem, calc(100% - 7.5em - 42rem)); aspect-ratio: 16 / 9; overflow: hidden; background: #111; opacity: 0; pointer-events: none; transition: opacity .15s; }
+/* talk recordings: a list like the CV; with a mouse and room on the right, the hovered row's picture and note show in a slot at its right */
+.talk-list .talk-row { position: relative; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.talk-list .talk-row:last-child { border-bottom: 1px solid var(--line); }
+.talk-list .talk-row > span:nth-child(2) { display: flex; flex-direction: column; gap: 0.2rem; max-width: 40rem; }
+.talk-list .press-note { font-size: 0.875rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.talk-list .talk-row .peek { display: none; }
+@media (hover: hover) and (min-width: 1200px) {
+  /* one slot at the top right of the list, the same for every row, so a long note never runs into the next section */
+  #talks { container-type: inline-size; }
+  .talk-list { --slot: min(17rem, calc(100cqw - 7.5em - 34rem)); position: relative; min-height: calc(var(--slot) * 9 / 16 + 13rem); }
+  .talk-list .talk-row { position: static; margin-right: calc(var(--slot) + 2rem); }
+  .talk-list .talk-row > span:nth-child(2) { max-width: none; }
+  .talk-list .talk-row .peek { display: block; position: absolute; right: 0; top: 0.9rem; width: var(--slot); aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
   .talk-row .peek img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .talk-row:hover .peek, .talk-row:focus-within .peek { opacity: 1; }
+  .talk-list .talk-row .press-note { position: absolute; right: 0; top: calc(1.4rem + var(--slot) * 9 / 16); width: var(--slot); -webkit-line-clamp: 9; font-size: 0.8125rem; line-height: 1.55; z-index: 2; }
+  .talk-list .talk-row:not(:has(.peek)) .press-note { top: 0.9rem; }
+  .talk-row .peek, .talk-list .talk-row .press-note { opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .talk-row:hover .peek, .talk-row:focus-within .peek, .talk-list .talk-row:hover .press-note, .talk-list .talk-row:focus-within .press-note { opacity: 1; }
   .talk-row:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
 }
-@media (prefers-reduced-motion: reduce) { .talk-row .peek { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .talk-row .peek, .talk-list .talk-row .press-note { transition: none; } }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
 html:lang(zh) .plates figcaption { font-family: var(--note); }

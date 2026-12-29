@@ -192,7 +192,7 @@
   var cur = null, queued = false;
   var mark = function () {
     queued = false;
-    var line = window.innerHeight * 0.3, on = null;
+    var line = window.innerHeight * (nav.closest(".shops-grid") ? 0.5 : 0.3), on = null;
     items.forEach(function (it) { if (it[1].getBoundingClientRect().top <= line) on = it[0]; });
     if (on && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = items[items.length - 1][0];
     if (on !== cur) {
@@ -220,4 +220,32 @@
   Array.prototype.forEach.call(texts, function (t) { seen.observe(t); });
   window.addEventListener("resize", fit);
   fit();
+})();
+
+// Talk recordings: the note beside a hovered row settles in from random ASCII, left to right, easing out
+(function () {
+  var fine = window.matchMedia("(hover: hover) and (min-width: 1200px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var G = "!#$%&*+-/<=>?@[]^_{|}~0123456789abcdefghijklmnopqrstuvwxyz";
+  Array.prototype.forEach.call(document.querySelectorAll(".talk-row"), function (row) {
+    var note = row.querySelector(".press-note");
+    if (!note) return;
+    var text = note.textContent, run = 0;
+    var start = function () {
+      if (!fine.matches || still.matches) return;
+      var id = ++run, t0 = performance.now(), dur = 300 + text.length * 4;
+      var step = function (now) {
+        if (id !== run) return;
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        var n = Math.floor(e * text.length), out = text.slice(0, n);
+        for (var i = n; i < text.length; i++) out += /\s/.test(text[i]) ? text[i] : G[(Math.random() * G.length) | 0];
+        note.textContent = out;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    row.addEventListener("mouseenter", start);
+    row.addEventListener("focusin", start);
+    row.addEventListener("mouseleave", function () { run++; note.textContent = text; });
+  });
 })();
