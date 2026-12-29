@@ -375,6 +375,12 @@ button.embed.lite:hover img { opacity: 1; }
   .grid.mosaic .card.large .cap .t { font-size: 1.25rem; }
   .grid.mosaic .card.large .cap .zh { font-size: 1rem; }
 }
+/* large screens (2026-12, the artist found the cards too big to find one's way): four columns, the large banner still one row high */
+@media (min-width: 1200px) {
+  .grid.mosaic { grid-template-columns: repeat(4, 1fr); }
+  /* two large cards can share a row, so the banner has its own shape: as tall as a normal card */
+  .grid.mosaic .card.large .thumb { aspect-ratio: 3 / 1; flex: none; }
+}
 @media (max-width: 800px) {
   .grid.mosaic { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
   .grid.mosaic .card.large { grid-row: auto; }
@@ -483,6 +489,7 @@ button.embed.lite:hover img { opacity: 1; }
 .work-info .contact { font-size: 0.9688rem; }
 .work-info .contact-note { margin-left: 5.5rem; }
 @media (max-width: 1024px) { #performances .perf { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { #performances .perf { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 800px) {
   .sub-head { grid-template-columns: 1fr; gap: 0.75rem; }
   .sub-sec { margin-top: 2.75rem; }
