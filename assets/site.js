@@ -222,34 +222,38 @@
   fit();
 })();
 
-// Talk recordings: the note beside a hovered row settles in from random ASCII, left to right, easing out
+// Talk recordings and writing: the slot beside the list moves level with the hovered row (kept inside the list),
+// and the first time a row is hovered its note settles in from its own letters, shuffled, left to right
+// (Chinese only fades in: it does not read as a wave of letters)
 (function () {
   var fine = window.matchMedia("(hover: hover) and (min-width: 1200px)");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var G = "!#$%&*+-/<=>?@[]^_{|}~0123456789abcdefghijklmnopqrstuvwxyz";
-  Array.prototype.forEach.call(document.querySelectorAll(".talk-row"), function (row) {
-    var note = row.querySelector(".press-note");
-    if (!note) return;
-    var text = note.textContent, run = 0;
-    var start = function () {
-      if (!fine.matches || still.matches) return;
-      var id = ++run, t0 = performance.now(), dur = 300 + text.length * 4;
-      var step = function (now) {
-        if (id !== run) return;
-        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        var n = Math.floor(e * text.length), out = text.slice(0, n);
-        for (var i = n; i < text.length; i++) {
-          var c = text.charCodeAt(i), g = G.charCodeAt((Math.random() * G.length) | 0);
-          // wide (CJK) characters get the full-width form of the glyph, so the text keeps its length while it settles
-          out += /\s/.test(text[i]) ? text[i] : String.fromCharCode(c >= 0x2e80 ? g + 0xfee0 : g);
-        }
-        note.textContent = out;
-        if (k < 1) requestAnimationFrame(step);
+  Array.prototype.forEach.call(document.querySelectorAll(".talk-list"), function (list) {
+    Array.prototype.forEach.call(list.querySelectorAll(".talk-row"), function (row) {
+      var note = row.querySelector(".press-note"), pk = row.querySelector(".peek");
+      var text = note ? note.textContent : "", done = false, run = 0;
+      var place = function () {
+        var h = (pk ? pk.offsetHeight : 0) + (note ? note.offsetHeight + 8 : 0);
+        var top = Math.max(0, Math.min(row.offsetTop + 14, list.clientHeight - h));
+        list.style.setProperty("--top", top + "px");
       };
-      requestAnimationFrame(step);
-    };
-    row.addEventListener("mouseenter", start);
-    row.addEventListener("focusin", start);
-    row.addEventListener("mouseleave", function () { run++; note.textContent = text; });
+      var settle = function () {
+        if (done || !note || still.matches || /[\u2e80-\u9fff]/.test(text)) return;
+        done = true;
+        var pool = text.replace(/\s/g, "").split(""), id = ++run, t0 = performance.now();
+        var step = function (now) {
+          if (id !== run) return;
+          var k = Math.min(1, (now - t0) / 400), n = Math.floor((1 - Math.pow(1 - k, 3)) * text.length), out = text.slice(0, n);
+          for (var i = n; i < text.length; i++) out += /\s/.test(text[i]) ? text[i] : pool[(Math.random() * pool.length) | 0];
+          note.textContent = out;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      var enter = function () { if (!fine.matches) return; place(); settle(); };
+      row.addEventListener("mouseenter", enter);
+      row.addEventListener("focusin", enter);
+      row.addEventListener("mouseleave", function () { if (note && note.textContent !== text) { run++; note.textContent = text; } });
+    });
   });
 })();

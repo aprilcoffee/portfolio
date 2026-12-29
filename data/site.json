@@ -2215,7 +2215,10 @@
             "subtitle": "Feedback as an Artistic Strategy against Generative Images",
             "venue": "Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463) · with Leon-Etienne Kühr",
             "venue_de": "Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463) · mit Leon-Etienne Kühr",
-            "venue_zh": "Expanded 2026：動畫與互動藝術研討會，ACM（DOI 10.1145/3840416.3840463） · 與 Leon-Etienne Kühr 合作"
+            "venue_zh": "Expanded 2026：動畫與互動藝術研討會，ACM（DOI 10.1145/3840416.3840463） · 與 Leon-Etienne Kühr 合作",
+            "summary": "A paper on leaving out the text prompt: an image model is steered only by its own previous output, and the drift of that feedback loop becomes the material.",
+            "summary_de": "Ein Paper über das Weglassen des Text-Prompts: Ein Bildmodell wird nur von seinem eigenen vorherigen Output gesteuert, und das Abdriften dieser Rückkopplung wird zum Material.",
+            "summary_zh": "論文探討拿掉文字提示詞之後，讓圖像模型只以自己上一張輸出作為輸入，並將這個回授迴路中的漂移作為創作的材料。"
           },
           {
             "year": "2026",
@@ -2226,7 +2229,10 @@
             "title": "Heat as (Generative) Image Making",
             "venue": "FIfF-Kommunikation 1/26, p. 64, FIfF e.V. · Essay for the Weizenbaum-Studienpreis 2025",
             "venue_de": "FIfF-Kommunikation 1/26, S. 64, FIfF e.V. · Essay zum Weizenbaum-Studienpreis 2025",
-            "venue_zh": "《FIfF-Kommunikation》1/26，第 64 頁，FIfF e.V. · 2025 年 Weizenbaum 學位論文獎得獎文章"
+            "venue_zh": "《FIfF-Kommunikation》1/26，第 64 頁，FIfF e.V. · 2025 年 Weizenbaum 學位論文獎得獎文章",
+            "summary": "A short essay on how the heat of graphics cards and the geopolitics of chip making in Taiwan shape images made by AI, written for the Weizenbaum-Studienpreis.",
+            "summary_de": "Ein kurzer Essay darüber, wie die Wärme von Grafikkarten und die Geopolitik der Chipfertigung in Taiwan KI-generierte Bilder prägen, geschrieben für den Weizenbaum-Studienpreis.",
+            "summary_zh": "短文討論顯示卡的熱與台灣晶片製造的地緣政治如何形塑人工智慧生成的影像，為 Weizenbaum 學位論文獎而寫。"
           },
           {
             "year": "2025",
@@ -2238,7 +2244,10 @@
             "title": "Heat as (Generative) Image Making",
             "venue": "Postgraduate thesis, Academy of Media Arts Cologne (KHM)",
             "venue_de": "Abschlussarbeit (Postgraduales Diplom), Kunsthochschule für Medien Köln (KHM)",
-            "venue_zh": "研究所論文，科隆媒體藝術學院（KHM）"
+            "venue_zh": "研究所論文，科隆媒體藝術學院（KHM）",
+            "summary": "A thesis written as a website, following an AI-generated image from its code through the mathematics of diffusion models down to the sand, cleanrooms and Taiwanese factories behind the chips.",
+            "summary_de": "Eine als Website geschriebene Abschlussarbeit, die ein KI-generiertes Bild vom Code über die Mathematik der Diffusionsmodelle bis zu Sand, Reinräumen und taiwanischen Fabriken hinter den Chips verfolgt.",
+            "summary_zh": "以網頁形式寫成的畢業論文，從生成影像的程式碼出發，經過擴散模型的數學，一路追溯到晶片背後的砂、無塵室與台灣的工廠。"
           },
           {
             "year": "2025",
@@ -2250,7 +2259,10 @@
             "subtitle": "How AI Images Learn Cultural Bias",
             "venue": "Latent Space, Filmwerkstatt Düsseldorf · with Leon-Etienne Kühr",
             "venue_de": "Latent Space, Filmwerkstatt Düsseldorf · mit Leon-Etienne Kühr",
-            "venue_zh": "Latent Space，杜塞道夫 Filmwerkstatt · 與 Leon-Etienne Kühr 合作"
+            "venue_zh": "Latent Space，杜塞道夫 Filmwerkstatt · 與 Leon-Etienne Kühr 合作",
+            "summary": "How CLIP links pictures and words by statistical closeness, turning cultural assumptions into mathematics that looks neutral, shown through small experiments with faces, food and 650,000 images.",
+            "summary_de": "Wie CLIP Bilder und Wörter über statistische Nähe verknüpft und so kulturelle Annahmen in scheinbar neutrale Mathematik übersetzt, gezeigt an kleinen Experimenten mit Gesichtern, Essen und 650.000 Bildern.",
+            "summary_zh": "說明 CLIP 如何以統計上的接近連結圖像與文字，從而將文化預設轉為看似中立的數學，並以人臉、食物與六十五萬張圖像的小實驗呈現。"
           },
           {
             "year": "2025",
@@ -2261,7 +2273,10 @@
             "title": "On the Materiality of Artificial Intelligence",
             "venue": "In: un/learn ai – integrating AI in aesthetic practices, vol. 3, pp. 218–223, research project KITeGG",
             "venue_de": "In: un/learn ai – integrating AI in aesthetic practices, Bd. 3, S. 218–223, Forschungsprojekt KITeGG",
-            "venue_zh": "收錄於《un/learn ai – integrating AI in aesthetic practices》第 3 冊，第 218–223 頁，KITeGG 研究計畫"
+            "venue_zh": "收錄於《un/learn ai – integrating AI in aesthetic practices》第 3 冊，第 218–223 頁，KITeGG 研究計畫",
+            "summary": "An essay that follows AI image generation from the screen down to graphics cards, quartz, wafers and TSMC, and to the dilemma of Taiwan's silicon shield.",
+            "summary_de": "Ein Essay, der die KI-Bildgenerierung vom Bildschirm bis zu Grafikkarten, Quarz, Wafern und TSMC verfolgt, und bis zum Dilemma von Taiwans Silicon Shield.",
+            "summary_zh": "短文從螢幕上的生成影像往下追溯到顯示卡、石英、晶圓與台積電，以及台灣「矽盾」所處的兩難。"
           },
           {
             "year": "2024",
@@ -2275,7 +2290,10 @@
             "title_zh": "你好，你好，你好，你好？你好？你好！人類！",
             "venue": "Catalogue of the exhibition “Hello, Human!”, curated by Keith Lam and Escher Tsai, Museum of Contemporary Art Taipei, 27 Jan – 12 May 2024 (Mandarin/English; English translation by 吳中平)",
             "venue_de": "Katalog der Ausstellung „Hello, Human!“, kuratiert von Keith Lam und Escher Tsai, Museum of Contemporary Art Taipei, 27. Januar – 12. Mai 2024 (Mandarin/Englisch; englische Übersetzung: 吳中平)",
-            "venue_zh": "《你好，人類！》展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）"
+            "venue_zh": "《你好，人類！》展覽專刊，策展人林欣傑、蔡宏賢，臺北當代藝術館，2024 年 1 月 27 日至 5 月 12 日（中英；英譯：吳中平）",
+            "summary": "A catalogue essay that reads AI through cybernetics, starting from the museum's air conditioner and moving on to second-order cybernetics and the artist's part in steering AI.",
+            "summary_de": "Ein Katalogessay, der KI über die Kybernetik liest: von der Klimaanlage des Museums bis zur Kybernetik zweiter Ordnung und der Rolle von Künstler*innen beim Steuern von KI.",
+            "summary_zh": "展覽專文從美術館的冷氣談起，以模控論閱讀人工智慧，再延伸至二階模控論，以及藝術家調節人工智慧的角色。"
           },
           {
             "year": "2022",
@@ -2288,7 +2306,10 @@
             "title_zh": "定位——沉浸的先決條件",
             "venue": "Digiarts, issue 2022.06, National Taiwan Museum of Fine Arts (in Chinese)",
             "venue_de": "Digiarts, Ausgabe 2022.06, National Taiwan Museum of Fine Arts (auf Chinesisch)",
-            "venue_zh": "《Digiarts》2022.06 期，國立臺灣美術館"
+            "venue_zh": "《Digiarts》2022.06 期，國立臺灣美術館",
+            "summary": "An essay arguing that before we can feel present in a medium, real or virtual, we have to be positioned in it, from GPS and locative media to body tracking in virtual reality.",
+            "summary_de": "Ein Essay mit der These, dass wir in einem Medium, ob real oder virtuell, erst verortet sein müssen, bevor wir uns darin präsent fühlen, von GPS und Locative Media bis zum Körpertracking in der virtuellen Realität.",
+            "summary_zh": "文章主張，無論現實或虛擬的媒介，若要感到身歷其境，便須先被定位於其中，並從衛星定位、地點媒體談到虛擬實境中的身體追蹤。"
           },
           {
             "year": "2021",
@@ -2301,7 +2322,10 @@
             "subtitle": "The Rule Becomes the Author",
             "venue": "10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and [ ] ground zero – poetics of technics and cognition · with Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
             "venue_de": "10. Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, und [ ] ground zero – poetics of technics and cognition · mit Christian Heck, Mattis Kuhn, Tiago Ive Rubini, Julia Nakotte",
-            "venue_zh": "第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於《[ ] ground zero – poetics of technics and cognition》 · 與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte 合作"
+            "venue_zh": "第 10 屆國際研究群會議（Encontro Internacional de Grupos de Pesquisa），聖保羅州立大學（UNESP），並刊於《[ ] ground zero – poetics of technics and cognition》 · 與 Christian Heck、Mattis Kuhn、Tiago Ive Rubini、Julia Nakotte 合作",
+            "summary": "A co-authored paper on writing code as literature, built around Beatnik, an esoteric programming language in which every word has a value, and a poem written in it.",
+            "summary_de": "Ein gemeinsam verfasstes Paper über Code als Literatur, aufgebaut um Beatnik, eine esoterische Programmiersprache, in der jedes Wort einen Wert hat, und ein darin geschriebenes Gedicht.",
+            "summary_zh": "合著論文將寫程式視為一種文學，以每個字皆有數值的深奧程式語言（esolang）Beatnik，以及用它寫成的一首詩為核心。"
           }
         ],
         "title_de": "Publikationen & Texte",

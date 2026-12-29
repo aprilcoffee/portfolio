@@ -284,7 +284,7 @@ SHOWN = {
     "video": (92, 92, 51, 56, 16 / 9), "post": (92, 55, 64, 62), "shop": (44, 46, 25, 27),
     "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (92, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
     "perf": (82, 43, 43, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "shop-card": (44, 23, 23, 15, 1.5),
-    "friend": (44, 23, 23, 18, 1), "text": (23, 11, 9, 7, 4 / 3),
+    "friend": (44, 23, 23, 18, 1)
 }
 
 
@@ -1375,20 +1375,19 @@ for L in LANGS:
     # each text in three lines when the CV row has them: title, subtitle, where it appeared
     # (title / title_zh, subtitle, venue + _de/_zh); otherwise the CV line as it is
     def text_row(it):
+        # like a talk recording: year, title and what the text is about; with a mouse the preview and the venue
+        # show beside the list on hover, elsewhere the venue sits under the summary (style.css .talk-list)
         href = it.get("url") or abs_url(P + "about/") + "#cv-publications-writing"
-        pic = img(it["thumb"], 240, "", kind="text") if it.get("thumb") else '<span class="ph"></span>'
         en = lambda k: ' lang="en"' if L != "en" and not it.get(k + "_" + L) else ""
-        if it.get("title"):
-            head = '<span class="t"%s>%s</span>%s%s' % (
-                en("title"), esc(tr(it, "title", L)),
-                '<span class="st" lang="en">%s</span>' % esc(it["subtitle"]) if it.get("subtitle") else "",
-                '<span class="v"%s>%s</span>' % (en("venue"), esc(tr(it, "venue", L))) if it.get("venue") else "")
-        else:
-            head = '<span class="t"%s>%s</span>' % (en("text"), esc(tr(it, "text", L)))
-        return ('<a class="text-row" href="%s"%s><span class="pic">%s</span><span class="body">%s<span class="y mono">%s%s</span></span></a>') % (
-            esc(href), ' target="_blank" rel="noopener"' if it.get("url") else "", pic, head,
-            esc(it.get("year", "")), " · %s ↗" % esc(u["read"]) if it.get("url") else "")
-    writing_html = ('<section class="sub-sec" id="writing"><header class="sub-head"><h2>%s</h2></header><div class="text-list">%s</div></section>' % (
+        title, key = (tr(it, "title", L), "title") if it.get("title") else (tr(it, "text", L), "text")
+        venue = tr(it, "venue", L) if it.get("title") else ""
+        return ('<div class="cv-row press-row talk-row"><span class="mono">%s</span><span><a href="%s"%s%s>%s%s</a>%s%s%s</span>%s</div>') % (
+            esc(it.get("year", "")), esc(href), ' target="_blank" rel="noopener"' if it.get("url") else "", en(key), esc(title), " ↗" if it.get("url") else "",
+            '<span class="st" lang="en">%s</span>' % esc(it["subtitle"]) if it.get("subtitle") else "",
+            '<span class="sum"%s>%s</span>' % (en("summary"), esc(tr(it, "summary", L))) if it.get("summary") else "",
+            '<span class="press-note"%s>%s</span>' % (en("venue"), esc(venue)) if venue else "",
+            '<span class="peek" aria-hidden="true">%s</span>' % img(it["thumb"], 480, "", kind="peek") if it.get("thumb") else "")
+    writing_html = ('<section class="sub-sec" id="writing"><header class="sub-head"><h2>%s</h2></header><div class="cv talk-list">%s</div></section>' % (
         esc(u["writing"]), "".join(text_row(it) for it in pubs))) if pubs else ""
     # order: upcoming dates first, then own writing, the workshops and the talk recordings; past dates at the end
     jumps = [x for x in (("writing", u["writing"]) if pubs else None,

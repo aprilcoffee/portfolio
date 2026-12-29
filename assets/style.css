@@ -574,26 +574,6 @@ html.zoomed { overflow: hidden; }
 .ev-more { margin-top: 0.9rem; font-size: 0.8125rem; color: var(--mut); }
 .ev-more a:hover { color: var(--ink); }
 .ev-list .kind { display: inline-block; margin-right: 0.6rem; padding: 0 0.4rem; border: 1px solid var(--line); font-size: 0.75rem; line-height: 1.5; color: var(--mut); vertical-align: 0.1em; }
-/* Talks, Workshops & Writing: own texts as small-picture rows, two columns where there is room;
-   title, subtitle and where it appeared on separate lines */
-.text-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 1.25rem 3rem; }
-.text-row { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.25rem; align-items: start; }
-.text-row .pic { aspect-ratio: 4 / 3; overflow: hidden; background: #f1f1ef; }
-.text-row .pic img, .text-row .pic .ph { display: block; width: 100%; height: 100%; object-fit: cover; }
-.text-row .body { display: flex; flex-direction: column; min-width: 0; }
-.text-row .t { font-family: var(--display); font-weight: 700; font-synthesis: none; font-size: 1.0625rem; line-height: 1.45; }
-.text-row .st { display: block; margin-top: 0.15rem; font-size: 0.9688rem; line-height: 1.4; }
-.text-row .v { display: block; margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.5; color: var(--mut); }
-html:lang(zh) .text-row .v { font-family: var(--note); }
-.text-row .y { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--mut); }
-.text-row:hover .t { text-decoration: underline; text-underline-offset: 0.2rem; text-decoration-thickness: 1px; }
-@media (max-width: 800px) {
-  .text-list { gap: 1.5rem; }
-  .text-row { grid-template-columns: 4.5rem 1fr; column-gap: 0.875rem; }
-  .text-row .pic { aspect-ratio: 1 / 1; }
-}
-/* Talks, Workshops & Writing (2): a jump bar under the heading, one-column text list */
-#writing { margin-top: 0; }  /* the first section, right under the jump bar */
 /* workshops (what can be booked) as cards with the picture on top, four in a row */
 #workshop-list .grid { grid-template-columns: repeat(4, 1fr); gap: 1.75rem var(--gap); }
 #workshop-list .card .thumb { aspect-ratio: 3 / 2; }
@@ -656,8 +636,6 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 .shops-grid .sub-sec { margin-top: 2.75rem; }
 .shops-grid .sub-head { margin-bottom: 1rem; }
 .shops-grid #workshop-list .grid { gap: 1.5rem var(--gap); }
-.shops-grid .text-list { gap: 0.875rem 3rem; }
-.shops-grid .text-row { grid-template-columns: 5.5rem 1fr; }
 @media (min-width: 1025px) {
   .shops-grid .about-main { max-width: none; }
   .shops-grid #workshop-list .grid { grid-template-columns: repeat(4, 1fr); }
@@ -685,22 +663,26 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 .about-side #upcoming .when b { font-family: var(--mono); font-weight: 400; font-size: 0.9375rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
 .about-side #upcoming .when small { font-size: 0.75rem; color: var(--mut); }
 .about-side #upcoming .kind { margin-right: 0.4rem; }
-/* talk recordings: a list like the CV; with a mouse and room on the right, the hovered row's picture and note show in a slot at its right */
+/* talk recordings and writing: lists like the CV; with a mouse and room on the right, the hovered row's picture and note
+   (the talk's description, the text's venue) show in a slot at the list's right, level with the row (--top, site.js) */
 .talk-list .talk-row { position: relative; padding: 0.9rem 0; border-top: 1px solid var(--line); }
 .talk-list .talk-row:last-child { border-bottom: 1px solid var(--line); }
 .talk-list .talk-row > span:nth-child(2) { display: flex; flex-direction: column; gap: 0.2rem; max-width: 40rem; }
 .talk-list .press-note { font-size: 0.875rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.talk-list .st { font-size: 0.9688rem; line-height: 1.45; }
+.talk-list .sum { font-size: 0.9375rem; line-height: 1.6; color: #3a3a3a; }
 .talk-list .talk-row .peek { display: none; }
 @media (hover: hover) and (min-width: 1200px) {
-  /* one slot at the top right of the list, the same for every row, so a long note never runs into the next section */
-  #talks { container-type: inline-size; }
-  .talk-list { --slot: min(17rem, calc(100cqw - 42rem)); position: relative; min-height: calc(var(--slot) * 9 / 16 + 16rem); }
+  #talks, #writing { container-type: inline-size; }
+  .talk-list { --slot: min(17rem, calc(100cqw - 42rem)); --ar: 9 / 16; position: relative; }
+  #writing .talk-list { --ar: 3 / 4; }
+  #talks .talk-list { min-height: calc(var(--slot) * 9 / 16 + 16rem); }
   .talk-list .talk-row { position: static; margin-right: calc(var(--slot) + 2rem); }
   .talk-list .talk-row > span:nth-child(2) { max-width: none; }
-  .talk-list .talk-row .peek { display: block; position: absolute; right: 0; top: 0.9rem; width: var(--slot); aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+  .talk-list .talk-row .peek { display: block; position: absolute; right: 0; top: var(--top, 0.9rem); width: var(--slot); height: calc(var(--slot) * var(--ar)); overflow: hidden; background: #111; }
   .talk-row .peek img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .talk-list .talk-row .press-note { position: absolute; right: 0; top: calc(1.4rem + var(--slot) * 9 / 16); width: var(--slot); -webkit-line-clamp: 12; font-size: 0.8125rem; line-height: 1.55; z-index: 2; }
-  .talk-list .talk-row:not(:has(.peek)) .press-note { top: 0.9rem; }
+  .talk-list .talk-row .press-note { position: absolute; right: 0; top: calc(var(--top, 0.9rem) + var(--slot) * var(--ar) + 0.5rem); width: var(--slot); -webkit-line-clamp: 12; font-size: 0.8125rem; line-height: 1.55; z-index: 2; }
+  .talk-list .talk-row:not(:has(.peek)) .press-note { top: var(--top, 0.9rem); }
   .talk-row .peek, .talk-list .talk-row .press-note { opacity: 0; pointer-events: none; transition: opacity .15s; }
   .talk-row:hover .peek, .talk-row:focus-within .peek, .talk-list .talk-row:hover .press-note, .talk-list .talk-row:focus-within .press-note { opacity: 1; }
   .talk-row:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
@@ -716,7 +698,7 @@ html:lang(zh) .plates figcaption, html:lang(zh) .post-body figcaption, html:lang
 /* workshop pages: the cover large, the other screenshots in two columns, also on phones (click to enlarge) */
 @media (max-width: 800px) { .plates .shop-cols { columns: 2; } }
 /* Talks, Workshops & Writing (4): each part in its own mode, so the page reads as different rooms
-   writing stays the small-picture rows above; workshops = cards; talk recordings = a list like the CV;
+   writing and talk recordings = lists like the CV, the picture on hover; workshops = cards;
    upcoming = rows with the date in mono in the left column; past = a quiet small index */
 #past .ev-list .cv-row { max-width: none; font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
 #past .ev-list .cv-row .mono { color: var(--mut); }
