@@ -227,3 +227,6 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-12-19] update | workshop URL now /workshops/speaking-the-token-language/
 - topics/workshops.md, works/51-ways-to-spell-the-image-giraffe.md, works/sixteen-tokens-for-a-cave.md: the Speaking the Token Language workshop page moved from /workshops/51-ways-to-spell-the-image-giraffe/ (old URL redirects).
+
+## [2026-12-29] update | teaching role names the chair
+- overview.md, timeline.md, teaching-education-awards.md, institutions/bauhaus-university-weimar.md, index.md: the Weimar role is at the Chair of Crossmedia – Moving Image (Professur Crossmediales Bewegtbild), as on the staff page and per the artist.

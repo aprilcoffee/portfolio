@@ -101,7 +101,7 @@ Organisers', institutions' and publishers' pages for entries in the CV (About pa
 
 **Teaching**
 
-- 2025– Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Faculty of Art and Design, Bauhaus University Weimar: https://www.uni-weimar.de/de/kunst-und-gestaltung/struktur/lehrgebiete-personen/visuelle-kommunikation/ting-chun-liu/
+- 2025– Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Chair of Crossmedia – Moving Image (Professur Crossmediales Bewegtbild), Faculty of Art and Design, Bauhaus University Weimar: https://www.uni-weimar.de/de/kunst-und-gestaltung/struktur/lehrgebiete-personen/visuelle-kommunikation/ting-chun-liu/
 - 2022–2024 Student Assistant, Experimental Informatics, Academy of Media Arts Cologne: https://ground-zero.khm.de/about/
 
 **Awards & Fellowships**
