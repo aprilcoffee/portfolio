@@ -48,7 +48,7 @@ https://liutingchun.com 的原始碼：從 Wix 搬出來的個人網站，由 Gi
 
 ### 寫一篇 Writing
 
-在 `notes/` 資料夾新增一個 `<網址名稱>.md`（例如 `notes/warm-gpu.md`，網址就是 `/writing/warm-gpu/`），開頭兩行寫標題和日期，空一行之後是內文（一般 Markdown，跟文章一樣）：
+在 `posts/notes/` 資料夾新增一個 `<網址名稱>.md`（例如 `posts/notes/warm-gpu.md`，網址就是 `/writing/warm-gpu/`），開頭兩行寫標題和日期，空一行之後是內文（一般 Markdown，跟文章一樣）：
 
 ```
 title: On keeping the GPU warm

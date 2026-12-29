@@ -28,7 +28,7 @@ The human-facing guide is `README.md`.
 |---|---|
 | Works, performance records, workshops, CV, talk recordings and texts by others (`press`), friends, post list, site name / description / statement (for SEO) / homepage large text `home_text` / email / GA / chat endpoint | `data/site.json` |
 | Blog post bodies (Chinese blog, not translated) | `posts/<slug>.md` |
-| Writing (hidden, English only, 2026-12) | `notes/<slug>.md`: a `title: …` line and a `date: YYYY-MM-DD` line, a blank line, then Markdown (rendered by `post_html()` like posts); a file name starting with `_` is a draft and not built. `read_notes()` in `build.py` makes `/writing/` (date and title rows, newest first) and `/writing/<slug>/` (one reading column, kicker and pager back to the list), English frame, no `de/` or `zh/` copies. Separate from the archived blog: a slug equal to an old post's slug stops the build (the old `/writing/<old-slug>/` URLs keep redirecting to `/blog/`). While `WRITING_PUBLIC = False` every writing page has a robots noindex meta and none is in `sitemap.xml`; nothing links to it (menu, footer, home, HTML sitemap, `llms.txt`, wiki, chat). Flipping the flag only changes the meta and the sitemap; links are added by hand when the artist decides |
+| Writing (hidden, English only, 2026-12) | `posts/notes/<slug>.md` (inside `posts/` so a push rebuilds the site; the build reads only `posts/*.md` for the archive): a `title: …` line and a `date: YYYY-MM-DD` line, a blank line, then Markdown (rendered by `post_html()` like posts); a file name starting with `_` is a draft and not built. `read_notes()` in `build.py` makes `/writing/` (date and title rows, newest first) and `/writing/<slug>/` (one reading column, kicker and pager back to the list), English frame, no `de/` or `zh/` copies. Separate from the archived blog: a slug equal to an old post's slug stops the build (the old `/writing/<old-slug>/` URLs keep redirecting to `/blog/`). While `WRITING_PUBLIC = False` every writing page has a robots noindex meta and none is in `sitemap.xml`; nothing links to it (menu, footer, home, HTML sitemap, `llms.txt`, wiki, chat). Flipping the flag only changes the meta and the sitemap; links are added by hand when the artist decides |
 | Interface text (menu, buttons, page intros, chat hints…) | the `UI` dict in `scripts/build.py` |
 | Page structure, HTML, SEO (title, canonical, hreflang, JSON-LD, sitemap) | `scripts/build.py` |
 | Impressum, Datenschutz (German only) | `page("impressum/"…)`, `page("datenschutz/"…)` and `CHAT_PRIVACY` in `scripts/build.py` |
@@ -140,7 +140,7 @@ The chat box strings are here too:
 ### 3. Parts in one language only, not translated
 
 - **Blog posts** (`posts/*.md`): one copy at `/blog/<slug>/`, in Chinese, with the English interface around it. The German and Chinese blog lists link to the same copy.
-- **Writing** (`notes/*.md`): English, one copy at `/writing/<slug>/`.
+- **Writing** (`posts/notes/*.md`): English, one copy at `/writing/<slug>/`.
 - **Impressum, Datenschutz**: German only (required by German law); the footer of all three languages links to the same page. The chat's privacy note is `CHAT_PRIVACY`.
 - **`wiki/`**: English only. The chat answers in the visitor's language (`chat.js` sends `document.documentElement.lang`).
 - **`llms.txt`, `data/llms-extra.md`**: English.

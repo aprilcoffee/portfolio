@@ -518,9 +518,9 @@ def post_html(src):
 
 
 def read_notes():
-    """notes/<slug>.md: "title: …" and "date: YYYY-MM-DD" lines at the top, then Markdown; _*.md are drafts.
+    """posts/notes/<slug>.md: "title: …" and "date: YYYY-MM-DD" lines at the top, then Markdown; _*.md are drafts.
     Newest first, then by title."""
-    d, out = os.path.join(ROOT, "notes"), []
+    d, out = os.path.join(ROOT, "posts", "notes"), []
     for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         if not f.endswith(".md") or f.startswith("_"):
             continue
@@ -531,9 +531,9 @@ def read_notes():
                 n[k] = v.strip()
         src = "\n".join(lines)
         if not n.get("title") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.get("date", "")):
-            raise SystemExit("notes/%s: needs a 'title:' line and a 'date: YYYY-MM-DD' line at the top" % f)
+            raise SystemExit("posts/notes/%s: needs a 'title:' line and a 'date: YYYY-MM-DD' line at the top" % f)
         if f[:-3] in post_slugs:
-            raise SystemExit("notes/%s: the slug %s is taken by an old blog post" % (f, f[:-3]))
+            raise SystemExit("posts/notes/%s: the slug %s is taken by an old blog post" % (f, f[:-3]))
         out.append({"slug": f[:-3], "title": n["title"], "date": n["date"], "src": src})
     out.sort(key=lambda n: n["title"])
     out.sort(key=lambda n: n["date"], reverse=True)
@@ -1516,7 +1516,7 @@ for i, p in enumerate(posts):
          content_lang=p.get("lang", "zh-Hant"), ld=ld, section="blog")
 
 
-# writing: short English texts from notes/, one version each, in the English frame; not linked from anywhere yet
+# writing: short English texts from posts/notes/, one version each, in the English frame; not linked from anywhere yet
 notes = read_notes()
 page("writing/", "Writing", "Writing by %s." % S["name"],
      page_head("Writing") + '<ol class="notes-list">%s</ol>' % "".join(
