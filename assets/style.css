@@ -491,14 +491,8 @@ button.embed.lite:hover img { opacity: 1; }
 }
 .page-head .jump a { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; line-height: 1.4; }
 .page-head .jump a:hover { background: var(--ink); color: #fff; }
-.perf.talks { grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); }
-.perf.talks h3 { font-size: 1.0625rem; }
-.perf.talks p { font-size: 0.875rem; line-height: 1.5; }
-.perf.talks .ph { font-family: var(--mono); font-weight: 400; font-size: 1.5rem; color: var(--mut); }
 .work-info .kicker, .post-info .kicker, .note .kicker { margin-bottom: 0.875rem; color: var(--mut); }
 .work-info .kicker a:hover, .post-info .kicker a:hover, .note .kicker a:hover { color: var(--ink); }
-@media (max-width: 1024px) { .perf.talks { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 800px) { .perf.talks { grid-template-columns: 1fr; } }
 .prose ul.dots { list-style: none; padding: 0; margin: 0.6em 0 0; }
 .prose ul.dots li { position: relative; padding-left: 1.1em; margin-top: 0.35em; }
 .prose ul.dots li::before { content: "·"; position: absolute; left: 0.2em; color: var(--mut); }
@@ -512,7 +506,7 @@ button.embed.lite:hover img { opacity: 1; }
 html:lang(zh) .card .cap .kw, html:lang(zh) .perf p, html:lang(zh) .press-note, html:lang(zh) .contact-note,
 html:lang(zh) .page-head .lead, html:lang(zh) .sub-head .lead { color: #4f4f4f; }
 html:lang(zh) .card .cap .kw { font-size: 0.9688rem; line-height: 1.6; }
-html:lang(zh) .perf p, html:lang(zh) .perf.talks p, html:lang(zh) #performances .perf p { font-size: 0.9688rem; line-height: 1.65; }
+html:lang(zh) .perf p, html:lang(zh) #performances .perf p { font-size: 0.9688rem; line-height: 1.65; }
 html:lang(zh) #performances .perf p, html:lang(zh) #performances .sub-head .lead { color: #c4c4c4; }
 html:lang(zh) .contact-note { font-size: 0.9688rem; }
 /* Chinese roles: the system sans for reading (--text), 粉圓 for headings (--display), 芫荽 for small print, notes and
@@ -598,20 +592,12 @@ html:lang(zh) .text-row .v { font-family: var(--note); }
 #workshop-list .card .thumb { aspect-ratio: 3 / 2; }
 #workshop-list .card .cap .kw { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 /* talk recordings: the description cut to three lines (the whole text is on the recording's page) */
-#talks .perf-card .cap p:not(.by) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-#talks .perf-card .cap h3 { margin-top: 0; }
-#talks .perf-card .watch { left: 0.5rem; bottom: 0.5rem; padding: 0.25rem 0.5rem; max-width: calc(100% - 1rem); }
-#talks .perf-card .thumb::after { right: 0.5rem; top: 0.5rem; }
-#talks .perf-item { display: flex; flex-direction: column; }
-#talks .perf-more { align-self: flex-start; }
 @media (max-width: 800px) {
   /* phones: a tiny picture, and the description cut to three lines (the full text is one tap away) */
   #workshop-list .grid { grid-template-columns: repeat(2, 1fr); gap: 2rem var(--gap); }
   #workshop-list .card .cap { grid-template-columns: 1fr; }
   #workshop-list .card .cap .t { font-size: 0.9688rem; }
   #workshop-list .card .cap .kw { -webkit-line-clamp: 3; }
-  #talks .perf-card .thumb { aspect-ratio: 1 / 1; }
-  #talks .perf-card .watch, #talks .perf-card .thumb::after { display: none; }
 }
 /* workshop tool button (workshops[].tool_url) */
 .shop-tool { margin-top: 1.5rem; }
@@ -660,10 +646,38 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 .shops-grid .about-main > .sub-sec:first-child { margin-top: 0; }
 .shops-grid .sub-sec { scroll-margin-top: 6rem; }
 .shops-grid .sub-head h2 { font-size: 1.0625rem; }
+.shops-grid .sub-sec { margin-top: 2.75rem; }
+.shops-grid .sub-head { margin-bottom: 1rem; }
+.shops-grid #workshop-list .grid { gap: 1.5rem var(--gap); }
+.shops-grid .text-list { gap: 0.875rem 3rem; }
+.shops-grid .text-row { grid-template-columns: 5.5rem 1fr; }
 @media (min-width: 1025px) {
   .shops-grid .about-main { max-width: none; }
-  .shops-grid #workshop-list .grid { grid-template-columns: repeat(3, 1fr); }
+  .shops-grid #workshop-list .grid { grid-template-columns: repeat(4, 1fr); }
+  .shops-grid #workshop-list .card .cap .kw { -webkit-line-clamp: 3; }
 }
+/* upcoming, in the left column */
+.about-side #upcoming { margin: 0 0 1.75rem; }
+.about-side #upcoming .ev-list .cv-row > :last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-family: var(--note); }
+.about-side #upcoming .sub-head { display: block; padding: 0; border: 0; margin-bottom: 0.5rem; }
+.about-side #upcoming h2 { font-family: var(--mono); font-weight: 400; font-size: 0.8125rem; color: var(--mut); }
+.about-side #upcoming .ev-list .cv-row { grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0; font-size: 0.9375rem; line-height: 1.5; }
+.about-side #upcoming .when { display: flex; flex-direction: column; }
+.about-side #upcoming .when b { font-weight: 400; font-size: 0.9375rem; color: var(--ink); }
+.about-side #upcoming .when small { font-size: 0.75rem; color: var(--mut); }
+.about-side #upcoming .kind { margin-right: 0.4rem; }
+/* talk recordings: a list like the CV; where the window leaves room, the hovered row's picture shows in the margin on its right */
+.talk-list .talk-row { position: relative; }
+.talk-list .talk-row > span:nth-child(2) { display: flex; flex-direction: column; gap: 0.1875rem; max-width: 40rem; }
+.talk-list .press-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.talk-row .peek { display: none; }
+@media (hover: hover) and (min-width: 1100px) {
+  .talk-row .peek { display: block; position: absolute; right: 0; top: 0.625rem; width: min(15rem, calc(100% - 7.5em - 42rem)); aspect-ratio: 16 / 9; overflow: hidden; background: #111; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .talk-row .peek img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .talk-row:hover .peek, .talk-row:focus-within .peek { opacity: 1; }
+  .talk-row:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .talk-row .peek { transition: none; } }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
 html:lang(zh) .plates figcaption { font-family: var(--note); }
@@ -672,17 +686,8 @@ html:lang(zh) .plates figcaption, html:lang(zh) .post-body figcaption, html:lang
 /* workshop pages: the cover large, the other screenshots in two columns, also on phones (click to enlarge) */
 @media (max-width: 800px) { .plates .shop-cols { columns: 2; } }
 /* Talks, Workshops & Writing (4): each part in its own mode, so the page reads as different rooms
-   writing stays the small-picture rows above; workshops = cards; talk recordings = a dark screening band (like the performances under the works);
+   writing stays the small-picture rows above; workshops = cards; talk recordings = a list like the CV;
    upcoming = the date large in mono, black, above the text; past = a quiet small index */
-#talks { background: var(--ink); color: #f2f2f2; padding: 2rem 2rem 2.25rem; }
-#talks .sub-head { border-top: 0; padding-top: 0; }
-#talks .perf.talks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem var(--gap); }
-#talks .perf-card .thumb { background: #262626; }
-#talks .perf-card .thumb img { opacity: .88; }
-#talks .perf p, #talks .perf .by, #talks .perf-more { color: #a9a9a9; }
-#talks .perf-more { border-color: #444; }
-#talks .perf-more:hover { color: #fff; }
-html:lang(zh) #talks .perf p { color: #c4c4c4; }
 
 /* one line per date: day.month and year on the left, the event beside it */
 #upcoming .ev-list .cv-row { grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: 1.5; max-width: none; }
@@ -695,11 +700,6 @@ html:lang(zh) #talks .perf p { color: #c4c4c4; }
 #past .ev-list .cv-row { font-size: 0.9375rem; padding: 0.15rem 0; color: #3a3a3a; }
 #past .ev-list .cv-row .mono { color: var(--mut); }
 @media (max-width: 800px) {
-  #talks { padding: 1.75rem var(--pad) 2.25rem; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
-  #talks .perf.talks { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
-  #talks .perf-card, #talks .perf-card .thumb { aspect-ratio: auto; }
-  #talks .perf-card .thumb { aspect-ratio: 16 / 9; }
-  #talks .perf-card .cap p:not(.by) { display: none; }
   #upcoming .ev-list .cv-row { grid-template-columns: 5.25rem 1fr; gap: 0.5rem; font-size: 1rem; }
   #upcoming .when { flex-direction: column; gap: 0; }
   #upcoming .when b { font-size: 1.0625rem; }
