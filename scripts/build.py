@@ -1394,21 +1394,22 @@ for L in LANGS:
     jumps = [x for x in (("upcoming", u["upcoming"]) if soon else None, ("writing", u["writing"]) if pubs else None,
                          ("workshop-list", u["shops_h"]) if shops else None,
                          ("talks", u["press_groups"]["watch"]), ("past", u["recent"]) if past else None) if x]
-    jump = '<nav class="jump-bar mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s ↓</a>' % (i, esc(t)) for i, t in jumps))
+    jump = '<nav class="cv-nav mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps))
 
     talks = [it for it in D.get("press", []) if it.get("group") == "watch" and it.get("url")]
     talk_html = "".join(watch_card(it["url"], it.get("thumb"), it["title"], " · ".join(x for x in (it.get("outlet"), (it.get("date") or "")[:4]) if x),
                                    tr(it, "note", L), ' lang="en"' if L != "en" else "", (it.get("outlet") or "").split(",")[0], kind="talk") for it in talks)
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
-         page_head(u["nav"]["workshops"], u["workshops_lead"]) + jump +
+         # laid out like About: title, intro, email and the section list stay on the left on wide screens
+         '<div class="about-grid shops-grid"><aside class="about-side"><h1 class="page-title">%s</h1><p class="lead">%s</p>'
+         '<div class="about-meta">%s</div>%s</aside><div class="about-main">' % (esc(u["nav"]["workshops"]), esc(u["workshops_lead"]), contact, jump) +
          soon_html +
          writing_html +
          ('<section class="sub-sec" id="workshop-list"><header class="sub-head"><h2>%s</h2></header><div class="grid">%s</div></section>' % (
              esc(u["shops_h"]), "".join(shop_card(x) for x in shops)) if shops else "") +
          ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="perf talks">%s</div></section>' % (
              esc(u["press_groups"]["watch"]), talk_html) if talks else "") +
-         past_html +
-         '<div class="sub-sec">%s</div>' % contact,
+         past_html + '</div></div>',
          ld=webpage_ld("CollectionPage", P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)), L, u["tags"]["workshops"]),
          section="workshops", lang=L, alts=each("workshops/"))
 

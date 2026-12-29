@@ -592,9 +592,6 @@ html:lang(zh) .text-row .v { font-family: var(--note); }
   .text-row .pic { aspect-ratio: 1 / 1; }
 }
 /* Talks, Workshops & Writing (2): a jump bar under the heading, one-column text list */
-.jump-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: -0.75rem 0 1.5rem; font-size: 0.8125rem; color: var(--mut); }
-.jump-bar a { white-space: nowrap; }
-.jump-bar a:hover { color: var(--ink); }
 #writing { margin-top: 0; }  /* the first section, right under the jump bar */
 /* workshops (what can be booked) as cards with the picture on top, four in a row */
 #workshop-list .grid { grid-template-columns: repeat(4, 1fr); gap: 1.75rem var(--gap); }
@@ -657,6 +654,15 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
   .about-main .about-more { margin-bottom: 2.5rem; }
   .about-main .cv-sec:first-child { border-top: 1px solid var(--line); }
   .cv-sec { scroll-margin-top: 6rem; }
+}
+/* talks, workshops and writing: laid out like About */
+.shops-grid .about-side .lead { margin: 0 0 1.5rem; }
+.shops-grid .about-main > .sub-sec:first-child { margin-top: 0; }
+.shops-grid .sub-sec { scroll-margin-top: 6rem; }
+.shops-grid .sub-head h2 { font-size: 1.0625rem; }
+@media (min-width: 1025px) {
+  .shops-grid .about-main { max-width: none; }
+  .shops-grid #workshop-list .grid { grid-template-columns: repeat(3, 1fr); }
 }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
