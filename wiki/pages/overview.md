@@ -46,8 +46,7 @@ and also in Mandarin.
 - **Practice:** installations, audio-visual performance, internet art, talks and artistic research,
   much of it about generative AI: image models, language models, datasets and the hardware they run on.
 - **Workshops:** Liu hosts workshops about local AI usage, embedding practice and understanding biases in AI models, for anyone from people with no coding experience to artists, companies and literary scholars; what participants take away is mainly AI literacy. Requests go by email (see Contact); he is open to workshops, talks, collaborations and commissions.
-- **Teaching:** Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Chair of Crossmedia – Moving Image
-  (Professur Crossmediales Bewegtbild), Faculty of Art and Design,
+- **Teaching:** Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Crossmedia Moving Image, Faculty of Art and Design,
   [Bauhaus University Weimar](institutions/bauhaus-university-weimar.md), since 2025.
 - **Education:** Postgraduate Diploma in Media and Fine Art with distinction,
   [Academy of Media Arts Cologne (KHM)](institutions/khm-cologne.md), 2020–2025; B.F.A. in New Media Art,

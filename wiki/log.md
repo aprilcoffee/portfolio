@@ -230,3 +230,7 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 
 ## [2026-12-29] update | teaching role names the chair
 - overview.md, timeline.md, teaching-education-awards.md, institutions/bauhaus-university-weimar.md, index.md: the Weimar role is at the Chair of Crossmedia – Moving Image (Professur Crossmediales Bewegtbild), as on the staff page and per the artist.
+
+## [2026-12-29] update | the chair is written in English only
+
+- overview.md, timeline.md, teaching-education-awards.md, institutions/bauhaus-university-weimar.md, index.md: the chair is now written "Crossmedia Moving Image", without the German name, per the artist.

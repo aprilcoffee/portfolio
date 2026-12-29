@@ -38,7 +38,7 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 
 - Work: [Interpolation of the Invisible Color](works/interpolation-of-the-invisible-color.md) — Curatorial Practice, Interactive Installation
 - Work: [Latent Heat Generation](works/latent-heat-generation.md) — Artistic Research
-- Teaching: Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Chair of Crossmedia – Moving Image (Professur Crossmediales Bewegtbild), Faculty of Art and Design, Bauhaus University Weimar (2025–)
+- Teaching: Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Crossmedia Moving Image, Faculty of Art and Design, Bauhaus University Weimar (2025–)
 - Awards & Fellowships: Weizenbaum-Studienpreis, FIfF e.V. (Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung). Postgraduate thesis: Heat as Generative Image Making
 - Lectures, Talks & Workshops: Stereotype Encoding, Latent Space Symposium, Filmwerkstatt Düsseldorf, w/ Leon-Etienne Kühr
 - Lectures, Talks & Workshops: Generating for the Archive, Storage Museum Düsseldorf, w/ Leon-Etienne Kühr

@@ -26,7 +26,7 @@ in footage that has nothing to do with ice cream, and building a story from what
 artworks, a humorous approach with a critical position. The second semester moves to projects and a shared public
 exhibition. Readings: [Seminar reading list](topics/seminar-reading-list.md).
 
-- 2025– — Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Chair of Crossmedia – Moving Image (Professur Crossmediales Bewegtbild), Faculty of Art and Design, Bauhaus University Weimar ([staff page](https://www.uni-weimar.de/de/kunst-und-gestaltung/struktur/lehrgebiete-personen/visuelle-kommunikation/ting-chun-liu/): Professur Crossmediales Bewegtbild, Visuelle Kommunikation, Creative Technologist)
+- 2025– — Lecturer and Artistic Associate (Künstlerischer Mitarbeiter), Crossmedia Moving Image, Faculty of Art and Design, Bauhaus University Weimar ([staff page](https://www.uni-weimar.de/de/kunst-und-gestaltung/struktur/lehrgebiete-personen/visuelle-kommunikation/ting-chun-liu/): Professur Crossmediales Bewegtbild, Visuelle Kommunikation, Creative Technologist)
 - 2026 — Erasmus+ Staff Mobility for Teaching, Digital Art, Institute of Fine Arts and Media Art, University of Applied Arts Vienna
 - 2024 — Guest Lecturer (Lehrbeauftragter), Chair of Media Environments, Faculty of Art and Design, Bauhaus University Weimar
 - 2022–2024 — Student Assistant, Experimental Informatics, Academy of Media Arts Cologne

@@ -12,8 +12,7 @@ updated: 2026-10-01
 ---
 # Bauhaus University Weimar
 
-Liu has been Lecturer and Artistic Associate (Künstlerischer Mitarbeiter) at the Chair of Crossmedia –
-Moving Image (Professur Crossmediales Bewegtbild), Faculty of Art and Design, since 2025, after teaching as a guest lecturer (Lehrbeauftragter) at the Chair of Media
+Liu has been Lecturer and Artistic Associate (Künstlerischer Mitarbeiter) in Crossmedia Moving Image, Faculty of Art and Design, since 2025, after teaching as a guest lecturer (Lehrbeauftragter) at the Chair of Media
 Environments in 2024, and gave a Bauhaus Master Lecture in 2025. The 2026 Stifterverband fellowship ([fellow page](https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu))
 (project "Lokale KI-Anwendung im Bewegtbild-Studio", until 2027) concerns digital teaching in Thuringia: a seminar for students of the Professur Crossmediales Bewegtbild working with local open-source tools (Ollama, LLaVA, CLIP), without cloud and without prior programming knowledge, including a visit to a data centre and ending in a public student exhibition.
 
