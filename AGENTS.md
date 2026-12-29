@@ -27,7 +27,7 @@ The human-facing guide is `README.md`.
 | To change | File |
 |---|---|
 | Works, performance records, workshops, CV, talk recordings and texts by others (`press`), friends, post list, site name / description / statement (for SEO) / homepage large text `home_text` / email / GA / chat endpoint | `data/site.json` |
-| Blog post bodies (Chinese blog, not translated) | `posts/<slug>.md` |
+| Blog post bodies (Chinese blog, not translated) | `posts/<slug>.md`; `![caption](img)` shows a caption, `![](img "text")` gives alt text only (`post_html()`) |
 | Writing (hidden, English only, 2026-12) | `posts/notes/<slug>.md` (inside `posts/` so a push rebuilds the site; the build reads only `posts/*.md` for the archive): a `title: …` line and a `date: YYYY-MM-DD` line, a blank line, then Markdown (rendered by `post_html()` like posts); a file name starting with `_` is a draft and not built. `read_notes()` in `build.py` makes `/writing/` (date and title rows, newest first) and `/writing/<slug>/` (one reading column, kicker and pager back to the list), English frame, no `de/` or `zh/` copies. Separate from the archived blog: a slug equal to an old post's slug stops the build (the old `/writing/<old-slug>/` URLs keep redirecting to `/blog/`). While `WRITING_PUBLIC = False` every writing page has a robots noindex meta and none is in `sitemap.xml`; nothing links to it (menu, footer, home, HTML sitemap, `llms.txt`, wiki, chat). Flipping the flag only changes the meta and the sitemap; links are added by hand when the artist decides |
 | Interface text (menu, buttons, page intros, chat hints…) | the `UI` dict in `scripts/build.py` |
 | Page structure, HTML, SEO (title, canonical, hreflang, JSON-LD, sitemap) | `scripts/build.py` |

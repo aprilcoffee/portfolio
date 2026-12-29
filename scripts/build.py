@@ -505,7 +505,12 @@ def post_html(src):
                 line = BARE_URL_RE.sub(autolink, line)
         lines.append(line)
     h = markdown.markdown("\n".join(lines), extensions=["fenced_code", "nl2br", "sane_lists"])
-    # images -> figures (alt text is the caption)
+    # images -> figures (alt text is the caption); ![](src "text") gives alt text without a caption
+    h = re.sub(r'<img alt="" src="([^"]+)" title="([^"]*)"', r'<img alt="\2" data-nocap src="\1"', h)
+    h = re.sub(r'<p>\s*<img alt="([^"]*)" data-nocap src="([^"]+)"\s*/?>\s*</p>',
+               lambda m: "<figure>%s</figure>" % img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1)), kind="post"), h)
+    h = re.sub(r'<img alt="([^"]*)" data-nocap src="([^"]+)"\s*/?>',
+               lambda m: img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1)), kind="post"), h)
     h = re.sub(r'<p>\s*<img alt="([^"]*)" src="([^"]+)"\s*/?>\s*</p>',
                lambda m: "<figure>%s%s</figure>" % (
                    img(html.unescape(m.group(2)), 1600, html.unescape(m.group(1)), kind="post"),
