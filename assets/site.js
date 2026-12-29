@@ -238,7 +238,11 @@
         if (id !== run) return;
         var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         var n = Math.floor(e * text.length), out = text.slice(0, n);
-        for (var i = n; i < text.length; i++) out += /\s/.test(text[i]) ? text[i] : G[(Math.random() * G.length) | 0];
+        for (var i = n; i < text.length; i++) {
+          var c = text.charCodeAt(i), g = G.charCodeAt((Math.random() * G.length) | 0);
+          // wide (CJK) characters get the full-width form of the glyph, so the text keeps its length while it settles
+          out += /\s/.test(text[i]) ? text[i] : String.fromCharCode(c >= 0x2e80 ? g + 0xfee0 : g);
+        }
         note.textContent = out;
         if (k < 1) requestAnimationFrame(step);
       };

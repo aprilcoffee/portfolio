@@ -686,18 +686,19 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 @media (hover: hover) and (min-width: 1200px) {
   /* one slot at the top right of the list, the same for every row, so a long note never runs into the next section */
   #talks { container-type: inline-size; }
-  .talk-list { --slot: min(17rem, calc(100cqw - 7.5em - 34rem)); position: relative; min-height: calc(var(--slot) * 9 / 16 + 13rem); }
+  .talk-list { --slot: min(17rem, calc(100cqw - 42rem)); position: relative; min-height: calc(var(--slot) * 9 / 16 + 16rem); }
   .talk-list .talk-row { position: static; margin-right: calc(var(--slot) + 2rem); }
   .talk-list .talk-row > span:nth-child(2) { max-width: none; }
   .talk-list .talk-row .peek { display: block; position: absolute; right: 0; top: 0.9rem; width: var(--slot); aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
   .talk-row .peek img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .talk-list .talk-row .press-note { position: absolute; right: 0; top: calc(1.4rem + var(--slot) * 9 / 16); width: var(--slot); -webkit-line-clamp: 9; font-size: 0.8125rem; line-height: 1.55; z-index: 2; }
+  .talk-list .talk-row .press-note { position: absolute; right: 0; top: calc(1.4rem + var(--slot) * 9 / 16); width: var(--slot); -webkit-line-clamp: 12; font-size: 0.8125rem; line-height: 1.55; z-index: 2; }
   .talk-list .talk-row:not(:has(.peek)) .press-note { top: 0.9rem; }
   .talk-row .peek, .talk-list .talk-row .press-note { opacity: 0; pointer-events: none; transition: opacity .15s; }
   .talk-row:hover .peek, .talk-row:focus-within .peek, .talk-list .talk-row:hover .press-note, .talk-list .talk-row:focus-within .press-note { opacity: 1; }
   .talk-row:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
 }
 @media (prefers-reduced-motion: reduce) { .talk-row .peek, .talk-list .talk-row .press-note { transition: none; } }
+@media (min-width: 801px) { html:lang(zh) .talk-list .talk-row .press-note { font-size: 0.9688rem; } }
 /* work pages: a caption under an image that has its own (site.json works[].images as {"src", "alt", …}) */
 .plates figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); margin-top: 0.5rem; line-height: 1.6; max-width: 52rem; }
 html:lang(zh) .plates figcaption { font-family: var(--note); }
