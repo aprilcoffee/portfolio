@@ -283,8 +283,9 @@ SHOWN = {
     "l1": (92, 92, 51, 56), "l2": (92, 49, 27, 30), "l3": (28, 30, 17, 18), "w23": (92, 61, 34, 37), "w12": (69, 46, 25, 28),
     "video": (92, 92, 51, 56, 16 / 9), "post": (92, 55, 64, 62), "shop": (44, 46, 25, 27),
     "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (44, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
-    "perf": (44, 47, 47, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "talk": (44, 45, 45, 30, 16 / 9), "shop-card": (44, 23, 23, 26, 1.5),
-    "friend": (44, 23, 23, 18, 1)
+    "perf": (44, 47, 47, 25, 16 / 9), "shop-card": (44, 23, 23, 26, 1.5),
+    "friend": (44, 23, 23, 18, 1),
+    "band": (76, 46, 46, 24, 1.5), "ix-rec": (92, 46, 46, 31, 16 / 9), "ix-text": (22, 10, 9, 7, 4 / 3)
 }
 
 
@@ -614,7 +615,7 @@ UI = {
         "ask_ex": ["What is Latent Heat Generation about?", "Why can “giraffe” be spelled in 51 ways?", "Which of your works deal with AI?", "What are you working on now?"],
         "ask_note": "caution: AI may create random correlations",
         "ask_more": "Privacy",
-        "tba": "Date TBA", "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
+        "tba": "Date TBA", "k_rec": "Recording", "k_text": "Text", "idx_h": "Talks and writing", "idx_all": "All", "idx_sel": "Recordings & texts", "idx_past": "Show %d past talks & workshops", "idx_cols": ["Year", "Kind", "Title", "Where"], "kinds": {"talk": "Talk", "workshop": "Workshop"}, "read": "Read", "about_more": "Read more", "upcoming": "Upcoming", "recent": "Past talks & workshops", "shops_h": "Workshops", "cv_all": "Full list in the CV", "writing": "Writing",
         "mt_note": "This website is written in English. Parts of the translation were made with AI and may contain errors.",
         "mt_ok": "OK",
         "ask_err": "Sorry, that didn’t work. Please try again in a moment, or write to %s.",
@@ -650,7 +651,7 @@ UI = {
         "ask_ex": ["Worum geht es in Latent Heat Generation?", "Warum lässt sich „giraffe“ auf 51 Arten schreiben?", "Welche Ihrer Arbeiten beschäftigen sich mit KI?", "Woran arbeiten Sie gerade?"],
         "ask_note": "Achtung: KI kann zufällige Zusammenhänge erzeugen · %s",
         "ask_more": "Datenschutz",
-        "tba": "Termin folgt", "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
+        "tba": "Termin folgt", "k_rec": "Aufzeichnung", "k_text": "Text", "idx_h": "Vorträge und Texte", "idx_all": "Alle", "idx_sel": "Aufzeichnungen & Texte", "idx_past": "%d vergangene Vorträge & Workshops anzeigen", "idx_cols": ["Jahr", "Art", "Titel", "Ort"], "kinds": {"talk": "Vortrag", "workshop": "Workshop"}, "read": "Lesen", "about_more": "Mehr lesen", "upcoming": "Demnächst", "recent": "Vergangene Vorträge & Workshops", "shops_h": "Workshops", "cv_all": "Vollständige Liste im Lebenslauf", "writing": "Texte",
         "mt_note": "Bitte beachten Sie: Diese Website wird auf Englisch verfasst. Teile der deutschen Übersetzung wurden mit KI erstellt und können Fehler enthalten.",
         "mt_ok": "Verstanden",
         "ask_err": "Das hat leider nicht geklappt. Bitte gleich noch einmal versuchen oder an %s schreiben.",
@@ -686,7 +687,7 @@ UI = {
         "ask_ex": ["《Latent Heat Generation》在談什麼？", "為什麼「giraffe」可以有 51 種拼法？", "你有哪些作品跟人工智慧有關？", "你現在在做什麼？"],
         "ask_note": "注意：人工智慧可能產生隨機的關聯性",
         "ask_more": "隱私權",
-        "tba": "日期待定", "kinds": {"talk": "講座", "workshop": "工作坊"}, "read": "閱讀", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
+        "tba": "日期待定", "k_rec": "錄影", "k_text": "書寫", "idx_h": "講座與書寫", "idx_all": "全部", "idx_sel": "錄影與書寫", "idx_past": "顯示 %d 場過往講座與工作坊", "idx_cols": ["年份", "類型", "標題", "地點"], "kinds": {"talk": "講座", "workshop": "工作坊"}, "read": "閱讀", "about_more": "閱讀完整介紹", "upcoming": "即將舉行", "recent": "過往講座與工作坊", "shops_h": "工作坊", "cv_all": "完整列表見關於頁", "writing": "書寫",
         "mt_note": "請注意：本網站以英文為主，部分中文由人工智慧翻譯，可能會有錯誤。",
         "mt_ok": "知道了",
         "ask_err": "抱歉，暫時無法回答。請稍後再試，或寫信至 %s。",
@@ -1376,46 +1377,70 @@ for L in LANGS:
 
     # the artist's own texts, also from the CV ("Publications & Writing"), so they are entered once
     pubs = next((s_ for s_ in D["about"]["sections"] if s_["title"].startswith("Publications")), {"items": []})["items"]
-    # own texts as a compact list: a small preview image (CV "thumb", fetched by scripts/fetch-talk-thumbs.py),
-    # the title and where it appeared, the year
-    # each text in three lines when the CV row has them: title, subtitle, where it appeared
-    # (title / title_zh, subtitle, venue + _de/_zh); otherwise the CV line as it is
-    def text_row(it):
-        # like a talk recording: year, title and what the text is about; with a mouse the preview and the venue
-        # show beside the list on hover, elsewhere the venue sits under the summary (style.css .talk-list)
-        href = it.get("url") or abs_url(P + "about/") + "#cv-publications-writing"
-        en = lambda k: ' lang="en"' if L != "en" and not it.get(k + "_" + L) else ""
-        title, key = (tr(it, "title", L), "title") if it.get("title") else (tr(it, "text", L), "text")
-        venue = tr(it, "venue", L) if it.get("title") else ""
-        return ('<div class="cv-row press-row talk-row"><span class="mono">%s</span><span><a href="%s"%s%s>%s%s</a>%s%s%s</span>%s</div>') % (
-            esc(it.get("year", "")), esc(href), ' target="_blank" rel="noopener"' if it.get("url") else "", en(key), esc(title), " ↗" if it.get("url") else "",
-            '<span class="st" lang="en">%s</span>' % esc(it["subtitle"]) if it.get("subtitle") else "",
-            '<span class="sum"%s>%s</span>' % (en("summary"), esc(tr(it, "summary", L))) if it.get("summary") else "",
-            '<span class="press-note"%s>%s</span>' % (en("venue"), esc(venue)) if venue else "",
-            '<span class="peek" aria-hidden="true">%s</span>' % img(it["thumb"], 480, "", kind="peek") if it.get("thumb") else "")
-    writing_html = ('<section class="sub-sec" id="writing"><header class="sub-head"><h2>%s</h2></header><div class="cv talk-list">%s</div></section>' % (
-        esc(u["writing"]), "".join(text_row(it) for it in pubs))) if pubs else ""
-    # the workshops on offer lead, then talk recordings and writing; past dates close the page
-    jumps = [x for x in (("workshop-list", u["shops_h"]) if shops else None,
-                         ("talks", u["press_groups"]["watch"]), ("writing", u["writing"]) if pubs else None,
-                         ("past", u["recent"]) if past else None) if x]
-    jump = '<nav class="cv-nav mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps))
-
+    # one list of everything that has a past date: talk recordings, own texts, CV rows (without the rows a recording already covers)
+    held_day = lambda s_: (lambda m: datetime.datetime.strptime(m.group(0), "%d %B %Y").date().isoformat() if m else "")(re.match(r"\d{1,2} [A-Z][a-z]+ \d{4}", s_))
     talks = [it for it in D.get("press", []) if it.get("group") == "watch" and it.get("url")]
-    def talk_card(it):
-        note = tr(it, "note", L)
-        card = watch_card(it["url"], it.get("thumb"), it["title"], " · ".join(x for x in ((it.get("date") or "")[:4], it.get("outlet") or "") if x), note, kind="talk")
-        return card.replace("<p>", '<p lang="en">', 1) if L != "en" and not it.get("note_" + L) else card
-    talk_html = "".join(talk_card(it) for it in talks)
+    rec_urls = {it["url"] for it in talks}
+    done = [it for it in lec["items"] if not is_soon(it) and it.get("url") not in rec_urls]
+
+    def split_row(it):
+        """a CV line as (title, the rest); the Chinese line marks the title with 〈〉, which also finds it in the other two"""
+        text, zh = tr(it, "text", L), re.match(r"〈(.+?)〉", it.get("text_zh") or "")
+        m = re.match(r"(〈.+?〉(?:（[^）]*）)?)，?(.*)", text, re.S)
+        if m:
+            return re.sub(r"（工作坊）$", "", m.group(1)), m.group(2)
+        if zh and text.startswith(zh.group(1)):
+            head, rest = zh.group(1), text[len(zh.group(1)):]
+        else:
+            head, _, rest = text.partition("，" if "，" in text else ", ")
+        return head, re.sub(r"^( \((workshop|Workshop)\))?[,，]? ?", "", rest)
+
+    band = '<section class="ws-band" id="workshop-list"><div class="ws-top"><h1 class="page-title">%s</h1><p class="lead">%s</p></div><div class="ws-row">%s</div></section>' % (
+        esc(u["nav"]["workshops"]), esc(u["workshops_lead"]),
+        "".join('<a class="ws" href="%s"><div class="pic">%s</div><h2>%s</h2>%s<p>%s</p></a>' % (
+            url(P + "workshops/%s/" % x["slug"]), img(x.get("card") or shop_pics(x)[0], 1200, tr(x, "title", L), kind="band"), esc(tr(x, "title", L)),
+            '<span class="mono">%s</span>' % esc(u["work_with"] % x["with"]) if x.get("with") else "", esc(tr(x, "summary", L))) for x in shops))
+
+    IDX = []  # (sort key, kind, year, label, title, url, where, note, thumb, English only)
+    prev = "9999"
+    for it in done:  # the CV is in order already; a row without a day keeps its place after the row above it
+        prev = min(prev, it.get("date") or it["year"][:4] + "-12-31")
+        t, where = split_row(it)
+        IDX.append((prev, "past", it["year"][:4], u["kinds"].get(it.get("kind") or "") or "", t, it.get("url"), where, "", "", L != "en" and not it.get("text_" + L)))
+    IDX += [((it.get("date") or ""), "talks", (it.get("date") or "")[:4], u["k_rec"], it["title"], it["url"], it.get("outlet") or "", tr(it, "note", L), it.get("thumb"), False) for it in talks]
+    IDX += [(it["year"][:4] + "-06", "writing", it["year"][:4], u["k_text"], tr(it, "title", L), it.get("url"), tr(it, "venue", L), tr(it, "summary", L), it.get("thumb"), False) for it in pubs]
+    IDX.sort(key=lambda r: r[0], reverse=True)
+    # the table opens on recordings and texts (.f-sel); past dates or all rows are one click away (site.js), without JS all show.
+    # A year is written once per view: n0 all rows, n1 recordings and texts, n2 past dates
+    rows, last, met = "", [None] * 3, set()
+    for _, kind, y, label, t, href, where, note, thumb, en in IDX:
+        cls = ""
+        for v, on in enumerate((True, kind != "past", kind == "past")):
+            if on and y != last[v]:
+                cls, last[v] = cls + " n%d" % v, y
+        pid = "" if kind in met else ' id="%s"' % kind
+        met.add(kind)
+        link = '<a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (esc(href), esc(t)) if href else esc(t)
+        same = ' lang="en"' if en else ""
+        if kind == "talks":
+            rows += ('<div class="ix rec%s" data-kind="talks"%s><span class="mono y">%s</span><a class="pic" href="%s" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">%s</a>'
+                     '<div class="tx"><span class="mono k">%s</span><h3 class="t" lang="en">%s</h3><p class="src">%s</p><p class="note">%s</p></div></div>') % (
+                cls, pid, y, esc(href), img(thumb, 1100, "", kind="ix-rec") if thumb else "", esc(label), link, esc(where), esc(note))
+        else:
+            rows += '<div class="ix%s" data-kind="%s"%s%s><span class="mono y">%s</span><span class="mono k">%s</span><span class="t">%s</span><span class="w"><span>%s</span></span>%s%s</div>' % (
+                (" txt" if kind == "writing" else "") + cls, kind, pid, same, y, esc(label), link, esc(where),
+                '<span class="sum">%s</span>' % esc(note) if note else "",
+                '<a class="pic" href="%s" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">%s</a>' % (esc(href), img(thumb, 480, "", kind="ix-text")) if thumb and href else "")
+    n_past = sum(r[1] == "past" for r in IDX)
+    jump = '<nav class="cv-nav kind-nav mono" aria-label="%s"><a href="#workshop-list">%s <small>%d</small></a>%s</nav>' % (
+        esc(u["nav"]["workshops"]), esc(u["shops_h"]), len(shops),
+        "".join('<a href="#%s" data-view="%s">%s <small>%d</small></a>' % (k, v, esc(t), n) for k, v, t, n in (
+            ("index", "sel", u["idx_sel"], len(IDX) - n_past), ("past", "past", u["recent"], n_past), ("all", "all", u["idx_all"], len(IDX)))))
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
-         # laid out like About: title, intro, email and the section list stay on the left on wide screens
-         '<div class="about-grid shops-grid"><aside class="about-side"><h1 class="page-title">%s</h1><p class="lead">%s</p>'
-         '%s<div class="about-meta">%s</div>%s</aside><div class="about-main">' % (esc(u["nav"]["workshops"]), esc(u["workshops_lead"]), soon_html, contact, jump) +
-         ('<section class="sub-sec" id="workshop-list"><header class="sub-head"><h2>%s</h2></header><div class="grid">%s</div></section>' % (
-             esc(u["shops_h"]), "".join(shop_card(x) for x in shops)) if shops else "") +
-         ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="perf">%s</div></section>' % (
-             esc(u["press_groups"]["watch"]), talk_html) if talks else "") +
-         writing_html + past_html + '</div></div>',
+         band + '<div class="about-grid shops-grid ix-page"><aside class="about-side">%s<div class="about-meta">%s</div>%s</aside>'
+         '<div class="about-main"><section id="index"><h2 class="ix-h">%s</h2><div class="ix-head mono">%s</div><div class="ix-list">%s</div>'
+         '<script>document.querySelector(".ix-list").classList.add("f-sel")</script><p class="ix-more mono"><a href="#past" data-view="past">%s</a></p>%s</section></div></div>' % (
+             soon_html, contact, jump, esc(u["idx_h"]), "".join("<span>%s</span>" % esc(c) for c in u["idx_cols"]), rows, esc(u["idx_past"] % n_past), cv_link),
          ld=webpage_ld("CollectionPage", P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)), L, u["tags"]["workshops"]),
          section="workshops", lang=L, alts=each("workshops/"))
 

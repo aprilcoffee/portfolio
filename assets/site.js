@@ -181,7 +181,7 @@
 // About: the list of CV sections on the left marks the section being read: the last one whose top has passed
 // 30% of the window, the last one at the bottom of the page, none above the CV
 (function () {
-  var nav = document.querySelector(".about-side .cv-nav");
+  var nav = document.querySelector(".about-side .cv-nav:not(.kind-nav)");
   if (!nav) return;
   var items = [];
   Array.prototype.forEach.call(nav.querySelectorAll("a[href^='#']"), function (a) {
@@ -222,38 +222,26 @@
   fit();
 })();
 
-// Talk recordings and writing: the slot beside the list moves level with the hovered row (kept inside the list),
-// and the first time a row is hovered its note settles in from its own letters, shuffled, left to right
-// (Chinese only fades in: it does not read as a wave of letters)
+// Talks, workshops and writing: the list on the left switches the table between recordings and texts (default), past dates and
+// all rows; #talks and #writing open the default view at the first row of that kind, #past the past dates
 (function () {
-  var fine = window.matchMedia("(hover: hover) and (min-width: 1200px)");
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  Array.prototype.forEach.call(document.querySelectorAll(".talk-list"), function (list) {
-    Array.prototype.forEach.call(list.querySelectorAll(".talk-row"), function (row) {
-      var note = row.querySelector(".press-note"), pk = row.querySelector(".peek");
-      var text = note ? note.textContent : "", done = false, run = 0;
-      var place = function () {
-        var h = (pk ? pk.offsetHeight : 0) + (note ? note.offsetHeight + 8 : 0);
-        var top = Math.max(0, Math.min(row.offsetTop + 14, list.clientHeight - h));
-        list.style.setProperty("--top", top + "px");
-      };
-      var settle = function () {
-        if (done || !note || still.matches || /[\u2e80-\u9fff]/.test(text)) return;
-        done = true;
-        var pool = text.replace(/\s/g, "").split(""), id = ++run, t0 = performance.now();
-        var step = function (now) {
-          if (id !== run) return;
-          var k = Math.min(1, (now - t0) / 400), n = Math.floor((1 - Math.pow(1 - k, 3)) * text.length), out = text.slice(0, n);
-          for (var i = n; i < text.length; i++) out += /\s/.test(text[i]) ? text[i] : pool[(Math.random() * pool.length) | 0];
-          note.textContent = out;
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-      var enter = function () { if (!fine.matches) return; place(); settle(); };
-      row.addEventListener("mouseenter", enter);
-      row.addEventListener("focusin", enter);
-      row.addEventListener("mouseleave", function () { if (note && note.textContent !== text) { run++; note.textContent = text; } });
-    });
+  var list = document.querySelector(".ix-list"), links = document.querySelectorAll("a[data-view]");
+  if (!list) return;
+  var show = function (view) {
+    list.classList.remove("f-sel", "f-past");
+    if (view !== "all") list.classList.add("f-" + view);
+    Array.prototype.forEach.call(links, function (a) { a.classList.toggle("on", a.dataset.view === view); });
+  };
+  var go = function () {
+    var h = location.hash.slice(1), at = document.getElementById(h === "past" || h === "all" ? "index" : h);
+    if (!/^(index|talks|writing|past|all)$/.test(h)) return;
+    show(h === "past" || h === "all" ? h : "sel");
+    if (at) window.scrollTo(0, at.getBoundingClientRect().top + window.scrollY - 90);
+  };
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); go(); });
   });
+  window.addEventListener("hashchange", go);
+  show("sel");
+  go();
 })();
