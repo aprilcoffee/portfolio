@@ -44,13 +44,19 @@
         function place() {
           placed = []; at = {};
           p.randomSeed(85227);
-          var taken = {};
+          var taken = {}, o = el.getBoundingClientRect();
+          // titles under the chat box or the statement could not be read
+          Array.prototype.forEach.call(el.parentNode.querySelectorAll('.ask, .home-statement span'), function (b) {
+            var r = b.getBoundingClientRect(), rh = cell * 1.25;
+            for (var j = Math.floor((r.top - o.top) / rh); j <= Math.ceil((r.bottom - o.top) / rh); j++)
+              for (var i = Math.floor((r.left - o.left) / cell); i <= Math.ceil((r.right - o.left) / cell); i++) taken[j + ',' + i] = 1;
+          });
           WORDS.forEach(function (w) {
             if (typeof w === 'string') w = { t: w };
             var chars = Array.from(w.t || ''), n = chars.length;
             if (!n) return;
             if (n + 4 > cols) return;
-            for (var tries = 0; tries < 60; tries++) {
+            for (var tries = 0; tries < 400; tries++) {
               var j = 2 + Math.floor(p.random(Math.max(1, rows - 4)));
               var i = 2 + Math.floor(p.random(Math.max(1, cols - n - 4)));
               var free = true;

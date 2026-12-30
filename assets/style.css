@@ -488,6 +488,7 @@ button.embed.lite:hover img { opacity: 1; }
 #performances .perf { grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); }
 #performances .perf h3 { font-size: 1.0625rem; }
 #performances .perf p { font-size: 0.875rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#performances .perf-item:hover .perf-card p, #performances .perf-card:focus-visible p { -webkit-line-clamp: unset; }
 #performances .perf-card .thumb { background: #262626; outline: 0; }
 #performances .perf-card .thumb img { opacity: .9; }
 
@@ -508,6 +509,9 @@ button.embed.lite:hover img { opacity: 1; }
   #performances { padding: 1.75rem var(--pad) 2.25rem; }
   #performances .perf { grid-template-columns: repeat(2, 1fr); gap: 1.75rem var(--gap); }
   #performances .perf p:not(.by) { display: none; }
+  #performances .perf-card .watch { display: none; }
+  .perf-more, .home-news .more, .home-selected .more { position: relative; }
+  .perf-more::after, .home-news .more::after, .home-selected .more::after { content: ""; position: absolute; inset: -0.5rem -0.5rem -0.95rem; }
   #performances .perf h3 { font-size: 0.9688rem; }
 }
 .page-head .jump a { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; line-height: 1.4; }
@@ -817,3 +821,4 @@ html:lang(zh) .plates figcaption, html:lang(zh) .post-body figcaption, html:lang
   .home-news .ev-list .cv-row > :last-child { -webkit-line-clamp: 2; }
   .home-news + .home-selected { padding-top: 3rem; }
 }
+html:lang(zh) #performances .perf .by { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; }
