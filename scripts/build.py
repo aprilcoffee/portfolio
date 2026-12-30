@@ -282,8 +282,8 @@ def og_card(u, title, sub, slug):
 SHOWN = {
     "l1": (92, 92, 51, 56), "l2": (92, 49, 27, 30), "l3": (28, 30, 17, 18), "w23": (92, 61, 34, 37), "w12": (69, 46, 25, 28),
     "video": (92, 92, 51, 56, 16 / 9), "post": (92, 55, 64, 62), "shop": (44, 46, 25, 27),
-    "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (92, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
-    "perf": (82, 43, 43, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "shop-card": (44, 23, 23, 15, 1.5),
+    "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (44, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
+    "perf": (44, 43, 43, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "shop-card": (44, 23, 23, 15, 1.5),
     "friend": (44, 23, 23, 18, 1)
 }
 
@@ -897,19 +897,25 @@ def work_alt(w, lang, k=0, n=0):
     return ("%s（%d/%d）" if lang == "zh" else "%s (%d/%d)") % (t, k, n) if n > 1 else t
 
 
-def work_card(w, lang, kw=False):
-    """A work in a list; on the works page with its keywords and its size (works[].size: large, wide)."""
+def first_sentence(t):
+    m = re.match(r"\s*(.+?(?:[。！？]|[.?!](?=\s|$)))", t or "", re.S)
+    return m.group(1) if m else (t or "").strip()
+
+
+def work_card(w, lang, kw=False, lede=False):
+    """A work in a list; on the works page with its keywords and its size (works[].size: large, wide); on home with the first sentence of its lead."""
     c = cover_of(w)
     line = tr(w, "kw", lang)
     size = " " + w["size"] if kw and w.get("size") in ("large", "wide") else ""
     return ('<a class="card%s" href="%s"><div class="thumb">%s</div><div class="cap"><span class="t">%s%s</span>'
-            '<span class="mono">%s</span>%s%s</div></a>') % (
+            '<span class="mono">%s</span>%s%s%s</div></a>') % (
         size, url(LP[lang] + "works/%s/" % w["slug"]), img(c, 900, work_alt(w, lang), kind=(w.get("size") or "cell") if kw else "home") if c else '<span class="ph">%s</span>' % esc(w["title"]),
         esc(w["title"]), '<span class="zh" lang="zh-Hant">%s</span>' % esc(w["title_zh"]) if w.get("title_zh") else "",
         esc(w.get("year")) + (" · " + esc(tr(w, "status", lang)) if w.get("status") else ""),
         # collaborations are named on every card, not only on the work page (part before ";" = the people)
         '<span class="with mono">%s</span>' % esc(UI[lang]["work_with"] % w["collaborators"].split(";")[0].strip()) if w.get("collaborators") else "",
-        '<span class="kw">%s</span>' % esc(line) if line else "")
+        '<span class="kw">%s</span>' % esc(line) if line else "",
+        '<span class="lede">%s</span>' % esc(first_sentence(tr(w, "lead", lang) or tr(w, "text", lang))) if lede else "")
 
 
 def meta(rows):
@@ -1365,7 +1371,7 @@ for L in LANGS:
              esc(json.dumps(hidden_links(P), ensure_ascii=False)),
              esc(S["name"]), esc(S.get("name_zh", "")), ask_box(L), home_text(L), home_news,
              esc(u["selected"]),
-             "".join(work_card(w, L) for w in works[:3]), url(P + "works/"), esc(u["all_works"] % len(works))),
+             "".join(work_card(w, L, lede=True) for w in works[:3]), url(P + "works/"), esc(u["all_works"] % len(works))),
          ld=person(L), full=True, lang=L, alts=each(""), og_title=tr(S, "share_title", L) or None)
 
     # the artist's own texts, also from the CV ("Publications & Writing"), so they are entered once
