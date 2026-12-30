@@ -691,11 +691,13 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
 .talk-list .st { font-size: 0.9688rem; line-height: 1.45; }
 .talk-list .sum { font-size: 0.9375rem; line-height: 1.6; color: #3a3a3a; }
 .talk-list .talk-row .peek { display: none; }
+#talks .perf { gap: 2.5rem var(--gap); }
+#talks .perf p:not(.by) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; line-height: 1.55; }
+#talks .perf .by { font-size: 0.8125rem; }
 @media (hover: hover) and (min-width: 1200px) {
-  #talks, #writing { container-type: inline-size; }
+  #writing { container-type: inline-size; }
   .talk-list { --slot: min(17rem, calc(100cqw - 42rem)); --ar: 9 / 16; position: relative; }
   #writing .talk-list { --ar: 3 / 4; }
-  #talks .talk-list { min-height: calc(var(--slot) * 9 / 16 + 8 * 1.55 * 0.8125rem + 0.75rem); }
   .talk-list .talk-row { position: static; padding-right: calc(var(--slot) + 2rem); }
   .talk-list .talk-row > span:nth-child(2) { max-width: none; }
   .talk-list .talk-row .peek { display: block; position: absolute; right: 0; top: var(--top, 0.9rem); width: var(--slot); height: calc(var(--slot) * var(--ar)); overflow: hidden; background: #111; }
@@ -827,3 +829,8 @@ html:lang(zh) .plates figcaption, html:lang(zh) .post-body figcaption, html:lang
   .home-news + .home-selected { padding-top: 3rem; }
 }
 html:lang(zh) #performances .perf .by { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; }
+@media (max-width: 800px) {
+  #talks .perf { grid-template-columns: repeat(2, 1fr); gap: 1.75rem var(--gap); }
+  #talks .perf p:not(.by), #talks .perf-card .watch { display: none; }
+  #talks .perf h3 { font-size: 0.9688rem; }
+}

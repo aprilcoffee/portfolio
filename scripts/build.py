@@ -283,7 +283,7 @@ SHOWN = {
     "l1": (92, 92, 51, 56), "l2": (92, 49, 27, 30), "l3": (28, 30, 17, 18), "w23": (92, 61, 34, 37), "w12": (69, 46, 25, 28),
     "video": (92, 92, 51, 56, 16 / 9), "post": (92, 55, 64, 62), "shop": (44, 46, 25, 27),
     "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (44, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
-    "perf": (44, 47, 47, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "shop-card": (44, 23, 23, 26, 1.5),
+    "perf": (44, 47, 47, 25, 16 / 9), "peek": (15, 15, 15, 14, 16 / 9), "talk": (44, 45, 45, 30, 16 / 9), "shop-card": (44, 23, 23, 26, 1.5),
     "friend": (44, 23, 23, 18, 1)
 }
 
@@ -1402,21 +1402,18 @@ for L in LANGS:
     jump = '<nav class="cv-nav mono" aria-label="%s">%s</nav>' % (esc(u["nav"]["workshops"]), "".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in jumps))
 
     talks = [it for it in D.get("press", []) if it.get("group") == "watch" and it.get("url")]
-    def talk_row(it):
+    def talk_card(it):
         note = tr(it, "note", L)
-        return ('<div class="cv-row press-row talk-row"%s><span class="mono">%s</span><span><a href="%s" target="_blank" rel="noopener">%s ↗</a>'
-                '<span class="press-by">%s</span>%s</span>%s</div>') % (
-            ' lang="en"' if L != "en" and not it.get("note_" + L) else "", esc((it.get("date") or "")[:4]), esc(it["url"]), esc(it["title"]),
-            esc(it.get("outlet") or ""), '<span class="press-note">%s</span>' % esc(note) if note else "",
-            '<span class="peek" aria-hidden="true">%s</span>' % img(it["thumb"], 480, "", kind="peek") if it.get("thumb") else "")
-    talk_html = "".join(talk_row(it) for it in talks)
+        card = watch_card(it["url"], it.get("thumb"), it["title"], " · ".join(x for x in ((it.get("date") or "")[:4], it.get("outlet") or "") if x), note, kind="talk")
+        return card.replace("<p>", '<p lang="en">', 1) if L != "en" and not it.get("note_" + L) else card
+    talk_html = "".join(talk_card(it) for it in talks)
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
          # laid out like About: title, intro, email and the section list stay on the left on wide screens
          '<div class="about-grid shops-grid"><aside class="about-side"><h1 class="page-title">%s</h1><p class="lead">%s</p>'
          '%s<div class="about-meta">%s</div>%s</aside><div class="about-main">' % (esc(u["nav"]["workshops"]), esc(u["workshops_lead"]), soon_html, contact, jump) +
          ('<section class="sub-sec" id="workshop-list"><header class="sub-head"><h2>%s</h2></header><div class="grid">%s</div></section>' % (
              esc(u["shops_h"]), "".join(shop_card(x) for x in shops)) if shops else "") +
-         ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="cv talk-list">%s</div></section>' % (
+         ('<section class="sub-sec" id="talks"><header class="sub-head"><h2>%s</h2></header><div class="perf">%s</div></section>' % (
              esc(u["press_groups"]["watch"]), talk_html) if talks else "") +
          writing_html + past_html + '</div></div>',
          ld=webpage_ld("CollectionPage", P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)), L, u["tags"]["workshops"]),
