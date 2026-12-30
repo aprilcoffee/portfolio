@@ -798,12 +798,11 @@ html:lang(zh) #performances .perf .by { font-family: var(--mono); font-size: 0.8
 .ws-top .lead { font-size: 1rem; line-height: 1.5; }
 .ws-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .ws { display: block; }
-.ws .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.ws .pic { aspect-ratio: 2 / 1; overflow: hidden; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
 .ws .pic img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.ws:hover .pic img { transform: scale(1.025); }
 .ws:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25rem; }
-.ws h2 { font-size: 1.5rem; line-height: 1.2; margin: 0.625rem 0 0.25rem; }
-.ws p { font-size: 0.9375rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.ws h2 { font-size: 1.25rem; line-height: 1.25; margin: 0.5rem 0 0.2rem; }
+.ws p { font-size: 0.9375rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ws .mono { display: block; font-size: 0.8125rem; margin-top: 0.25rem; }
 .ix-page .about-side #upcoming { margin-bottom: 1.25rem; }
 .ix-h { font-size: 1.625rem; margin-bottom: 1rem; }
@@ -821,10 +820,17 @@ html:lang(zh) #performances .perf .by { font-family: var(--mono); font-size: 0.8
 .ix .w::before { content: "\200b"; }  /* gives the cell a baseline */
 .ix .w > span { position: absolute; inset: 0 0 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ix:hover .w > span, .ix:focus-within .w > span { white-space: normal; z-index: 2; background: var(--bg); color: var(--ink); padding-bottom: 0.4rem; }
-.ix.txt { padding: 0.75rem 0; }
-.ix.txt .w { grid-column: 4; grid-row: 1; margin-right: 7rem; }
-.ix.txt .sum { grid-column: 3 / 5; grid-row: 2; margin-right: 7rem; font-size: 0.9375rem; color: #3a3a3a; margin-top: 0.15rem; }
-.ix.txt .pic { grid-column: 4; grid-row: 1 / 3; align-self: start; justify-self: end; width: 6rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); }
+/* a text row is one line like a past date; with a mouse its picture and summary show in the "where" column under the row,
+   without catching the pointer, so moving down the titles goes straight to the next row */
+.ix.txt .sum, .ix.txt .pic { display: none; }
+@media (hover: hover) and (min-width: 801px) {
+  .ix.txt .sum, .ix.txt .pic { display: block; position: absolute; top: calc(100% - 1px); left: calc(50% + 5.625rem); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s, visibility 0s .12s; }
+  .ix.txt .sum { z-index: 3; right: 0; min-height: 5.5rem; padding: 0.625rem 0.75rem 0.75rem 8.5rem; background: var(--bg); border: 1px solid var(--line); font-size: 0.875rem; line-height: 1.55; color: #3a3a3a; }
+  .ix.txt .pic { z-index: 4; margin: 0.625rem 0 0 0.75rem; width: 7rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); }
+  .ix.txt:hover .w > span, .ix.txt:focus-within .w > span { white-space: nowrap; padding-bottom: 0; }
+  .ix.txt:hover .sum, .ix.txt:hover .pic, .ix.txt:focus-within .sum, .ix.txt:focus-within .pic { opacity: 1; visibility: visible; transition: opacity .12s; }
+}
+@media (prefers-reduced-motion: reduce) { .ix.txt .sum, .ix.txt .pic { transition: none !important; } }
 .ix .pic img { width: 100%; height: 100%; object-fit: cover; }
 .ix.rec { grid-template-columns: 3.75rem minmax(0, 34rem) minmax(0, 1fr); align-items: start; padding: 1.25rem 0; }
 .ix.rec .pic { aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
@@ -842,7 +848,7 @@ html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-fam
 @media (min-width: 1025px) { .ix-page.about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } }
 @media (max-width: 1024px) {
   .ws-top { grid-template-columns: 1fr; row-gap: 0.75rem; }
-  .ws h2 { font-size: 1.25rem; }
+  .ws h2 { font-size: 1.125rem; }
 }
 @media (max-width: 800px) {
   .ws-band { margin-bottom: 2.5rem; padding-bottom: 1.75rem; }
@@ -850,7 +856,7 @@ html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-fam
   .ws-top .lead { font-size: 1.0625rem; }
   .ws-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); scroll-padding: 0 var(--pad); scrollbar-width: none; }
   .ws { flex: 0 0 76vw; scroll-snap-align: start; }
-  .ws .pic { aspect-ratio: 3 / 2; }
+  .ws .pic { aspect-ratio: 2 / 1; }
   .ws h2 { font-size: 1.375rem; }
   .ws p { -webkit-line-clamp: 4; }
   .ix-head { display: none; }
@@ -861,7 +867,7 @@ html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-fam
   .ix .t { grid-area: 2 / 2 / 3 / 4; }
   .ix .w { grid-area: 3 / 2 / 4 / 4; height: auto; }
   .ix .w > span, .ix:hover .w > span, .ix:focus-within .w > span { position: static; padding: 0; color: inherit; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .ix.txt .t { grid-column: 2; }
+  .ix.txt .t { grid-column: 2 / 4; }
   .ix .w::before { content: none; }
   .ix.txt .w { grid-area: 3 / 2 / 4 / 4; margin-right: 0; }
   .ix.txt .sum { display: none; }
