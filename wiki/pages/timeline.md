@@ -7,7 +7,7 @@ sources:
   - https://liutingchun.com/about/
   - https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu
   - https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 # Timeline
 
@@ -15,20 +15,27 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 
 ## 2027 (planned)
 
+- Lectures, Talks & Workshops: LLM & Operational Image, guest talk in the seminar “A Different View of the World (What Are/Do/Change Operational Images?)”, Prof. Dr. Jan Distelmeyer, European Media Studies, University of Potsdam / FH Potsdam (13 January 2027)
 - Lectures, Talks & Workshops: Readable Images and Visible Archive (workshop), KI-Winterakademie 2027 “Diffused Responsibility”, K3 KI.Kunst.Kultur, Dortmunder U, Dortmund, w/ Kjell Wistoff (20 February 2027)
 - Lectures, Talks & Workshops: Conditions for Emotions, guest workshop in the seminar “As We May Speak: From NLP to LLM”, Qianxun Chen, Digital Media, Leuphana University Lüneburg, at Hamburg Media School (5 June 2027)
 
 ## 2026
 
 - Work: [Steering Through the Inner Residue](works/steering-through-the-inner-residue.md) — Video Installation
-- Teaching: Erasmus+ Staff Mobility for Teaching, Digital Art, Institute of Fine Arts and Media Art, University of Applied Arts Vienna
+- Teaching: Erasmus+ Staff Mobility for Teaching, course Algorithmisches Entwerfen, Digital Art, Institute of Fine Arts and Media Art, University of Applied Arts Vienna
 - Awards & Fellowships: Fellowship für Innovationen in der digitalen Hochschullehre Thüringen, Stifterverband. Project “Lokale KI-Anwendung im Bewegtbild-Studio” (Local AI Application in the Moving-Image Studio), until 2027 ([link](https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu))
+- Awards & Fellowships: Overseas exhibition grant, National Culture and Arts Foundation (NCAF, Taiwan), for Steering Through the Inner Residue at WIP Arts & Technology Festival, Nicosia
+- Lectures, Talks & Workshops: Speaking the Token Language (workshop), Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), with TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing, w/ Leon-Etienne Kühr (17 December 2026)
+- Lectures, Talks & Workshops: Conditions for Emotions, invited by Alphabete der Automatisierung (Burg Hülshoff – Center for Literature), held at KHM Köln, for students of University of Münster, TH Köln Code & Context and KHM Computational Thinking & Aesthetic Doing (13 November 2026)
 - Lectures, Talks & Workshops: Steering Through the Inner Residue: Feedback as an Artistic Strategy against Generative Images, Expanded 2026 (Art Track), Linz, w/ Leon-Etienne Kühr ([speaker page](https://expanded-conf.org/speaker/ting-chun-liu-leon-etienne-kuhr/))
-- Lectures, Talks & Workshops: “Conditions for Emotions”, DFG network “Das Wissen der digitalen Literatur”
+- Lectures, Talks & Workshops: Paranoia De-Prompting: Artistic Experiments on Generative Image, University of Bonn, invited by Junge GI Hochschulgruppe Bonn, w/ Leon-Etienne Kühr (16 July 2026)
+- Lectures, Talks & Workshops: “Conditions for Emotions”, DFG network “Das Wissen der digitalen Literatur” (13 June 2026)
 - Lectures, Talks & Workshops: Animism Revisited, Digital Arts Community, ACM SIGGRAPH, w/ Leon-Etienne Kühr
-- Lectures, Talks & Workshops: mtrail Ausbildungscamp, Lindau, w/ Leon-Etienne Kühr
+- Lectures, Talks & Workshops: mtrail Ausbildungscamp, Lindau, w/ Leon-Etienne Kühr (7 May 2026)
 - Lectures, Talks & Workshops: KISDtalk: Paranoia De-Prompting, KISD Köln International School of Design, w/ Leon-Etienne Kühr
-- Lectures, Talks & Workshops: Latenz, Storage Museum Düsseldorf, w/ Leon-Etienne Kühr, Dominik Bönisch-Alpári, Prof. Dr. Ludger Schwarte
+- Lectures, Talks & Workshops: Latenz, exhibition talk on Interpolation of the Invisible Color, Storage Museum Düsseldorf, w/ Leon-Etienne Kühr, Dominik Bönisch-Alpári, Prof. Dr. Ludger Schwarte (20 January 2026)
+- Lectures, Talks & Workshops: Latent Space Studies, internal expert workshop for the research project “Template Cultures: Generative AI in Design”, TH Köln / KISD, w/ Leon-Etienne Kühr (16 January 2026)
+- Publications & Writing: [Steering Through the Inner Residue](works/steering-through-the-inner-residue.md): Feedback as an Artistic Strategy against Generative Images, Expanded 2026: Conference on Animation and Interactive Art, ACM (DOI 10.1145/3840416.3840463), w/ Leon-Etienne Kühr
 - Publications & Writing: Heat as (Generative) Image Making, FIfF-Kommunikation 1/26, p. 64, FIfF e.V. Essay for the Weizenbaum-Studienpreis 2025
 - Exhibitions: AI-Worlding, Staatstheater Darmstadt, w/ Leon-Etienne Kühr
 - Exhibitions: WIP Arts & Technology Festival: Flows, CYENS, Nicosia, w/ Leon-Etienne Kühr ([link](https://wip.cyens.org.cy/wip-2026-flows/))
@@ -48,6 +55,7 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 - Lectures, Talks & Workshops: Artistic Experiments on AI Image, Taipei National University of the Arts
 - Lectures, Talks & Workshops: Feedback in AI, Screen Walks, London, w/ Leon-Etienne Kühr
 - Lectures, Talks & Workshops: Feedback in Generative Art, Café Nimmersatt, Wolfhagen
+- Publications & Writing: [Heat as (Generative) Image Making](texts/heat-as-generative-image-making.md), postgraduate thesis, Academy of Media Arts Cologne (KHM)
 - Publications & Writing: Stereotype Encoding: How AI Images Learn Cultural Bias, Latent Space, Filmwerkstatt Düsseldorf
 - Publications & Writing: On the Materiality of Artificial Intelligence, in: un/learn ai – integrating AI in aesthetic practices, Vol. 3, pp. 218–223, Forschungsprojekt KITeGG
 - Exhibitions: Interpolation of the Invisible Color, Storage Museum, Düsseldorf, w/ Leon-Etienne Kühr
@@ -95,7 +103,7 @@ Year-by-year list of works, teaching, education, awards, talks, publications, ex
 
 ## 2021
 
-- Publications & Writing: The Rule Becomes the Author!, [ ] ground zero – poetics of technics and cognition
+- Publications & Writing: »_ell_ Worl_!« – The Rule Becomes the Author, 10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and [ ] ground zero – poetics of technics and cognition
 - New Media Projects & Theater: EAT – KuanDu Light Art Festival (《EAT達文西》), TNUA Da Vinci's Kitchen, Taipei (Co-Artist)
 - New Media Projects & Theater: Treasure Hill Light Festival, Treasure Hill Artist Village, Taipei (Programmer)
 

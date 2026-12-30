@@ -9,7 +9,7 @@ sources:
   - https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu
   - ../raw/questionnaire-2026-10-answers.md
   - ../../data/site.json (site.share_about, October 2026)
-updated: 2026-10-25
+updated: 2026-12-30
 ---
 # Ting-Chun Liu (劉庭均) — overview
 
@@ -52,7 +52,8 @@ and also in Mandarin.
   [Academy of Media Arts Cologne (KHM)](institutions/khm-cologne.md), 2020–2025; B.F.A. in New Media Art,
   [Taipei National University of the Arts](institutions/tnua.md), 2014–2018.
 - **Recognition:** Weizenbaum-Studienpreis 2025 ([FIfF e.V.](institutions/fiff.md)); 2026 fellowship of the
-  Stifterverband for innovation in digital university teaching in Thuringia ([fellow page](https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu)).
+  Stifterverband for innovation in digital university teaching in Thuringia ([fellow page](https://www.stifterverband.org/digital-lehrfellows-thueringen/2026/liu)); 2026 overseas exhibition grant of the National Culture and Arts Foundation (NCAF, Taiwan) for showing
+  [Steering Through the Inner Residue](works/steering-through-the-inner-residue.md) in Nicosia.
 - **Frequent collaborator:** [Leon-Etienne Kühr](people/leon-etienne-kuehr.md), on installations, curatorial
   work and many talks, including three at the [Chaos Communication Congress](institutions/chaos-communication-congress.md).
 

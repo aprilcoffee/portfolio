@@ -6,7 +6,7 @@ sources:
   - ../../../data/site.json (about.sections, Publications & Writing 2024)
   - https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/你好，人類！Hello,*Human!
   - ../../raw/texts/hello-human.md
-updated: 2026-10-24
+updated: 2026-12-30
 ---
 # Hello, hello, hello, hello? Hello? Hello! Human! (你好，你好，你好，你好？你好？你好！人類！) (text)
 
@@ -16,7 +16,7 @@ Ting-Chun Liu's essay for the catalogue of the exhibition *Hello, Human!* (你�
 
 - **Title:** 「你好，你好，你好，你好？你好？你好！人類！」 / "Hello, hello, hello, hello? Hello? Hello! Human!" (the English file is headed "Hello, Hello, Hello, Hello? Hello? Hello, Human!").
 - **Author:** Ting-Chun Liu (劉庭均); the English byline reads "By Ting-Chun Liu / New media artist and researcher".
-- **Where:** exhibition catalogue *Hello, Human!* (「你好，人類！」展覽專刊), Museum of Contemporary Art Taipei, 2024, Mandarin/English. Exhibition page: https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/你好，人類！Hello,*Human!
+- **Where:** exhibition catalogue *Hello, Human!* (「你好，人類！」展覽專刊), Museum of Contemporary Art Taipei, 2024, Mandarin/English. The CV names the curators Keith Lam and Escher Tsai and the exhibition dates 27 January – 12 May 2024. Exhibition page: https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/你好，人類！Hello,*Human!
 - **Translation:** the CV credits the English translation to 吳中平 (Wu Chung-ping). The English .docx supplied by the artist (a MOCA Taipei editing file dated 25 March 2024) carries no translator credit of its own.
 - **Length:** about 3 pages in Mandarin, about 1,600 words in English, 13 footnotes.
 

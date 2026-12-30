@@ -6,7 +6,7 @@ sources:
   - https://www.academia.edu/165438573/Stereotype_Encoding_How_AI_Images_Learn_Cultural_Bias
   - https://www.filmwerkstatt-duesseldorf.de/latent-space-symposium/
   - https://aprilcoffee.github.io/heat_as_image/loss-function/statistical-index.html
-updated: 2026-10-01
+updated: 2026-12-30
 ---
 # Stereotype Encoding: How AI Images Learn Cultural Bias (text)
 
@@ -56,6 +56,7 @@ CLIP, ZeroCap, Stable Diffusion 1.2–1.5, LAION-Aesthetics, AVA, ThisPersonDoes
 
 ## Related
 
+- [Talks and writing](../talks-and-writing.md)
 - [Critical AI and image models](../topics/critical-ai-and-image-models.md)
 - [Leon-Etienne Kühr](../people/leon-etienne-kuehr.md)
 - [Heat as (Generative) Image Making](heat-as-generative-image-making.md)

@@ -6,7 +6,7 @@ sources:
   - ../data/site.json
   - https://arxiv.org/abs/2607.09705
   - https://www.museumangewandtekunst.de/de/besuch/ausstellungen/2026/ai-worlding-kuenstlerische-forschung-zu-ki-generierten-weltmodellen/
-updated: 2026-10-24
+updated: 2026-12-30
 ---
 # External links: pages by others about Ting-Chun Liu
 
@@ -22,15 +22,16 @@ Where Liu's work can be checked, watched or read outside his own website: talk r
 
 ## Read
 
+- **Paper: [Steering Through the Inner Residue](works/steering-through-the-inner-residue.md): Feedback as an Artistic Strategy against Generative Images** (with Kühr, *Expanded 2026: Conference on Animation and Interactive Art*, ACM; CV): https://dl.acm.org/doi/10.1145/3840416.3840463 · copy on Academia.edu: https://www.academia.edu/181544684/Steering_Through_the_Inner_Residue_Feedback_as_an_Artistic_Strategy_against_Generative_Images
 - **Thesis: [Heat as (Generative) Image Making](texts/heat-as-generative-image-making.md)**: https://aprilcoffee.github.io/heat_as_image/index.html (code: https://github.com/aprilcoffee/heat_as_image)
 - **[Stereotype Encoding: How AI Images Learn Cultural Bias](texts/stereotype-encoding.md)** (with Kühr, *LATENT SPACE – LATENZ*, Filmwerkstatt Düsseldorf, 2025): https://www.academia.edu/165438573/Stereotype_Encoding_How_AI_Images_Learn_Cultural_Bias
 - **[On the Materiality of Artificial Intelligence](texts/on-the-materiality-of-artificial-intelligence.md)** (*un/learn ai* vol. 3, pp. 218–223, 2025): https://unlearn.gestaltung.ai/de/article/gpm91yc8?chunks=gpm91yc8 · volume: https://openscience.ub.uni-mainz.de/items/7d8cb85f-0e1a-409e-b9a1-a9dac96e48a0 · KITeGG publications: https://gestaltung.ai/en#publications
 - ***Heat as (Generative) Image Making*** (essay, FIfF-Kommunikation 1/26, p. 64): https://www.fiff.de/fiff-kommunikation/2026/1/
 - **[Poetic Materialization – Regarding Midjourney](texts/poetic-materialization-regarding-midjourney.md)** (2022, ground zero, KHM): https://ground-zero.khm.de/portfolio/disruptive-news-22-english/
-- ***The Rule Becomes the Author!*** (2021, ground zero; CV): https://dev.ground-zero.khm.de/ell-worl-paper/1rule-author.html
+- **[»_ell_ Worl_!« – The Rule Becomes the Author](texts/ell-worl-the-rule-becomes-the-author.md)** (2021, 10th Encontro Internacional de Grupos de Pesquisa, UNESP, São Paulo, and ground zero; CV): https://ground-zero.khm.de/portfolio/_ell_-worl_-the-rule-becomes-the-author/ · earlier link: https://dev.ground-zero.khm.de/ell-worl-paper/1rule-author.html
 - **Poster, TEDA'24 (University of Cambridge, Faculty of Music, 19–20 September 2024), with Kühr:** *Artistic Research on Recursive Dynamics in Generative Image Models* (shown as "Self-Cannibalizing AI"). Self-cannibalizing feedback loops in Stable Diffusion, emergent behaviour, bias, signs of model collapse; the focus is on the pipeline's algorithmic parts, not on training data. Page: https://ground-zero.khm.de/artistic-research-on-recursive-dynamics-in-generative-image-models/ · PDF: https://ground-zero.khm.de/wp-content/uploads/sites/25/2024/09/Self-Cannibalizing-AI-Artistic-Research-on-Recursive-Dynamics-in-Generative-Image-Models.pdf
 - **Catalogue *AI-Worlding*** (148 pages, German/English, with PDF download; Liu and Kühr are among contributors): see the museum page below.
-- ***Hello, hello, hello, hello? Hello? Hello! Human!*** (MOCA Taipei catalogue, 2024): https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/你好，人類！Hello,*Human! (CV) · ***Positioning – A Prerequisite for Immersion*** (Digiarts, 2024; CV): https://www.digiarts.org.tw/DigiArts/DataBasePage/4_236170297334000/Chi
+- ***Hello, hello, hello, hello? Hello? Hello! Human!*** (MOCA Taipei catalogue, 2024): https://www.mocataipei.org.tw/tw/ExhibitionAndEvent/Info/你好，人類！Hello,*Human! (CV) · ***Positioning – A Prerequisite for Immersion*** (Digiarts, issue 2022.06; CV): https://www.digiarts.org.tw/DigiArts/DataBasePage/4_236170297334000/Chi
 
 ## Cited or mentioned by others
 

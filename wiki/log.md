@@ -234,3 +234,16 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 ## [2026-12-29] update | the chair is written in English only
 
 - overview.md, timeline.md, teaching-education-awards.md, institutions/bauhaus-university-weimar.md, index.md: the chair is now written "Crossmedia Moving Image", without the German name, per the artist.
+
+## [2026-12-30] ingest | data/site.json (CV writing summaries, upcoming talks, performance archive)
+- talks-and-writing.md: the website's one-sentence description added to each Publications & Writing entry; the 2025 thesis entry added; Hello, Human! curators and dates, »_ell_ Worl_!« venue (UNESP) and new ground-zero link, un/learn ai article link; 17 December 2026 workshop moved to past; new upcoming talk LLM & Operational Image (University of Potsdam / FH Potsdam, 13 January 2027); dates and links for DFG network, mtrail, Animism Revisited, Reverberation of the Blackbox Image; open questions on a Steering paper text page and on Poetic Materialization missing from the CV list
+- timeline.md: Potsdam talk (2027); 2026 NCAF grant, Bonn talk, KHM and Burg Hülshoff workshops, Latent Space Studies, Steering paper; 2025 thesis; Erasmus course name; 2021 »_ell_ Worl_!« title
+- topics/workshops.md: 13 November and 17 December 2026 sessions now in the past tense; the 17 December session is in the CV but not in the workshop page's session list
+- exhibitions-and-performances.md: WIP Nicosia showed Steering Through the Inner Residue (CV award entry, artist's answers), replacing "unknown"; new list of the recorded performances from the Works page archive
+- topics/audio-visual-performance.md: dates and notes for Browse, Lift-Off Vol. 3, Anesthesia Calculations, Untitled (2016)
+- works/steering-through-the-inner-residue.md: the website's opening text and the paper's one-sentence description; texts/ page not created (wiki sources do not cover the paper's argument)
+- works/latent-heat-generation.md: materials "UV Print on Wafer", as on the site
+- teaching-education-awards.md, overview.md: Erasmus course Algorithmisches Entwerfen; NCAF grant in the overview
+- texts/hello-human.md: curators and exhibition dates from the CV
+- external-links.md: Steering paper; »_ell_ Worl_!« new link; Positioning dated 2022.06 (was 2024)
+- people/leon-etienne-kuehr.md, texts/heat-as-generative-image-making.md, texts/stereotype-encoding.md: backlinks and 2026 joint events

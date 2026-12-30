@@ -13,7 +13,7 @@ sources:
   - https://aprilcoffee.github.io/heat_as_image/bibliography.html
   - https://github.com/aprilcoffee/heat_as_image
   - https://www.fiff.de/fiff-kommunikation/2026/1/
-updated: 2026-10-24
+updated: 2026-12-30
 ---
 # Heat as (Generative) Image Making (diploma thesis)
 
@@ -87,6 +87,7 @@ Starts from the 2025 wave of Studio Ghibli-style image generation and Miyazaki's
 
 ## Related
 
+- [Talks and writing](../talks-and-writing.md)
 - [Latent Heat Generation](../works/latent-heat-generation.md)
 - [FIfF and the Weizenbaum-Studienpreis](../institutions/fiff.md)
 - [Stereotype Encoding](stereotype-encoding.md)
