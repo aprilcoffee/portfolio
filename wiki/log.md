@@ -247,3 +247,9 @@ Append-only. Newest entries at the bottom. Format: `## [YYYY-MM-DD] action | sub
 - texts/hello-human.md: curators and exhibition dates from the CV
 - external-links.md: Steering paper; »_ell_ Worl_!« new link; Positioning dated 2022.06 (was 2024)
 - people/leon-etienne-kuehr.md, texts/heat-as-generative-image-making.md, texts/stereotype-encoding.md: backlinks and 2026 joint events
+
+## [2026-12-30] update | artist's answers; the Steering paper
+- texts/steering-through-the-inner-residue.md: new page from the paper's abstract (OpenAlex) and Crossref metadata (pp. 159–164, affiliations).
+- talks-and-writing.md: the paper entry links the new page, with the website's revised one-sentence description; the Erasmus+ teaching stay removed from the talks list (it is teaching, per the artist); Poetic Materialization (2022) is left out of the website's CV on purpose, per the artist; open questions resolved.
+- topics/workshops.md: the 17 December 2026 session is now in the workshop page's session list.
+- works/steering-through-the-inner-residue.md: Related link to the paper page.

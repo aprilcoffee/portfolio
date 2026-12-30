@@ -47,6 +47,8 @@ The website's opening text for the work (December 2026): "LED panels show images
 
 ## Related
 
+- [The paper (text)](../texts/steering-through-the-inner-residue.md)
+
 - [Recursion and feedback](../topics/recursion-and-feedback.md)
 - [Critical AI and image models](../topics/critical-ai-and-image-models.md)
 - [Leon-Etienne Kühr](../people/leon-etienne-kuehr.md)
