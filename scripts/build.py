@@ -1338,7 +1338,7 @@ for L in LANGS:
         return "%d月%d日" % (m, day) if lang == "zh" else "%s.%s" % (d[8:10], d[5:7])
 
     def ev_rows(items, dated):
-        out = ""
+        out, last = "", None
         for it in items:
             text = tr(it, "text", L)
             same = L != "en" and not it.get("text_" + L)
@@ -1347,7 +1347,9 @@ for L in LANGS:
             when = ((("%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if L == "de" else d) if iso else u["tba"]) if dated and d else it.get("year", ""))
             kind = u["kinds"].get(it.get("kind") or "")
             # upcoming dates set large as day.month, the year small underneath (a poster's date line)
-            big = '<b>%s</b><small>%s</small>' % (day_month(d, L), d[:4]) if dated and d and iso else esc(when)
+            # the small year only where it changes (kept for screen readers)
+            big = '<b>%s</b><small%s>%s</small>' % (day_month(d, L), ' class="rep"' if d[:4] == last else "", d[:4]) if dated and d and iso else esc(when)
+            last = d[:4] if dated and d and iso else None
             out += '<div class="cv-row"%s><span class="mono when">%s</span><span>%s%s</span></div>' % (
                 ' lang="en"' if same else "", big, '<span class="kind mono">%s</span>' % esc(kind) if kind else "",
                 a(it["url"], esc(text)) if it.get("url") else esc(text))
