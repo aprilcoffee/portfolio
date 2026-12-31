@@ -262,6 +262,23 @@
   list.classList.add("has-peek");
   var hide = 0, on = null;
   var off = function () { clearTimeout(hide); peek.classList.remove("on"); on = null; };
+  // each new summary settles in from its own letters, shuffled, left to right, in 0.4 s (Chinese, and reduced motion, only fade)
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)"), run = 0;
+  var settle = function (el, text) {
+    var id = ++run;
+    el.classList.remove("fade"); void el.offsetWidth;
+    if (still.matches || /[\u2e80-\u9fff]/.test(text)) { el.textContent = text; if (!still.matches) el.classList.add("fade"); return; }
+    var pool = text.replace(/\s/g, "").split(""), t0 = performance.now();
+    var step = function (now) {
+      if (id !== run) return;
+      var k = Math.min(1, (now - t0) / 400), n = Math.floor((1 - Math.pow(1 - k, 3)) * text.length), out = text.slice(0, n);
+      for (var i = n; i < text.length; i++) out += /\s/.test(text[i]) ? text[i] : pool[(Math.random() * pool.length) | 0];
+      el.textContent = out;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    step(t0);
+  };
+  pic.addEventListener("load", function () { pic.classList.remove("fade"); void pic.offsetWidth; pic.classList.add("fade"); });
   var fits = function () { var b = peek.getBoundingClientRect(); return b.top >= 0 && b.bottom <= window.innerHeight; };
   var show = function (row) {
     clearTimeout(hide);
@@ -270,7 +287,8 @@
     if (on !== row) {
       title.textContent = t ? t.textContent.replace(/\s*↗\s*$/, "") : "";
       pic.src = im ? (im.currentSrc || im.src) : ""; pic.hidden = !im;
-      where.textContent = w ? w.textContent : ""; sum.textContent = s.textContent; on = row;
+      where.textContent = w ? w.textContent : ""; on = row;
+      settle(sum, s.textContent);
     }
     peek.classList.add("on");
   };
