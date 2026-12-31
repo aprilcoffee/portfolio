@@ -285,7 +285,7 @@ SHOWN = {
     "home": (92, 31, 31, 31, 1.5), "large": (92, 62, 62, 50, 1.5), "wide": (44, 31, 31, 31, 1.5), "cell": (44, 31, 31, 25, 1.5),
     "perf": (44, 47, 47, 25, 16 / 9), "shop-card": (44, 23, 23, 26, 1.5),
     "friend": (44, 23, 23, 18, 1),
-    "band": (76, 46, 46, 24, 2), "ix-rec": (92, 46, 46, 31, 16 / 9), "ix-text": (22, 10, 9, 9, 4 / 3)
+    "band": (76, 46, 46, 24, 2), "ix-rec": (92, 46, 46, 17, 16 / 9), "ix-text": (22, 10, 9, 9, 4 / 3)
 }
 
 
@@ -1262,14 +1262,17 @@ for L in LANGS:
     secs, jumps = [], []  # (row count, html)
     texts = press_rows("read")
     for sec in D["about"]["sections"]:
-        rows = []
+        rows, last = [], None
         for it in sec["items"]:
             if is_soon(it):
                 continue
             text = tr(it, "text", L)
             same = L != "en" and not it.get("text_" + L)  # not translated: mark the row as English
-            rows.append('<div class="cv-row"%s><span class="mono">%s</span><span>%s</span></div>' % (
-                ' lang="en"' if same else "", esc(it.get("year")), a(it["url"], esc(text)) if it.get("url") else esc(text)))
+            # a year is written once for a run of rows with the same year; the rows after it keep it for screen readers only
+            yr = it.get("year")
+            rows.append('<div class="cv-row%s"%s><span class="mono">%s</span><span>%s</span></div>' % (
+                " rep" if yr == last else (" yr" if rows else ""), ' lang="en"' if same else "", esc(yr), a(it["url"], esc(text)) if it.get("url") else esc(text)))
+            last = yr
         body = "".join(rows[:CV_SHOW]) + ('<details class="cv-more"><summary class="mono">%s</summary>%s</details>' % (
             esc(u["show_all"] % len(rows)), "".join(rows[CV_SHOW:])) if len(rows) > CV_SHOW + 2 else "".join(rows[CV_SHOW:]))
         sid = cv_id(sec["title"])
@@ -1420,7 +1423,7 @@ for L in LANGS:
                 cls, last[v] = cls + " n%d" % v, y
         pid = "" if kind in met else ' id="%s"' % kind
         met.add(kind)
-        link = '<a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (esc(href), esc(t)) if href else esc(t)
+        link = '<a href="%s" target="_blank" rel="noopener">%s\u00a0↗</a>' % (esc(href), esc(t)) if href else esc(t)  # the arrow never wraps alone
         same = ' lang="en"' if en else ""
         if kind == "talks":
             rows += ('<div class="ix rec%s" data-kind="talks"%s><span class="mono y">%s</span><a class="pic" href="%s" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">%s</a>'

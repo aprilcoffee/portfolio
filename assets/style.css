@@ -294,6 +294,8 @@ button.embed.lite:hover img { opacity: 1; }
 .cv-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 1rem; padding: 0.3125rem 0; font-size: 0.9375rem; line-height: 1.55; }
 .cv-row .mono { color: var(--mut); padding-top: 2px; }
 .cv-row > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.cv-row.rep .mono { visibility: hidden; }
+.cv-row.yr { margin-top: 0.5rem; }
 .press-row { padding: 0.625rem 0; }
 .press-row > span:last-child { display: flex; flex-direction: column; gap: 0.1875rem; }
 .press-by { font-family: var(--mono); font-size: 0.8125rem; color: var(--mut); }
@@ -559,7 +561,7 @@ html { scroll-padding-top: 5.5rem; }
 /* the CV itself: headings above the lists, rows across the full width, short sections side by side */
 .cv .cv-sec { display: block; margin-right: 0; padding: 1.25rem 0 1.5rem; }
 .cv .cv-sec h2 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
-.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.15rem 0; font-size: 1.0547rem; line-height: 1.5; }
+.cv .cv-row { grid-template-columns: 6rem 1fr; gap: 0.75rem; padding: 0.25rem 0; font-size: 1.0547rem; line-height: 1.5; }
 .cv .cv-row .mono { font-size: 0.875rem; }
 
 /* German pages: one-time notice about the AI-assisted translation (assets/site.js) */
@@ -672,7 +674,7 @@ html:lang(zh) .about-more summary { font-family: var(--note); }
   .shops-grid .about-side #upcoming { margin-bottom: 1rem; }
   .shops-grid .about-side #upcoming .ev-list .cv-row > :last-child { -webkit-line-clamp: 2; }
   .shops-grid .about-side .contact-note { display: none; }
-  .shops-grid .about-side .cv-nav { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 1.25rem; padding-top: 1rem; }
+  .shops-grid .about-side .cv-nav { margin-top: 1.25rem; padding-top: 1rem; }
 }
 .about-side #upcoming .sub-head { display: block; padding: 0; border: 0; margin-bottom: 0.5rem; }
 .about-side #upcoming h2 { font-family: var(--mono); font-weight: 400; font-size: 0.8125rem; color: var(--mut); }
@@ -820,29 +822,35 @@ html:lang(zh) #performances .perf .by { font-family: var(--mono); font-size: 0.8
 .ix .w::before { content: "\200b"; }  /* gives the cell a baseline */
 .ix .w > span { position: absolute; inset: 0 0 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ix:hover .w > span, .ix:focus-within .w > span { white-space: normal; z-index: 2; background: var(--bg); color: var(--ink); padding-bottom: 0.4rem; }
-/* a text row is one line like a past date; with a mouse its picture and summary show in the "where" column under the row,
-   without catching the pointer, so moving down the titles goes straight to the next row */
+/* a text row is one line like a past date; with a mouse on a wide screen its picture and summary show in a fixed slot
+   in the left column under the filters (site.js .ix-peek), so nothing in the table is covered */
 .ix.txt .sum, .ix.txt .pic { display: none; }
-@media (hover: hover) and (min-width: 801px) {
-  .ix.txt .sum, .ix.txt .pic { display: block; position: absolute; top: calc(100% - 1px); left: calc(50% + 5.625rem); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s, visibility 0s .12s; }
-  .ix.txt .sum { z-index: 3; right: 0; min-height: 5.5rem; padding: 0.625rem 0.75rem 0.75rem 8.5rem; background: var(--bg); border: 1px solid var(--line); font-size: 0.875rem; line-height: 1.55; color: #3a3a3a; }
-  .ix.txt .pic { z-index: 4; margin: 0.625rem 0 0 0.75rem; width: 7rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); }
-  .ix.txt:hover .w > span, .ix.txt:focus-within .w > span { white-space: nowrap; padding-bottom: 0; }
-  .ix.txt:hover .sum, .ix.txt:hover .pic, .ix.txt:focus-within .sum, .ix.txt:focus-within .pic { opacity: 1; visibility: visible; transition: opacity .12s; }
-}
-@media (prefers-reduced-motion: reduce) { .ix.txt .sum, .ix.txt .pic { transition: none !important; } }
+.ix-peek { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.75rem; align-content: start; min-height: 12.5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .15s ease-out, visibility 0s .15s; }
+.ix-peek.on { opacity: 1; visibility: visible; transition: opacity .15s ease-out; }
+.ix-peek img { grid-column: 1; grid-row: 1 / 3; display: block; width: 6rem; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
+.ix-peek img[hidden] { display: none; }
+.ix-peek p { grid-column: 2; margin: 0; font-size: 0.875rem; line-height: 1.55; color: #3a3a3a; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.ix-peek .t { margin: 0 0 0.2rem; font-family: var(--display); font-weight: 700; font-synthesis: none; font-size: 0.9688rem; line-height: 1.35; color: var(--ink); -webkit-line-clamp: 2; }
+.ix-peek .w { font-size: 0.8125rem; color: var(--mut); -webkit-line-clamp: 2; }
+.ix-peek .w + p { grid-column: 1 / 3; margin-top: 0.6rem; }
+.ix-peek img[hidden] ~ p { grid-column: 1 / 3; }
+.has-peek .ix.txt .w > span, .has-peek .ix.txt:hover .w > span, .has-peek .ix.txt:focus-within .w > span { white-space: nowrap; padding-bottom: 0; color: var(--mut); }
+.has-peek .ix.txt:hover .t a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
+@media (prefers-reduced-motion: reduce) { .ix-peek, .ix-peek.on { transition: none; } }
 .ix .pic img { width: 100%; height: 100%; object-fit: cover; }
-.ix.rec { grid-template-columns: 3.75rem minmax(0, 34rem) minmax(0, 1fr); align-items: start; padding: 1.25rem 0; }
+.ix.rec { grid-template-columns: 3.75rem 18rem minmax(0, 1fr); align-items: start; padding: 1rem 0; }
 .ix.rec .pic { aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
 .ix.rec .pic img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .ix.rec:hover .pic img { transform: scale(1.025); }
 .ix.rec .tx { padding-left: 0.5rem; }
-.ix.rec h3 { font-size: 1.375rem; line-height: 1.3; margin: 0.2rem 0 0.35rem; text-wrap: balance; }
+.ix.rec h3 { font-size: 1.1719rem; line-height: 1.3; margin: 0.2rem 0 0.35rem; text-wrap: balance; }
 .ix.rec .src { color: var(--mut); }
 .ix.rec .note { margin-top: 0.6rem; line-height: 1.6; color: #3a3a3a; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .ix-more { margin-top: 1.25rem; }
 .ix-more a { border-bottom: 1px solid var(--ink); }
 .ix-list:not(.f-sel) ~ .ix-more { display: none; }
+@media (min-width: 801px) { .kind-nav { flex-direction: column; gap: 0.35rem; } .kind-nav a { align-self: flex-start; } }
+@media (max-width: 800px) { .kind-nav { gap: 0 1.25rem; } .kind-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
 .kind-nav small { font-size: 0.75rem; color: var(--dim); margin-left: 0.2rem; }
 html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-family: var(--note); }
 @media (min-width: 1025px) { .ix-page.about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } }

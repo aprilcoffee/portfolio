@@ -236,7 +236,10 @@
     var h = location.hash.slice(1), at = document.getElementById(h === "past" || h === "all" ? "index" : h);
     if (!/^(index|talks|writing|past|all)$/.test(h)) return;
     show(h === "past" || h === "all" ? h : "sel");
-    if (at) window.scrollTo(0, at.getBoundingClientRect().top + window.scrollY - 90);
+    // on phones land on the filters, clear of the sticky header, so the next tap reaches them
+    var nav = document.querySelector(".kind-nav"), hd = document.querySelector("header.side");
+    if (nav && h !== "talks" && h !== "writing" && window.matchMedia("(max-width: 800px)").matches) at = nav;
+    if (at) window.scrollTo(0, at.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 16);
   };
   Array.prototype.forEach.call(links, function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); go(); });
@@ -244,4 +247,38 @@
   window.addEventListener("hashchange", go);
   show("sel");
   go();
+})();
+
+// Talks and writing table: with a mouse on a wide screen, the hovered text's title, picture, venue and summary show in a fixed
+// slot in the left column under the filters, so nothing in the table is covered. It swaps at once, stays on over other rows
+// while the pointer is in the table, hides a moment after the pointer leaves, and shows only where its place is in view
+(function () {
+  var list = document.querySelector(".ix-list"), side = document.querySelector(".ix-page .about-side");
+  if (!list || !side || !window.matchMedia("(hover: hover) and (min-width: 1025px)").matches) return;
+  var peek = document.createElement("div"), title = document.createElement("p"), pic = document.createElement("img"),
+    where = document.createElement("p"), sum = document.createElement("p");
+  peek.className = "ix-peek"; peek.setAttribute("aria-hidden", "true"); title.className = "t"; where.className = "w";
+  pic.alt = ""; [title, pic, where, sum].forEach(function (e) { peek.appendChild(e); }); side.appendChild(peek);
+  list.classList.add("has-peek");
+  var hide = 0, on = null;
+  var off = function () { clearTimeout(hide); peek.classList.remove("on"); on = null; };
+  var fits = function () { var b = peek.getBoundingClientRect(); return b.top >= 0 && b.bottom <= window.innerHeight; };
+  var show = function (row) {
+    clearTimeout(hide);
+    var im = row.querySelector(".pic img"), s = row.querySelector(".sum"), w = row.querySelector(".w > span"), t = row.querySelector(".t");
+    if (!s || !fits()) return off();
+    if (on !== row) {
+      title.textContent = t ? t.textContent.replace(/\s*↗\s*$/, "") : "";
+      pic.src = im ? (im.currentSrc || im.src) : ""; pic.hidden = !im;
+      where.textContent = w ? w.textContent : ""; sum.textContent = s.textContent; on = row;
+    }
+    peek.classList.add("on");
+  };
+  Array.prototype.forEach.call(list.querySelectorAll(".ix.txt"), function (row) {
+    row.addEventListener("mouseenter", function () { show(row); });
+    row.addEventListener("focusin", function () { show(row); });
+    row.addEventListener("focusout", off);
+  });
+  list.addEventListener("mouseleave", function () { clearTimeout(hide); hide = setTimeout(off, 140); });
+  window.addEventListener("scroll", function () { if (on && !fits()) off(); }, { passive: true });
 })();
