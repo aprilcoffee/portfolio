@@ -227,8 +227,11 @@
 (function () {
   var list = document.querySelector(".ix-list"), links = document.querySelectorAll("a[data-view]");
   if (!list) return;
+  var head = document.querySelector(".ix-h");
   var show = function (view) {
+    if (head && head.dataset[view]) head.textContent = head.dataset[view];
     list.classList.remove("f-sel", "f-past");
+    list.dispatchEvent(new Event("ixview"));
     if (view !== "all") list.classList.add("f-" + view);
     Array.prototype.forEach.call(links, function (a) { a.classList.toggle("on", a.dataset.view === view); });
   };
@@ -261,7 +264,7 @@
   pic.alt = ""; [title, pic, where, sum].forEach(function (e) { peek.appendChild(e); }); side.appendChild(peek);
   list.classList.add("has-peek");
   var hide = 0, on = null;
-  var off = function () { clearTimeout(hide); peek.classList.remove("on"); on = null; };
+  var off = function () { clearTimeout(hide); peek.classList.remove("on", "dim"); if (on) on.classList.remove("cur"); on = null; };
   // each new summary settles in from its own letters, shuffled, left to right, in 0.4 s (Chinese, and reduced motion, only fade)
   var still = window.matchMedia("(prefers-reduced-motion: reduce)"), run = 0;
   var settle = function (el, text) {
@@ -279,12 +282,23 @@
     step(t0);
   };
   pic.addEventListener("load", function () { pic.classList.remove("fade"); void pic.offsetWidth; pic.classList.add("fade"); });
-  var fits = function () { var b = peek.getBoundingClientRect(); return b.top >= 0 && b.bottom <= window.innerHeight; };
+  // in its place under the filters when that is in view, otherwise over the top of the left column (never over the table)
+  var fits = function () {
+    peek.classList.remove("top");
+    var b = peek.getBoundingClientRect();
+    if (b.top >= 0 && b.bottom <= window.innerHeight) return true;
+    peek.classList.add("top");
+    b = peek.getBoundingClientRect();
+    return b.top >= 0 && b.bottom <= window.innerHeight;
+  };
   var show = function (row) {
     clearTimeout(hide);
     var im = row.querySelector(".pic img"), s = row.querySelector(".sum"), w = row.querySelector(".w > span"), t = row.querySelector(".t");
     if (!s || !fits()) return off();
+    peek.classList.remove("dim");
     if (on !== row) {
+      if (on) on.classList.remove("cur");
+      row.classList.add("cur");
       title.textContent = t ? t.textContent.replace(/\s*↗\s*$/, "") : "";
       pic.src = im ? (im.currentSrc || im.src) : ""; pic.hidden = !im;
       where.textContent = w ? w.textContent : ""; on = row;
@@ -292,11 +306,16 @@
     }
     peek.classList.add("on");
   };
+  // over other rows the last text stays, dimmed, so the slot does not blink
+  Array.prototype.forEach.call(list.querySelectorAll(".ix:not(.txt)"), function (row) {
+    row.addEventListener("mouseenter", function () { if (on) peek.classList.add("dim"); });
+  });
   Array.prototype.forEach.call(list.querySelectorAll(".ix.txt"), function (row) {
     row.addEventListener("mouseenter", function () { show(row); });
     row.addEventListener("focusin", function () { show(row); });
     row.addEventListener("focusout", off);
   });
   list.addEventListener("mouseleave", function () { clearTimeout(hide); hide = setTimeout(off, 140); });
+  list.addEventListener("ixview", off);
   window.addEventListener("scroll", function () { if (on && !fits()) off(); }, { passive: true });
 })();
