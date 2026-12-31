@@ -1440,7 +1440,7 @@ for L in LANGS:
         "".join('<a href="#%s" data-view="%s">%s <small>%d</small></a>' % (k, v, esc(t), n) for k, v, t, n in (
             ("index", "sel", u["idx_sel"], len(IDX) - n_past), ("past", "past", u["recent"], n_past), ("all", "all", u["idx_all"], len(IDX)))))
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
-         band + '<div class="about-grid shops-grid ix-page"><aside class="about-side">%s<div class="about-meta">%s</div>%s</aside>'
+         band + '<div class="about-grid shops-grid ix-page"><aside class="about-side">%s<div class="about-meta">%s</div><div class="ix-dock">%s</div></aside>'
          '<div class="about-main"><section id="index"><h2 class="ix-h" data-sel="%s" data-past="%s" data-all="%s">%s</h2><div class="ix-head mono">%s</div><div class="ix-list">%s</div>'
          '<script>document.querySelector(".ix-list").classList.add("f-sel")</script><p class="ix-more mono"><a href="#past" data-view="past">%s</a></p>%s</section></div></div>' % (
              soon_html, contact, jump, esc(u["idx_h"]), esc(u["recent"]), esc(u["nav"]["workshops"]), esc(u["idx_h"]), "".join("<span>%s</span>" % esc(c) for c in u["idx_cols"]), rows, esc(u["idx_past"] % n_past), cv_link),

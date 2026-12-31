@@ -256,7 +256,7 @@
 // slot in the left column under the filters, so nothing in the table is covered. It swaps at once, stays on over other rows
 // while the pointer is in the table, hides a moment after the pointer leaves, and shows only where its place is in view
 (function () {
-  var list = document.querySelector(".ix-list"), side = document.querySelector(".ix-page .about-side");
+  var list = document.querySelector(".ix-list"), side = document.querySelector(".ix-page .ix-dock");
   if (!list || !side || !window.matchMedia("(hover: hover) and (min-width: 1025px)").matches) return;
   var peek = document.createElement("div"), title = document.createElement("p"), pic = document.createElement("img"),
     where = document.createElement("p"), sum = document.createElement("p");
@@ -282,15 +282,8 @@
     step(t0);
   };
   pic.addEventListener("load", function () { pic.classList.remove("fade"); void pic.offsetWidth; pic.classList.add("fade"); });
-  // in its place under the filters when that is in view, otherwise over the top of the left column (never over the table)
-  var fits = function () {
-    peek.classList.remove("top");
-    var b = peek.getBoundingClientRect();
-    if (b.top >= 0 && b.bottom <= window.innerHeight) return true;
-    peek.classList.add("top");
-    b = peek.getBoundingClientRect();
-    return b.top >= 0 && b.bottom <= window.innerHeight;
-  };
+  // the filters and the slot stay in view together once Upcoming has scrolled away; before that the slot shows only where it fits
+  var fits = function () { var b = peek.getBoundingClientRect(); return b.top >= 0 && b.bottom <= window.innerHeight; };
   var show = function (row) {
     clearTimeout(hide);
     var im = row.querySelector(".pic img"), s = row.querySelector(".sum"), w = row.querySelector(".w > span"), t = row.querySelector(".t");
