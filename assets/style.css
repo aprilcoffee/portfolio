@@ -528,6 +528,11 @@ button.embed.lite:hover img { opacity: 1; }
 .perf-more:hover { color: var(--ink); }
 #performances .perf-more { color: #a9a9a9; border-color: #444; }
 #performances .perf-more:hover { color: #fff; }
+/* the empty cells after the last performance hold the crack sketch (effects.js); site.js sizes it */
+.perf-fx, .cv-tree { display: none; }
+#performances .perf-fx { align-self: start; }
+#performances .perf-fx canvas, .cv-tree canvas { display: block; }
+@media (min-width: 1025px) and (hover: hover) { .about-side .cv-tree { display: block; margin-top: 1.5rem; overflow: hidden; } }
 
 /* Chinese small print (card keywords, notes, leads) a little larger and darker: grey 14px Chinese is hard to read */
 html:lang(zh) .card .cap .kw, html:lang(zh) .perf p, html:lang(zh) .press-note, html:lang(zh) .contact-note,

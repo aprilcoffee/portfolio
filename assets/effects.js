@@ -4,6 +4,8 @@
             "Processing 蒙地卡羅演算法做文字動畫". The mouse raises the density locally,
             and uncovers titles hidden in the field (site.hidden_links), in water blue;
             a revealed title can be clicked and opens its page.
+   tree   — About: a tree of characters grown from a model of the bio (the sketch fractalWords).
+   crack  — works: a performance thumbnail cut into tiles that slide apart and snap back (the crackRect sketches).
    signal — footer: a thin noise line, like an oscilloscope left running. */
 (function () {
   'use strict';
@@ -150,6 +152,184 @@
           }
           hero.style.cursor = linkAt(mx, my) ? 'pointer' : '';
           t += 0.006;
+        };
+      };
+    },
+
+    // About, under the list of CV sections: a tree whose nodes are characters (the sketch "fractalWords").
+    // Each node is drawn from a small two-character model of the bio above, so a path from the root reads
+    // almost like that bio; one path at a time is traced in red and spelled out below the tree.
+    tree: function (el) {
+      return function (p) {
+        var text = (el.getAttribute('data-text') || '').replace(/\s+/g, ' ');
+        var chars = Array.from(text), model = {}, nodes = [], path = [], k = 0, font, fs, room;
+        for (var i = 0; i + 2 < chars.length; i++) {
+          var key = chars[i] + chars[i + 1];
+          (model[key] = model[key] || []).push(chars[i + 2]);
+        }
+        function next(a, b) {
+          var m = model[a + b];
+          if (!m) { var s = Math.floor(p.random(chars.length - 2)); return [chars[s + 1], 0.02]; }
+          var c = m[Math.floor(p.random(m.length))], n = 0;
+          m.forEach(function (x) { if (x === c) n++; });
+          return [c, n / m.length];
+        }
+        // grow like the original roots: each branch walks, thins and now and then forks into a new node
+        function build() {
+          var s = Math.floor(p.random(chars.length - 2));
+          nodes = [{ x: p.width / 2, y: p.height - 2 * fs, c: chars[s + 1], a: chars[s], f: -1, r: 1, w: 1 }];
+          var R = [{ x: p.width / 2, y: p.height - 2 * fs, R: p.height / 9, ang: 270, i: 0 }];
+          for (var step = 0; step < 500 && R.length && nodes.length < 110; step++) {
+            for (var j = R.length - 1; j >= 0; j--) {
+              var r = R[j];
+              r.x += r.R * 0.1 * Math.cos(p.radians(r.ang + p.random(-5, 5)));
+              r.y += r.R * 0.1 * Math.sin(p.radians(r.ang + p.random(-5, 5)));
+              r.R *= p.random(0.985, 0.995);
+              if (r.x < fs || r.x > p.width - fs || r.y < fs) { R.splice(j, 1); continue; }
+              if (p.random(50) > 48.2) {
+                var par = nodes[r.i], nx = next(par.a, par.c);
+                nodes.push({ x: r.x, y: r.y, c: nx[0], a: par.c, f: r.i, r: r.R, w: nx[1] });
+                R.push({ x: r.x, y: r.y, R: r.R - 0.03, ang: r.ang + p.random(-42, 42), i: nodes.length - 1 });
+                r.i = nodes.length - 1;
+              }
+              if (r.R < 2) R.splice(j, 1);
+            }
+          }
+          pick();
+        }
+        function pick() {
+          path = [];
+          var n = Math.floor(p.random(nodes.length * 0.6, nodes.length));
+          while (n >= 0) { path.unshift(n); n = nodes[n].f; }
+          k = 0;
+        }
+        // only where the column has room below the list; the column itself never grows
+        function size() {
+          var side = el.parentNode, max = parseFloat(getComputedStyle(side).maxHeight) || side.clientHeight;
+          el.style.height = '0px';
+          el.style.marginTop = '';
+          room = Math.floor(max - (el.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop) - 8);
+          var h = room >= 150 ? Math.min(room, 320) : 0;
+          el.style.height = h + 'px';
+          el.style.marginTop = h ? '' : '0';
+          p.resizeCanvas(Math.max(1, el.clientWidth), Math.max(1, h));
+          if (h) build();
+        }
+        p.setup = function () {
+          p.createCanvas(1, 1).parent(el);
+          // p5 quotes a font value that has a space in it, so keep only the family names without one
+          font = (getComputedStyle(document.body).getPropertyValue('--mono') || '').split(',')
+            .map(function (f) { return f.trim().replace(/["']/g, ''); }).filter(function (f) { return f && !/\s/.test(f); }).join(',') || 'monospace';
+          fs = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75;
+          p.textFont(font);
+          p.frameRate(20);
+          size();
+          if (still) { k = 1e9; p.redraw(); p.noLoop(); }
+          watch(el, p);
+        };
+        p.windowResized = size;
+        p.draw = function () {
+          p.clear();
+          if (!nodes.length || p.height < 2) return;
+          p.textAlign(p.CENTER, p.CENTER);
+          nodes.forEach(function (n) {
+            if (n.f < 0) return;
+            var f = nodes[n.f];
+            // a likelier next character draws a heavier branch
+            p.stroke(INK[0], INK[1], INK[2], 30 + 60 * n.w);
+            p.strokeWeight(0.5 + 0.9 * n.w);
+            p.line(n.x, n.y, f.x, f.y);
+          });
+          p.noStroke();
+          nodes.forEach(function (n) {
+            p.fill(INK[0], INK[1], INK[2], 110);
+            p.textSize(fs * (0.8 + 0.3 * n.w));
+            p.text(n.c, n.x, n.y);
+          });
+          var shown = Math.min(path.length, Math.floor(k)), word = '';
+          for (var i = 0; i < shown; i++) {
+            var n = nodes[path[i]];
+            if (i) {
+              var f = nodes[path[i - 1]];
+              p.stroke(RED[0], RED[1], RED[2]);
+              p.strokeWeight(1.5);
+              p.line(n.x, n.y, f.x, f.y);
+              p.noStroke();
+            }
+            p.fill(255);
+            p.rect(n.x - fs * 0.45, n.y - fs * 0.55, fs * 0.9, fs * 1.1);
+            p.fill(RED[0], RED[1], RED[2]);
+            p.textSize(fs);
+            p.text(n.c, n.x, n.y);
+            word += n.c;
+          }
+          p.textAlign(p.LEFT, p.BOTTOM);
+          p.textSize(fs);
+          p.fill(RED[0], RED[1], RED[2]);
+          p.text(word, 0, p.height - 2);
+          k += 0.12;
+          if (k > path.length + 24) { if (p.random() < 0.25) build(); else pick(); }
+        };
+      };
+    },
+
+    // Works, the empty cells after the last performance: a recording's thumbnail cut into tiles that slide
+    // along tan() curves and snap back (the "crack" sketches). Hovering a recording queues it next.
+    crack: function (el) {
+      return function (p) {
+        var pics = [], cur = 0, queued = -1, img = null, tiles = [], cols, rows, fix, t0 = 0;
+        var thumbs = Array.prototype.slice.call(el.parentNode.querySelectorAll('.perf-item .thumb img'));
+        function loadPic(i) {
+          var im = thumbs[i], set = im && (im.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
+          var src = set || (im && (im.currentSrc || im.src));  // the largest file: the cell is wider than a thumbnail
+          if (!src) return;
+          p.loadImage(src, function (im) { img = im; cur = i; if (still) p.redraw(); });
+        }
+        function grid() {
+          var w = p.width, h = p.height;
+          fix = Math.max(8, Math.round(w / 48));
+          cols = Math.ceil(w / fix); rows = Math.ceil(h / fix);
+          tiles = [];
+          for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++)
+            tiles.push({ x: x, y: y, cx: x * fix, cy: y * fix, e: p.random(0.1, 1) });
+        }
+        function size() {
+          p.resizeCanvas(Math.max(1, el.clientWidth), Math.max(1, el.clientHeight));
+          grid();
+        }
+        p.setup = function () {
+          p.createCanvas(Math.max(1, el.clientWidth), Math.max(1, el.clientHeight)).parent(el);
+          p.frameRate(30);
+          p.noStroke();
+          grid();
+          loadPic(0);
+          thumbs.forEach(function (im, i) {
+            var card = im.closest('.perf-item');
+            if (card) card.addEventListener('mouseenter', function () { queued = i; });
+          });
+          if (still) p.noLoop();
+          watch(el, p);
+        };
+        p.windowResized = size;
+        p.draw = function () {
+          p.background(INK[0], INK[1], INK[2]);
+          if (!img) return;
+          var f = p.frameCount - t0, cycle = 150, go = !still && (f % cycle) < 60;
+          // the next recording comes in while the tiles are apart
+          if (f % cycle === 30) { var n = queued >= 0 ? queued : (cur + 1) % thumbs.length; queued = -1; loadPic(n); }
+          // cover the cell with the picture, cropped like the thumbnails
+          p.tint(255, 150);  // sits back on the dark band, behind the recordings themselves
+          var s = Math.max(p.width / img.width, p.height / img.height), ox = (img.width - p.width / s) / 2, oy = (img.height - p.height / s) / 2;
+          tiles.forEach(function (q) {
+            var tx = q.x * fix, ty = q.y * fix;
+            if (go) {
+              tx -= 0.03 * p.width * Math.tan(p.radians(q.y * 3 + f / 0.37));
+              ty -= 0.03 * p.width * Math.tan(p.radians(q.y * 3 + f / 0.7));
+            }
+            q.cx += (tx - q.cx) * q.e;
+            q.cy += (ty - q.cy) * q.e;
+            p.image(img, q.cx, q.cy, fix + 0.5, fix + 0.5, ox + q.x * fix / s, oy + q.y * fix / s, fix / s, fix / s);
+          });
         };
       };
     },

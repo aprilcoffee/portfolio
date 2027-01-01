@@ -147,6 +147,21 @@
     });
   }
 
+  // works: the crack sketch fills the empty cells after the last performance, at a thumbnail's height;
+  // with none free (or on phones) it stays hidden
+  var fx = document.querySelector('.perf-fx');
+  function fitFx() {
+    var grid = fx.parentNode, n = grid.querySelectorAll('.perf-item').length;
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, free = n % cols ? cols - n % cols : 0;
+    var thumb = grid.querySelector('.perf-item .thumb');
+    var ok = free && thumb && window.matchMedia('(min-width: 801px) and (hover: hover)').matches;
+    fx.style.display = ok ? 'block' : '';
+    if (!ok) return;
+    fx.style.gridColumn = 'span ' + free;
+    fx.style.height = thumb.offsetHeight + 'px';
+  }
+  if (fx) { fitFx(); window.addEventListener('resize', fitFx); }
+
   // p5.js effects: loaded only when a page shows one (phones hide the signal line), after everything else is done,
   // so they never compete with the content for bandwidth.
   var shown = Array.prototype.some.call(document.querySelectorAll('[data-effect]'), function (el) { return el.getClientRects().length; });
