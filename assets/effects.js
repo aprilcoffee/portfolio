@@ -6,6 +6,8 @@
             a revealed title can be clicked and opens its page.
    tree   — About: a tree of characters grown from a model of the bio (the sketch fractalWords).
    crack  — works: a performance thumbnail cut into tiles that slide apart and snap back (the crackRect sketches).
+   tangent — blog list: a line along each tangent of a circle, turning slowly around a white hole
+            (the 2015 sketch atanLines, first a single still frame).
    grid   — 404: a grid of points thrown into depth and called back, a few crosshairs reading out
             where they are (the 2019 sketches Hello / cw, first driven by sound).
    signal — footer: a thin noise line, like an oscilloscope left running. */
@@ -336,6 +338,40 @@
             q.cy += (ty - q.cy) * q.e;
             p.image(img, q.cx, q.cy, fix + 0.5, fix + 0.5, ox + q.x * fix / s, oy + q.y * fix / s, fix / s, fix / s);
           });
+        };
+      };
+    },
+
+    tangent: function (el) {
+      return function (p) {
+        function size() { var w = Math.max(1, el.clientWidth); p.resizeCanvas(w, w); }
+        p.setup = function () {
+          var w = Math.max(1, el.clientWidth);
+          p.createCanvas(w, w).parent(el);
+          p.frameRate(20);
+          if (still) p.noLoop();
+          watch(el, p);
+        };
+        p.windowResized = size;
+        p.draw = function () {
+          var w = p.width, R = w * 0.2, L = w * 0.75, f = p.frameCount, o = f * 0.15, lean = p.radians(20 * Math.sin(f * 0.01));
+          p.clear();
+          p.translate(w / 2, w / 2);
+          p.stroke(INK[0], INK[1], INK[2], 55);
+          p.strokeWeight(0.6);
+          for (var i = 0; i < 360; i += 3) {
+            var a = p.radians(i + o), x = R * Math.sin(a), y = R * Math.cos(a), t = Math.atan2(-Math.sin(a), Math.cos(a)) + lean;
+            var c = Math.cos(t + p.QUARTER_PI) * L, s = Math.sin(t + p.QUARTER_PI) * L;
+            p.line(x - c, y - s, x + c, y + s);
+          }
+          // fade the lines out towards the edge, so no square shows
+          var ctx = p.drawingContext, g = ctx.createRadialGradient(0, 0, w * 0.3, 0, 0, w / 2);
+          g.addColorStop(0, 'rgba(0,0,0,1)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'destination-in';
+          ctx.fillStyle = g;
+          ctx.fillRect(-w / 2, -w / 2, w, w);
+          ctx.globalCompositeOperation = 'source-over';
         };
       };
     },
