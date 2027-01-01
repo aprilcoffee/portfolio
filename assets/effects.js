@@ -6,8 +6,8 @@
             a revealed title can be clicked and opens its page.
    tree   — About: a tree of characters grown from a model of the bio (the sketch fractalWords).
    crack  — works: a performance thumbnail cut into tiles that slide apart and snap back (the crackRect sketches).
-   tangent — blog list: a line along each tangent of a circle, turning slowly around a white hole
-            (the 2015 sketch atanLines, first a single still frame).
+   waves  — blog list: one of the sine and cosine sketches (atanLines, opArt, lineSping, sinwave) per visit,
+            named underneath; a click shows the next.
    grid   — 404: a grid of points thrown into depth and called back, a few crosshairs reading out
             where they are (the 2019 sketches Hello / cw, first driven by sound).
    signal — footer: a thin noise line, like an oscilloscope left running. */
@@ -342,36 +342,92 @@
       };
     },
 
-    tangent: function (el) {
+    // Blog list: one of the artist's sine and cosine sketches per visit, a click shows the next
+    waves: function (el) {
       return function (p) {
+        var cap, pick, fade = function (w, r0) {
+          // fade out towards the edge, so no square shows
+          var ctx = p.drawingContext, g = ctx.createRadialGradient(w / 2, w / 2, r0, w / 2, w / 2, w / 2);
+          g.addColorStop(0, 'rgba(0,0,0,1)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'destination-in';
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, w);
+          ctx.globalCompositeOperation = 'source-over';
+        };
+        var spin = [];
+        var SET = [
+          { name: 'atanLines', year: 2015, draw: function (w, f) {
+            // a line along each tangent of a circle; at this size few, darker lines keep the weave visible
+            var R = w * 0.2, L = w * 0.75, o = f * 0.15, lean = p.radians(20 * Math.sin(f * 0.01));
+            p.stroke(INK[0], INK[1], INK[2], 55);
+            p.strokeWeight(0.6);
+            for (var i = 0; i < 360; i += 3) {
+              var a = p.radians(i + o), x = w / 2 + R * Math.sin(a), y = w / 2 + R * Math.cos(a), t = Math.atan2(-Math.sin(a), Math.cos(a)) + lean;
+              var c = Math.cos(t + p.QUARTER_PI) * L, s = Math.sin(t + p.QUARTER_PI) * L;
+              p.line(x - c, y - s, x + c, y + s);
+            }
+            fade(w, w * 0.3);
+          } },
+          { name: 'opArt', year: 2015, draw: function (w, f) {
+            // a dot grid, each dot circling with a phase taken from its x and y
+            var g = w / 9, r = g * 0.45, d = Math.max(2, w * 0.016);
+            p.noStroke();
+            p.fill(INK[0], INK[1], INK[2]);
+            for (var i = -1; i <= 10; i++) for (var j = -1; j <= 10; j++)
+              p.ellipse(i * g + r * Math.sin(p.radians(f + j * 30)), j * g + r * Math.cos(p.radians(f + i * 30)), d, d);
+            fade(w, w * 0.32);
+          } },
+          { name: 'lineSping', year: 2016, draw: function (w, f) {
+            // two spiral spheres of points; each point of the first is tied to a partner that slides along
+            var N = 240, k = w / 640, ry = f * 0.006, c = Math.cos(ry), sn = Math.sin(ry);
+            if (!spin.length) for (var r = 0; r < 2; r++) for (var s0 = 0; s0 < N; s0++) spin.push({ R: r ? 150 : 350, I: s0 * 6 });
+            spin.forEach(function (q) {
+              var a = p.radians(q.I + f), t = p.radians(4 * q.I + f * 0.25), R = q.R + 30 * Math.sin(p.radians(f + q.I));
+              var x = R * Math.sin(a) * Math.cos(t), y = R * Math.sin(t), z = R * Math.cos(a) * Math.cos(t);
+              var X = x * c + z * sn, Z = -x * sn + z * c, m = 900 / (1300 - Z);
+              q.x = w / 2 + X * m * k; q.y = w / 2 + y * m * k;
+            });
+            var off = Math.floor(Math.abs(Math.sin(p.radians(f * 0.15))) * N);
+            p.strokeWeight(0.6);
+            for (var i = 0; i < N; i++) {
+              if (i < N / 2) p.stroke(INK[0], INK[1], INK[2], 40); else p.stroke(RED[0], RED[1], RED[2], 45);
+              p.line(spin[i].x, spin[i].y, spin[i + off].x, spin[i + off].y);
+            }
+          } },
+          { name: 'sinwave', year: 2026, draw: function (w, f) {
+            // a hundred lines, their two ends each driven by its own pair of sin and cos
+            var k = w / 820;
+            p.strokeWeight(0.7);
+            for (var i = 0; i < 100; i++) {
+              p.stroke(INK[0], INK[1], INK[2], 20 + i * 1.6);
+              p.line(w / 2 + k * 300 * Math.sin(i * 0.01 + f * 0.13), w / 2 + k * 240 * Math.cos(i * 0.035 + f * 0.073),
+                w / 2 + k * 123 * Math.sin(i * 0.03 + f * 0.239), w / 2 + k * 394 * Math.cos(i * 0.01 + f * 0.12));
+            }
+          } }
+        ];
+        function show(i) {
+          pick = (i + SET.length) % SET.length;
+          if (cap) cap.textContent = SET[pick].name + ', ' + SET[pick].year;
+          if (still) p.redraw();
+        }
         function size() { var w = Math.max(1, el.clientWidth); p.resizeCanvas(w, w); }
         p.setup = function () {
           var w = Math.max(1, el.clientWidth);
           p.createCanvas(w, w).parent(el);
-          p.frameRate(20);
+          cap = document.createElement('span');
+          cap.className = 'fx-cap mono';
+          el.appendChild(cap);
+          p.canvas.addEventListener('click', function () { show(pick + 1); });
+          p.frameRate(30);
+          show(Math.floor(Math.random() * SET.length));
           if (still) p.noLoop();
           watch(el, p);
         };
         p.windowResized = size;
         p.draw = function () {
-          var w = p.width, R = w * 0.2, L = w * 0.75, f = p.frameCount, o = f * 0.15, lean = p.radians(20 * Math.sin(f * 0.01));
           p.clear();
-          p.translate(w / 2, w / 2);
-          p.stroke(INK[0], INK[1], INK[2], 55);
-          p.strokeWeight(0.6);
-          for (var i = 0; i < 360; i += 3) {
-            var a = p.radians(i + o), x = R * Math.sin(a), y = R * Math.cos(a), t = Math.atan2(-Math.sin(a), Math.cos(a)) + lean;
-            var c = Math.cos(t + p.QUARTER_PI) * L, s = Math.sin(t + p.QUARTER_PI) * L;
-            p.line(x - c, y - s, x + c, y + s);
-          }
-          // fade the lines out towards the edge, so no square shows
-          var ctx = p.drawingContext, g = ctx.createRadialGradient(0, 0, w * 0.3, 0, 0, w / 2);
-          g.addColorStop(0, 'rgba(0,0,0,1)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.globalCompositeOperation = 'destination-in';
-          ctx.fillStyle = g;
-          ctx.fillRect(-w / 2, -w / 2, w, w);
-          ctx.globalCompositeOperation = 'source-over';
+          SET[pick].draw(p.width, still ? 60 : p.frameCount);
         };
       };
     },

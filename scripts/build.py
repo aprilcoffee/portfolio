@@ -1503,8 +1503,8 @@ for L in LANGS:
     page(P + "blog/", u["blog_title"], share_text("blog", L, u["blog_desc"] % lname(L)),
          page_head(u["blog_title"], u["blog_lead"]) +
          "".join('<section class="year-group">%s<ul>%s</ul></section>' % (
-             # the fullest year holds the atanLines sketch under its label (effects.js), on wide screens only
-             '<div class="yg-side"><span class="mono">%s</span><div class="blog-fx" data-effect="tangent" aria-hidden="true"></div></div>' % y
+             # the fullest year holds the sine sketches under its label (effects.js), on wide screens only
+             '<div class="yg-side"><span class="mono">%s</span><div class="blog-fx" data-effect="waves" aria-hidden="true"></div></div>' % y
              if y == max(order, key=lambda k: len(groups[k])) else '<span class="mono">%s</span>' % y, "".join(groups[y]))
                  for y in order),
          section="blog", lang=L, alts=each("blog/"))

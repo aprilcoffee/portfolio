@@ -305,7 +305,7 @@ button.embed.lite:hover img { opacity: 1; }
 .year-group { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; padding: 1.625rem 0; border-top: 1px solid var(--line); }
 .year-group > .mono, .yg-side > .mono { font-size: 1rem; color: var(--ink); }
 .blog-fx { display: none; }
-@media (min-width: 1025px) { .blog-fx { display: block; width: min(16rem, 100%); aspect-ratio: 1; margin-top: 2rem; } .blog-fx canvas { display: block; } }
+@media (min-width: 1025px) { .blog-fx { display: block; width: min(16rem, 100%); margin-top: 2rem; } .blog-fx canvas { display: block; cursor: pointer; } .blog-fx .fx-cap { display: block; margin-top: 0.5rem; font-size: 0.75rem; color: var(--mut); } }
 .year-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.625rem; }
 .year-group a { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; }
 .year-group .t { font-family: var(--display); font-size: 1.3125rem; font-weight: 700; font-synthesis: none; line-height: 1.4; }
