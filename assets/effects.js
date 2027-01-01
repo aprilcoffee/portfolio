@@ -5,7 +5,7 @@
             and uncovers titles hidden in the field (site.hidden_links), in water blue;
             a revealed title can be clicked and opens its page.
    waves  — About, works, blog, 404: variants of sinwave (2026) and two of atanLines (2015), one per visit,
-            named underneath; the pointer over it bends its phases, a click shows the next.
+            no names; the pointer over it bends its phases.
    signal — footer: a thin noise line, like an oscilloscope left running. */
 (function () {
   'use strict';
@@ -159,12 +159,11 @@
     // About, under the list of CV sections: a tree whose nodes are characters (the sketch "fractalWords").
     // Each node is drawn from a small two-character model of the bio above, so a path from the root reads
     // almost like that bio; one path at a time is traced in red and spelled out below the tree.
-    // The artist's sine and cosine sketches: one per visit in each place that has one, named underneath,
-    // a click shows the next. data-tone="dark" draws light lines (works band); data-fit="room" takes only
+    // The artist's sine and cosine sketches, as plain decoration: one per visit in each place that has one. data-tone="dark" draws light lines (works band); data-fit="room" takes only
     // the room the About column has left.
     waves: function (el) {
       return function (p) {
-        var cap, pick, C = el.getAttribute('data-tone') === 'dark' ? [255, 255, 255] : INK;
+        var pick, dark = el.getAttribute('data-tone') === 'dark', C = dark ? [255, 255, 255] : INK, RD = dark ? RED : INK;  // red only on the dark works band
         function fade(w, h, r0) {
           // fade out towards the edge, so no box shows
           // an ellipse with the canvas's own proportions
@@ -240,7 +239,7 @@
                 60 + 150 * Math.abs(Math.sin(i * (0.025 + 0.01 * M.x) + f * 0.061)), 330 * Math.cos(i * 0.02 + f * 0.043)];
             };
             ribbon(w, h, 110, fn, C);
-            ribbon(w, h, 110, function (i) { var v = fn(i); return [-v[0], v[1], -v[2], v[3]]; }, RED);
+            ribbon(w, h, 110, function (i) { var v = fn(i); return [-v[0], v[1], -v[2], v[3]]; }, RD);
           } },
           { id: 'sin-dense', name: 'sinwave', year: 2026, draw: function (w, h, f) {
             // three hundred faint lines on a 3:2 figure: a surface rather than strands
@@ -270,7 +269,7 @@
                 200 * Math.sin(i * 0.031 + f * 0.067 + o), 360 * Math.cos(i * (0.013 + 0.008 * M.x) + f * 0.051 + o)];
             };
             ribbon(w, h, 120, function (i) { return fn(i, 0); }, C);
-            ribbon(w, h, 120, function (i) { return fn(i, Math.PI); }, RED, 10);
+            ribbon(w, h, 120, function (i) { return fn(i, Math.PI); }, RD, 10);
           } },
           { id: 'sin-pulse', name: 'sinwave', year: 2026, draw: function (w, h, f) {
             // the amplitudes breathe, so the figure gathers to a thread and opens again
@@ -296,7 +295,6 @@
         if (only.length) SET = SET.filter(function (x) { return only.indexOf(x.id) >= 0; });
         function show(i) {
           pick = (i + SET.length) % SET.length;
-          if (cap) cap.textContent = SET[pick].name + ', ' + SET[pick].year;
           if (still) p.redraw();
         }
         function size() {
@@ -315,10 +313,6 @@
         }
         p.setup = function () {
           p.createCanvas(1, 1).parent(el);
-          cap = document.createElement('span');
-          cap.className = 'fx-cap mono';
-          el.appendChild(cap);
-          p.canvas.addEventListener('click', function () { show(pick + 1); });
           p.frameRate(30);
           size();
           show(Math.floor(Math.random() * SET.length));

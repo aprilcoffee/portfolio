@@ -873,9 +873,11 @@ def pager(items, i, base, label, noun, back=None):
     return '<nav class="pager" aria-label="%s">%s%s</nav>' % (noun, left, right)
 
 
-def page_head(title, lead=""):
-    return '<header class="page-head"><h1 class="page-title">%s</h1>%s</header>' % (
-        esc(title), '<p class="lead">%s</p>' % esc(lead) if lead else "")
+def page_head(title, lead="", fx=""):
+    """fx: ids of the sine sketches (effects.js "waves") drawn on the right of the head, on wide screens."""
+    return '<header class="page-head%s"><h1 class="page-title">%s</h1>%s%s</header>' % (
+        " with-fx" if fx else "", esc(title), '<p class="lead">%s</p>' % esc(lead) if lead else "",
+        '<div class="head-fx" data-effect="waves" data-set="%s" aria-hidden="true"></div>' % fx if fx else "")
 
 
 def webpage_ld(kind, path, name, desc, lang, tags):
@@ -1081,7 +1083,7 @@ for L in LANGS:
              esc(u["nav"]["works"]), '<p class="lead jump"><a href="#performances">%s ↓</a></p>' % esc(u["perf_title"]) if perfs else "") +
          works_grid(L) +
          ('<section class="sub-sec" id="performances"><header class="sub-head"><h2>%s</h2></header>'
-          '<div class="perf">%s<div class="perf-fx" data-effect="waves" data-tone="dark" data-set="atan-eye sin-wide sin-dense sin-double sin-pulse" aria-hidden="true"></div></div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
+          '<div class="perf">%s<div class="perf-fx" data-effect="waves" data-tone="dark" data-set="sin-double sin-wide atan-eye" aria-hidden="true"></div></div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
          ld=webpage_ld("CollectionPage", P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)), L, u["tags"]["works"]),
          section="works", lang=L, alts=each("works/"))
 
@@ -1300,7 +1302,7 @@ for L in LANGS:
          '<p class="bio-head mono"><span>%s</span><button type="button" class="bio-copy" data-done="%s" hidden>%s</button></p>'
          '<p class="bio" id="bio">%s</p>'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
-         '<p class="contact-note">%s</p></div>%s<div class="cv-fx" data-effect="waves" data-fit="room" data-set="sin-dense sin-wide sin-knot sin-pulse sin-cloth" aria-hidden="true"></div></aside>'
+         '<p class="contact-note">%s</p></div>%s<div class="cv-fx" data-effect="waves" data-fit="room" data-set="sin-dense sin-pulse" aria-hidden="true"></div></aside>'
          '<div class="about-main">%s%s</div></div>' % (
              esc(u["about"]), esc(u["bio_label"]), esc(u["bio_copied"]), esc(u["bio_copy"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
              '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>'
@@ -1444,7 +1446,7 @@ for L in LANGS:
         "".join('<a href="#%s" data-view="%s">%s <small>%d</small></a>' % (k, v, esc(t), n) for k, v, t, n in (
             ("index", "sel", u["idx_sel"], len(IDX) - n_past), ("past", "past", u["recent"], n_past), ("all", "all", u["idx_all"], len(IDX)))))
     page(P + "workshops/", u["nav"]["workshops"], share_text("workshops", L, u["workshops_desc"] % lname(L)),
-         band + '<div class="about-grid shops-grid ix-page"><aside class="about-side">%s<div class="about-meta">%s</div><div class="ix-dock">%s</div></aside>'
+         band + '<div class="about-grid shops-grid ix-page"><aside class="about-side">%s<div class="about-meta">%s</div><div class="ix-dock">%s<div class="ws-fx" data-effect="waves" data-set="sin-cloth" aria-hidden="true"></div></div></aside>'
          '<div class="about-main"><section id="index"><h2 class="ix-h" data-sel="%s" data-past="%s" data-all="%s">%s</h2><div class="ix-head mono">%s</div><div class="ix-list">%s</div>'
          '<script>document.querySelector(".ix-list").classList.add("f-sel")</script><p class="ix-more mono"><a href="#past" data-view="past">%s</a></p>%s</section></div></div>' % (
              soon_html, contact, jump, esc(u["idx_h"]), esc(u["recent"]), esc(u["nav"]["workshops"]), esc(u["idx_h"]), "".join("<span>%s</span>" % esc(c) for c in u["idx_cols"]), rows, esc(u["idx_past"] % n_past), cv_link),
@@ -1501,11 +1503,8 @@ for L in LANGS:
                              url("blog/%s/" % p["slug"]), p.get("lang", "zh-Hant"), esc(p["title"]), esc(u["cats"].get(p.get("category"), p.get("category"))),
                              esc(p.get("excerpt"))))
     page(P + "blog/", u["blog_title"], share_text("blog", L, u["blog_desc"] % lname(L)),
-         page_head(u["blog_title"], u["blog_lead"]) +
-         "".join('<section class="year-group">%s<ul>%s</ul></section>' % (
-             # the fullest year holds the sine sketches under its label (effects.js), on wide screens only
-             '<div class="yg-side"><span class="mono">%s</span><div class="blog-fx" data-effect="waves" data-set="atan-rose sin sin-cloth sin-mirror sin-knot sin-fan sin-double" aria-hidden="true"></div></div>' % y
-             if y == max(order, key=lambda k: len(groups[k])) else '<span class="mono">%s</span>' % y, "".join(groups[y]))
+         page_head(u["blog_title"], u["blog_lead"], fx="sin-knot sin-fan atan-rose") +
+         "".join('<section class="year-group"><span class="mono">%s</span><ul>%s</ul></section>' % (y, "".join(groups[y]))
                  for y in order),
          section="blog", lang=L, alts=each("blog/"))
 
@@ -1673,7 +1672,7 @@ write("404.html", layout("404.html", "Not found", "There is no page at this addr
 <p lang="zh-Hant">找不到這個頁面，可能已經移動。{zh}</p>
 <p lang="de">Diese Seite gibt es nicht (mehr). {de}</p>
 </div>
-<div class="nf-fx" data-effect="waves" data-set="atan-eye sin-wide sin-dense sin-mirror sin-fan sin-double sin-pulse" aria-hidden="true"></div>""".format(en=_nf_links("en"), zh=_nf_links("zh"), de=_nf_links("de")),
+<div class="nf-fx" data-effect="waves" data-set="sin sin-mirror" aria-hidden="true"></div>""".format(en=_nf_links("en"), zh=_nf_links("zh"), de=_nf_links("de")),
     noindex_meta=True))
 
 # RSS feed for the blog
