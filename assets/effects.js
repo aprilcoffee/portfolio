@@ -4,8 +4,8 @@
             "Processing 蒙地卡羅演算法做文字動畫". The mouse raises the density locally,
             and uncovers titles hidden in the field (site.hidden_links), in water blue;
             a revealed title can be clicked and opens its page.
-   waves  — About, works, blog, 404: one of the sine and cosine sketches (atanLines and variants of it,
-            opArt, lineSping, sinwave) per visit, named underneath; a click shows the next.
+   waves  — About, works, blog, 404: variants of sinwave (2026) and two of atanLines (2015), one per visit,
+            named underneath; the pointer over it bends its phases, a click shows the next.
    signal — footer: a thin noise line, like an oscilloscope left running. */
 (function () {
   'use strict';
@@ -164,7 +164,7 @@
     // the room the About column has left.
     waves: function (el) {
       return function (p) {
-        var cap, pick, C = el.getAttribute('data-tone') === 'dark' ? [255, 255, 255] : INK, spin = [];
+        var cap, pick, C = el.getAttribute('data-tone') === 'dark' ? [255, 255, 255] : INK;
         function fade(w, h, r0) {
           // fade out towards the edge, so no box shows
           // an ellipse with the canvas's own proportions
@@ -179,73 +179,121 @@
           ctx.fillRect(-m, -m, 2 * m, 2 * m);
           ctx.restore();
         }
-        // atanLines: from each point of a circle a long line along its tangent, turned by "lean";
+        // atanLines: from each point of a curve a long line along its tangent, turned by "lean";
         // at small sizes few, darker lines keep the weave visible
-        function tangents(cx, cy, R, L, step, lean, o, a) {
-          p.stroke(C[0], C[1], C[2], a);
+        function tangents(cx, cy, curve, L, step, lean, o, a, col) {
+          col = col || C;
+          p.stroke(col[0], col[1], col[2], a);
           p.strokeWeight(0.6);
           for (var i = 0; i < 360; i += step) {
-            var t0 = p.radians(i + o), x = cx + R * Math.sin(t0), y = cy + R * Math.cos(t0), t = Math.atan2(-Math.sin(t0), Math.cos(t0)) + lean;
+            var t0 = p.radians(i + o), q = curve(t0), q2 = curve(t0 + 0.001);
+            var t = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + lean;
             var c = Math.cos(t + p.QUARTER_PI) * L, sn = Math.sin(t + p.QUARTER_PI) * L;
-            p.line(x - c, y - sn, x + c, y + sn);
+            p.line(cx + q[0] - c, cy + q[1] - sn, cx + q[0] + c, cy + q[1] + sn);
           }
         }
+        function circle(R) { return function (t) { return [R * Math.sin(t), R * Math.cos(t)]; }; }
+        // sinwave: lines from a function of their index, in a field of -410..410 on the shorter side
+        function ribbon(w, h, n, fn, col, a0) {
+          var k = Math.min(w, h) / 820, kx = Math.min(w / 820, k * 1.6);
+          p.strokeWeight(0.7);
+          for (var i = 0; i < n; i++) {
+            var v = fn(i);
+            p.stroke(col[0], col[1], col[2], (a0 || 20) + i * 160 / n);
+            p.line(w / 2 + kx * v[0], h / 2 + k * v[1], w / 2 + kx * v[2], h / 2 + k * v[3]);
+          }
+        }
+        // M: the pointer over the canvas, eased, -1..1 (0 when away); each drawing bends its phases with it
+        var M = { x: 0, y: 0, tx: 0, ty: 0 };
         var SET = [
-          { name: 'atanLines', year: 2015, draw: function (w, h, f) {
-            var m = Math.min(w, h);
-            tangents(w / 2, h / 2, m * 0.2, Math.max(w, h) * 0.75, 3, p.radians(20 * Math.sin(f * 0.01)), f * 0.15, 55);
+          { id: 'atan-rose', name: 'atanLines', year: 2015, draw: function (w, h, f) {
+            // the circle swapped for a five-petalled curve, so the weave gathers into a star
+            var m = Math.min(w, h), R = m * 0.17, b = 0.35 * Math.sin(f * 0.01) + 0.2 * M.x;
+            tangents(w / 2, h / 2, function (t) { var r = R * (1 + b * Math.sin(5 * t)); return [r * Math.sin(t), r * Math.cos(t)]; },
+              m * 0.55, 2, p.radians(30 * M.y), f * 0.12, 40);
             fade(w, h, m * 0.3);
           } },
-          { name: 'atanLines', year: 2015, draw: function (w, h, f) {
-            // the lines bent far off the tangent: a smaller hole in a denser weave
-            var m = Math.min(w, h);
-            tangents(w / 2, h / 2, m * 0.12, Math.max(w, h) * 0.6, 2.5, p.radians(70 + 15 * Math.sin(f * 0.013)), -f * 0.2, 40);
-            fade(w, h, m * 0.25);
-          } },
-          { name: 'atanLines', year: 2015, draw: function (w, h, f) {
-            // two circles side by side, turning against each other; their lines cross in a second weave
-            var m = Math.min(w, h), d = Math.min(w * 0.22, m * 0.3);
-            tangents(w / 2 - d, h / 2, m * 0.16, m * 0.9, 4, p.radians(10 * Math.sin(f * 0.011)), f * 0.15, 45);
-            tangents(w / 2 + d, h / 2, m * 0.16, m * 0.9, 4, p.radians(-10 * Math.sin(f * 0.009)), -f * 0.15, 45);
+          { id: 'atan-eye', name: 'atanLines', year: 2015, draw: function (w, h, f) {
+            // a long, flat ellipse: the lines cross in two fans
+            var m = Math.min(w, h), rx = Math.min(w * 0.3, m * 0.6), ry = m * 0.08 * (1.2 + Math.sin(f * 0.012) + 0.6 * M.y);
+            tangents(w / 2, h / 2, function (t) { return [rx * Math.sin(t), ry * Math.cos(t)]; }, m * 0.7, 2, p.radians(15 + 25 * M.x), f * 0.1, 35);
             fade(w, h, m * 0.3);
           } },
-          { name: 'opArt', year: 2015, draw: function (w, h, f) {
-            // a dot grid, each dot circling with a phase taken from its x and y
-            var g = Math.min(w, h) / 9, r = g * 0.45, d = Math.max(2, g * 0.15);
-            p.noStroke();
-            p.fill(C[0], C[1], C[2]);
-            for (var i = -1; i <= w / g + 1; i++) for (var j = -1; j <= h / g + 1; j++)
-              p.ellipse(i * g + r * Math.sin(p.radians(f + j * 30)), j * g + r * Math.cos(p.radians(f + i * 30)), d, d);
-            fade(w, h, Math.min(w, h) * 0.32);
+          { id: 'sin', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // as written: a hundred lines, their two ends each driven by its own pair of sin and cos
+            ribbon(w, h, 100, function (i) {
+              return [300 * Math.sin(i * (0.01 + 0.01 * M.x) + f * 0.13), 240 * Math.cos(i * 0.035 + f * 0.073),
+                123 * Math.sin(i * 0.03 + f * 0.239), 394 * Math.cos(i * (0.01 + 0.01 * M.y) + f * 0.12)];
+            }, C);
           } },
-          { name: 'lineSping', year: 2016, draw: function (w, h, f) {
-            // two spiral spheres of points; each point of the first is tied to a partner that slides along
-            var N = 240, k = Math.min(w, h) / 640, ry = f * 0.006, c = Math.cos(ry), sn = Math.sin(ry);
-            if (!spin.length) for (var r = 0; r < 2; r++) for (var s0 = 0; s0 < N; s0++) spin.push({ R: r ? 150 : 350, I: s0 * 6 });
-            spin.forEach(function (q) {
-              var a = p.radians(q.I + f), t = p.radians(4 * q.I + f * 0.25), R = q.R + 30 * Math.sin(p.radians(f + q.I));
-              var x = R * Math.sin(a) * Math.cos(t), y = R * Math.sin(t), z = R * Math.cos(a) * Math.cos(t);
-              var X = x * c + z * sn, Z = -x * sn + z * c, m = 900 / (1300 - Z);
-              q.x = w / 2 + X * m * k; q.y = h / 2 + y * m * k;
-            });
-            var off = Math.floor(Math.abs(Math.sin(p.radians(f * 0.15))) * N);
-            p.strokeWeight(0.6);
-            for (var i = 0; i < N; i++) {
-              if (i < N / 2) p.stroke(C[0], C[1], C[2], 45); else p.stroke(RED[0], RED[1], RED[2], 55);
-              p.line(spin[i].x, spin[i].y, spin[i + off].x, spin[i + off].y);
-            }
+          { id: 'sin-cloth', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // slow, near ratios: the band folds over itself like cloth
+            ribbon(w, h, 160, function (i) {
+              return [330 * Math.sin(i * 0.012 + f * 0.031), 300 * Math.cos(i * (0.02 + 0.01 * M.y) + f * 0.023),
+                330 * Math.sin(i * (0.018 + 0.01 * M.x) + f * 0.037 + 2), 300 * Math.cos(i * 0.011 + f * 0.029 + 1)];
+            }, C);
           } },
-          { name: 'sinwave', year: 2026, draw: function (w, h, f) {
-            // a hundred lines, their two ends each driven by its own pair of sin and cos
-            var kx = w / 820, ky = h / 820;
+          { id: 'sin-mirror', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // mirrored left and right, one half in red
+            var fn = function (i) {
+              return [260 * Math.sin(i * 0.02 + f * 0.047), 330 * Math.cos(i * (0.013 + 0.008 * M.y) + f * 0.031),
+                60 + 150 * Math.abs(Math.sin(i * (0.025 + 0.01 * M.x) + f * 0.061)), 330 * Math.cos(i * 0.02 + f * 0.043)];
+            };
+            ribbon(w, h, 110, fn, C);
+            ribbon(w, h, 110, function (i) { var v = fn(i); return [-v[0], v[1], -v[2], v[3]]; }, RED);
+          } },
+          { id: 'sin-dense', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // three hundred faint lines on a 3:2 figure: a surface rather than strands
+            ribbon(w, h, 300, function (i) {
+              var a = i * 0.021 + f * 0.02;
+              return [380 * Math.sin(3 * a), 300 * Math.sin(2 * a + f * 0.011 + M.x), 380 * Math.sin(3 * a + 0.9 + M.y), 300 * Math.sin(2 * a + 0.5)];
+            }, C, 6);
+          } },
+          { id: 'sin-knot', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // both ends on a 5:4 figure, a little apart: the strands braid into a knot
+            ribbon(w, h, 220, function (i) {
+              var a = i * 0.006 + f * 0.008, d = 0.3 + 0.2 * Math.sin(f * 0.009) + 0.3 * M.x;
+              return [360 * Math.sin(5 * a), 360 * Math.sin(4 * a + M.y), 360 * Math.sin(5 * a + d), 360 * Math.sin(4 * a + d * 1.3)];
+            }, C, 10);
+          } },
+          { id: 'sin-fan', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // one end circles slowly near the middle, the other sweeps wide: a fan that keeps turning over
+            ribbon(w, h, 150, function (i) {
+              return [60 * Math.sin(i * 0.02 + f * 0.05), 60 * Math.cos(i * 0.02 + f * 0.05),
+                390 * Math.sin(i * (0.03 + 0.015 * M.x) + f * 0.021), 330 * Math.cos(i * (0.047 + 0.015 * M.y) + f * 0.017)];
+            }, C, 12);
+          } },
+          { id: 'sin-double', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // the same ribbon twice, the second in red and half a turn behind
+            var fn = function (i, o) {
+              return [320 * Math.sin(i * 0.016 + f * 0.043 + o), 260 * Math.cos(i * (0.027 + 0.01 * M.y) + f * 0.029),
+                200 * Math.sin(i * 0.031 + f * 0.067 + o), 360 * Math.cos(i * (0.013 + 0.008 * M.x) + f * 0.051 + o)];
+            };
+            ribbon(w, h, 120, function (i) { return fn(i, 0); }, C);
+            ribbon(w, h, 120, function (i) { return fn(i, Math.PI); }, RED, 10);
+          } },
+          { id: 'sin-pulse', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // the amplitudes breathe, so the figure gathers to a thread and opens again
+            var b = 0.55 + 0.45 * Math.sin(f * 0.02);
+            ribbon(w, h, 140, function (i) {
+              return [b * 360 * Math.sin(i * 0.02 + f * 0.031), 320 * Math.cos(i * (0.011 + 0.01 * M.x) + f * 0.057),
+                -b * 360 * Math.sin(i * 0.023 + f * 0.041), (1.6 - b) * 200 * Math.cos(i * (0.019 + 0.01 * M.y) + f * 0.047)];
+            }, C);
+          } },
+          { id: 'sin-wide', name: 'sinwave', year: 2026, draw: function (w, h, f) {
+            // stretched along the width: a wave running along a long cell, its ends crossing
+            var kx = w / 840, k = Math.min(w, h) / 820;
             p.strokeWeight(0.7);
-            for (var i = 0; i < 100; i++) {
-              p.stroke(C[0], C[1], C[2], 20 + i * 1.6);
-              p.line(w / 2 + kx * 300 * Math.sin(i * 0.01 + f * 0.13), h / 2 + ky * 240 * Math.cos(i * 0.035 + f * 0.073),
-                w / 2 + kx * 123 * Math.sin(i * 0.03 + f * 0.239), h / 2 + ky * 394 * Math.cos(i * 0.01 + f * 0.12));
+            for (var i = 0; i < 140; i++) {
+              p.stroke(C[0], C[1], C[2], 15 + i);
+              var x1 = 400 * Math.sin(i * 0.008 + f * 0.021), x2 = 400 * Math.sin(i * (0.011 + 0.006 * M.x) + f * 0.017 + 1.7);
+              p.line(w / 2 + kx * x1, h / 2 + k * 300 * Math.sin(i * 0.05 + f * 0.05 + M.y), w / 2 + kx * x2, h / 2 + k * 300 * Math.cos(i * 0.04 + f * 0.043));
             }
           } }
         ];
+        // data-set="id id …" narrows the set for one place
+        var only = (el.getAttribute('data-set') || '').split(/\s+/).filter(Boolean);
+        if (only.length) SET = SET.filter(function (x) { return only.indexOf(x.id) >= 0; });
         function show(i) {
           pick = (i + SET.length) % SET.length;
           if (cap) cap.textContent = SET[pick].name + ', ' + SET[pick].year;
@@ -280,6 +328,11 @@
         p.windowResized = size;
         p.draw = function () {
           p.clear();
+          var over = p.mouseX >= 0 && p.mouseX <= p.width && p.mouseY >= 0 && p.mouseY <= p.height;
+          M.tx = over ? 2 * p.mouseX / p.width - 1 : 0;
+          M.ty = over ? 2 * p.mouseY / p.height - 1 : 0;
+          M.x += (M.tx - M.x) * 0.05;
+          M.y += (M.ty - M.y) * 0.05;
           if (p.height > 1) SET[pick].draw(p.width, p.height, still ? 60 : p.frameCount);
         };
       };
