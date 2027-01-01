@@ -305,7 +305,7 @@ button.embed.lite:hover img { opacity: 1; }
 .year-group { display: grid; grid-template-columns: var(--label) 1fr; gap: 3rem; padding: 1.625rem 0; border-top: 1px solid var(--line); }
 .year-group > .mono, .yg-side > .mono { font-size: 1rem; color: var(--ink); }
 .blog-fx { display: none; }
-@media (min-width: 1025px) { .blog-fx { display: block; width: min(16rem, 100%); margin-top: 2rem; } .blog-fx canvas { display: block; cursor: pointer; } .blog-fx .fx-cap { display: block; margin-top: 0.5rem; font-size: 0.75rem; color: var(--mut); } }
+@media (min-width: 1025px) { .blog-fx { display: block; width: min(16rem, 100%); margin-top: 2rem; } .blog-fx canvas { display: block; } }
 .year-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.625rem; }
 .year-group a { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; }
 .year-group .t { font-family: var(--display); font-size: 1.3125rem; font-weight: 700; font-synthesis: none; line-height: 1.4; }
@@ -530,11 +530,11 @@ button.embed.lite:hover img { opacity: 1; }
 .perf-more:hover { color: var(--ink); }
 #performances .perf-more { color: #a9a9a9; border-color: #444; }
 #performances .perf-more:hover { color: #fff; }
-/* the empty cells after the last performance hold the crack sketch (effects.js); site.js sizes it */
-.perf-fx, .cv-tree { display: none; }
+/* the empty cells after the last performance hold a sine sketch (effects.js); site.js sizes it */
+.perf-fx, .cv-fx { display: none; }
 #performances .perf-fx { align-self: start; }
-#performances .perf-fx canvas, .cv-tree canvas { display: block; }
-@media (min-width: 1025px) and (hover: hover) { .about-side .cv-tree { display: block; margin-top: 1.5rem; overflow: hidden; } }
+#performances .perf-fx canvas, .cv-fx canvas { display: block; }
+@media (min-width: 1025px) and (hover: hover) { .about-side .cv-fx { display: block; margin-top: 1.5rem; overflow: hidden; } }
 
 /* Chinese small print (card keywords, notes, leads) a little larger and darker: grey 14px Chinese is hard to read */
 html:lang(zh) .card .cap .kw, html:lang(zh) .perf p, html:lang(zh) .press-note, html:lang(zh) .contact-note,
@@ -912,3 +912,9 @@ html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-fam
 .nf .page-title { margin-bottom: 1rem; }
 .nf-fx { height: clamp(14rem, 45vh, 26rem); margin-top: 2rem; }
 .nf-fx canvas { display: block; }
+
+/* the sine sketches (effects.js "waves"): the name sits over the canvas, bottom left */
+[data-effect="waves"] { position: relative; }
+[data-effect="waves"] canvas { cursor: pointer; }
+[data-effect="waves"] .fx-cap { position: absolute; left: 0; bottom: 0; font-size: 0.75rem; color: var(--mut); pointer-events: none; }
+#performances [data-effect="waves"] .fx-cap { left: 0.5rem; bottom: 0.375rem; color: rgba(255, 255, 255, 0.55); }

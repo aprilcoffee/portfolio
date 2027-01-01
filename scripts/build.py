@@ -1081,7 +1081,7 @@ for L in LANGS:
              esc(u["nav"]["works"]), '<p class="lead jump"><a href="#performances">%s ↓</a></p>' % esc(u["perf_title"]) if perfs else "") +
          works_grid(L) +
          ('<section class="sub-sec" id="performances"><header class="sub-head"><h2>%s</h2></header>'
-          '<div class="perf">%s<div class="perf-fx" data-effect="crack" aria-hidden="true"></div></div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
+          '<div class="perf">%s<div class="perf-fx" data-effect="waves" data-tone="dark" aria-hidden="true"></div></div></section>' % (esc(u["perf_title"]), perf_html) if perfs else ""),
          ld=webpage_ld("CollectionPage", P + "works/", u["nav"]["works"], share_text("works", L, u["works_desc"] % (lname(L), y0, y1)), L, u["tags"]["works"]),
          section="works", lang=L, alts=each("works/"))
 
@@ -1300,9 +1300,9 @@ for L in LANGS:
          '<p class="bio-head mono"><span>%s</span><button type="button" class="bio-copy" data-done="%s" hidden>%s</button></p>'
          '<p class="bio" id="bio">%s</p>'
          '<div class="about-meta"><p class="contact"><span class="mono">%s</span><a href="mailto:%s">%s</a></p>'
-         '<p class="contact-note">%s</p></div>%s<div class="cv-tree" data-effect="tree" data-text="%s" aria-hidden="true"></div></aside>'
+         '<p class="contact-note">%s</p></div>%s<div class="cv-fx" data-effect="waves" data-fit="room" aria-hidden="true"></div></aside>'
          '<div class="about-main">%s%s</div></div>' % (
-             esc(u["about"]), esc(u["bio_label"]), esc(u["bio_copied"]), esc(u["bio_copy"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav, esc(bio),
+             esc(u["about"]), esc(u["bio_label"]), esc(u["bio_copied"]), esc(u["bio_copy"]), esc(bio), esc(u["Email"]), esc(about_mail), esc(about_mail), esc(u["contact_note"]), cv_nav,
              '<details class="about-more" id="about-more"><summary class="mono">%s</summary><div class="prose about-text"%s>%s</div></details>'
              # open before the first paint on wide screens, so nothing moves (assets/site.js follows a resize)
              '<script>if(window.matchMedia&&matchMedia("(min-width:1025px)").matches)document.getElementById("about-more").open=true</script>' % (
@@ -1673,7 +1673,7 @@ write("404.html", layout("404.html", "Not found", "There is no page at this addr
 <p lang="zh-Hant">找不到這個頁面，可能已經移動。{zh}</p>
 <p lang="de">Diese Seite gibt es nicht (mehr). {de}</p>
 </div>
-<div class="nf-fx" data-effect="grid" aria-hidden="true"></div>""".format(en=_nf_links("en"), zh=_nf_links("zh"), de=_nf_links("de")),
+<div class="nf-fx" data-effect="waves" aria-hidden="true"></div>""".format(en=_nf_links("en"), zh=_nf_links("zh"), de=_nf_links("de")),
     noindex_meta=True))
 
 # RSS feed for the blog
