@@ -6,6 +6,8 @@
             a revealed title can be clicked and opens its page.
    tree   — About: a tree of characters grown from a model of the bio (the sketch fractalWords).
    crack  — works: a performance thumbnail cut into tiles that slide apart and snap back (the crackRect sketches).
+   grid   — 404: a grid of points thrown into depth and called back, a few crosshairs reading out
+            where they are (the 2019 sketches Hello / cw, first driven by sound).
    signal — footer: a thin noise line, like an oscilloscope left running. */
 (function () {
   'use strict';
@@ -26,6 +28,12 @@
   var RAMP = CHARS.map(function (c, i) { return [DENS[i], c]; })
     .sort(function (a, b) { return a[0] - b[0]; })
     .map(function (d) { return d[1]; });
+
+  // p5 quotes a font value that has a space in it, so keep only the family names without one
+  function monoFont() {
+    return (getComputedStyle(document.body).getPropertyValue('--mono') || '').split(',')
+      .map(function (f) { return f.trim().replace(/["']/g, ''); }).filter(function (f) { return f && !/\s/.test(f); }).join(',') || 'monospace';
+  }
 
   // pause sketches that are off screen
   function watch(el, p) {
@@ -217,9 +225,7 @@
         }
         p.setup = function () {
           p.createCanvas(1, 1).parent(el);
-          // p5 quotes a font value that has a space in it, so keep only the family names without one
-          font = (getComputedStyle(document.body).getPropertyValue('--mono') || '').split(',')
-            .map(function (f) { return f.trim().replace(/["']/g, ''); }).filter(function (f) { return f && !/\s/.test(f); }).join(',') || 'monospace';
+          font = monoFont();
           fs = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75;
           p.textFont(font);
           p.frameRate(20);
@@ -329,6 +335,83 @@
             q.cx += (tx - q.cx) * q.e;
             q.cy += (ty - q.cy) * q.e;
             p.image(img, q.cx, q.cy, fix + 0.5, fix + 0.5, ox + q.x * fix / s, oy + q.y * fix / s, fix / s, fix / s);
+          });
+        };
+      };
+    },
+
+    // 404: the grid holds still first, so the links are read; then it is thrown and called back
+    grid: function (el) {
+      return function (p) {
+        var P = [], marks = [], cons = [], G, fs, t = 0, out = false, cam = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
+        function build() {
+          var w = p.width, h = p.height;
+          G = w < 600 ? 14 : 18;
+          P = [];
+          for (var x = G / 2; x < w; x += G) for (var y = G / 2; y < h; y += G)
+            P.push({ gx: x, gy: y, x: x, y: y, z: 0, tx: x, ty: y, tz: 0 });
+          // six crosshairs, one in each sixth of the width
+          var rows = Math.ceil((h - G / 2) / G);
+          marks = [];
+          for (var i = 0; i < 6; i++) {
+            var col = Math.floor((i + p.random(0.2, 0.8)) * P.length / rows / 6);
+            marks.push(Math.min(P.length - 1, col * rows + Math.floor(p.random(1, Math.max(2, rows - 2)))));
+          }
+          cons = [];
+        }
+        function throwOut() {
+          P.forEach(function (q) { q.tx = p.random(p.width); q.ty = p.random(p.height); q.tz = p.random(-1200, 500); });
+          cam.tx = p.random(-40, 40); cam.ty = p.random(-30, 30); cam.tz = p.random(-120, 120);
+          for (var j = 0; j < 6; j++) cons[j] = Math.floor(p.random(P.length));
+        }
+        function callBack() {
+          P.forEach(function (q) { q.tx = q.gx; q.ty = q.gy; q.tz = p.random(-4, 4); });
+          cam.tx = cam.ty = cam.tz = 0;
+          cons = [];
+        }
+        function size() {
+          p.resizeCanvas(Math.max(1, el.clientWidth), Math.max(1, el.clientHeight));
+          build();
+        }
+        p.setup = function () {
+          p.createCanvas(Math.max(1, el.clientWidth), Math.max(1, el.clientHeight)).parent(el);
+          p.textFont(monoFont());
+          fs = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.7;
+          p.frameRate(30);
+          build();
+          if (still) p.noLoop();
+          watch(el, p);
+        };
+        p.windowResized = size;
+        p.draw = function () {
+          p.clear();
+          t++;
+          if (!still && t % 120 === 0 && (out || t > 150)) { out = !out; if (out) throwOut(); else callBack(); }
+          cam.x += (cam.tx - cam.x) * 0.05; cam.y += (cam.ty - cam.y) * 0.05; cam.z += (cam.tz - cam.z) * 0.05;
+          var cx = p.width / 2, cy = p.height / 2, D = 700;
+          p.stroke(INK[0], INK[1], INK[2], 120);
+          p.strokeWeight(1.3);
+          P.forEach(function (q) {
+            q.x += (q.tx - q.x) * 0.07; q.y += (q.ty - q.y) * 0.07; q.z += (q.tz - q.z) * 0.07;
+            var k = D / (D - q.z + cam.z);
+            q.sx = cx + (q.x - cx - cam.x) * k;
+            q.sy = cy + (q.y - cy - cam.y) * k;
+            p.point(q.sx, q.sy);
+          });
+          p.stroke(INK[0], INK[1], INK[2], 150);
+          p.strokeWeight(0.7);
+          for (var j = 0; j + 1 < cons.length; j++) p.line(P[cons[j]].sx, P[cons[j]].sy, P[cons[j + 1]].sx, P[cons[j + 1]].sy);
+          p.textSize(fs);
+          p.textAlign(p.LEFT, p.TOP);
+          marks.forEach(function (i) {
+            var q = P[i];
+            p.stroke(RED[0], RED[1], RED[2]);
+            p.strokeWeight(1);
+            p.line(q.sx - 5, q.sy, q.sx + 5, q.sy);
+            p.line(q.sx, q.sy - 5, q.sx, q.sy + 5);
+            p.noStroke();
+            p.fill(INK[0], INK[1], INK[2], 170);
+            p.text(q.x.toFixed(1) + '\n' + q.y.toFixed(1), q.sx + 6, q.sy + 4);
           });
         };
       };

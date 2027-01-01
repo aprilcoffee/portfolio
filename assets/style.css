@@ -905,3 +905,8 @@ html:lang(zh) .ix .mono, html:lang(zh) .ix-head { font-size: 0.9688rem; font-fam
   .ix.rec .tx { padding: 0.6rem 0 0; }
   .ix.rec h3 { font-size: 1.1875rem; }
 }
+
+/* 404: the grid sketch (effects.js) under the links back */
+.nf .page-title { margin-bottom: 1rem; }
+.nf-fx { height: clamp(14rem, 45vh, 26rem); margin-top: 2rem; }
+.nf-fx canvas { display: block; }

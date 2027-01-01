@@ -726,6 +726,8 @@ def versioned(path):
 def breadcrumbs(path, title, lang):
     """schema.org BreadcrumbList for a page: Home > section > page (none for the home page)."""
     parts = [x for x in path.strip("/").split("/") if x]
+    if path == "404.html":
+        return None
     if parts and parts[0] in ("de", "zh"):
         parts = parts[1:]
     if not parts:
@@ -1657,6 +1659,19 @@ for p, data in _kept.items():
     open(p, "wb").write(data)
 for path, text in pages.items():
     write(path + "index.html", text)
+
+# 404.html: GitHub Pages serves it for any missing address, so one page carries all three languages
+_nf_links = lambda l: " · ".join('<a href="%s">%s</a>' % (url(LP[l] + h), esc(n)) for h, n in
+                                 [("", {"en": "Home", "de": "Startseite", "zh": "首頁"}[l])] + [(s + "/", UI[l]["nav"][s]) for s in NAV])
+write("404.html", layout("404.html", "Not found", "There is no page at this address.", body="""
+<div class="legal-page nf">
+<h1 class="page-title">Not found</h1>
+<p>There is no page at this address; it may have moved. {en}</p>
+<p lang="zh-Hant">找不到這個頁面，可能已經移動。{zh}</p>
+<p lang="de">Diese Seite gibt es nicht (mehr). {de}</p>
+</div>
+<div class="nf-fx" data-effect="grid" aria-hidden="true"></div>""".format(en=_nf_links("en"), zh=_nf_links("zh"), de=_nf_links("de")),
+    noindex_meta=True))
 
 # RSS feed for the blog
 feed_items = "".join(
